@@ -221,7 +221,7 @@
 			);
 			mainGroup = 28865B922CD9B1A50016445A;
 			packageReferences = (
-				28865BC82CD9B3220016445A /* XCRemoteSwiftPackageReference "brandfoundation" */,
+				28865BC82CD9B3220016445A /* XCRemoteSwiftPackageReference "brand-foundation" */,
 			);
 			productRefGroup = 28865B9C2CD9B1A50016445A /* Products */;
 			projectDirPath = "";
@@ -598,9 +598,9 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		28865BC82CD9B3220016445A /* XCRemoteSwiftPackageReference "brandfoundation" */ = {
+		28865BC82CD9B3220016445A /* XCRemoteSwiftPackageReference "brand-foundation" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://gitlab.higgstar.com/mobile/multiplebrand/brandfoundation";
+			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation.git";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 0.0.7;
@@ -611,7 +611,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		28865BC92CD9B3220016445A /* Shared */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 28865BC82CD9B3220016445A /* XCRemoteSwiftPackageReference "brandfoundation" */;
+			package = 28865BC82CD9B3220016445A /* XCRemoteSwiftPackageReference "brand-foundation" */;
 			productName = Shared;
 		};
 /* End XCSwiftPackageProductDependency section */
