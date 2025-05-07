@@ -1,0 +1,5 @@
+#include "base.xcconfig"
+
+APP_NAME = "MMS"
+HOST = "https://ktovn.app/"
+BACKUP_HOST = "https://appktovn.com/"

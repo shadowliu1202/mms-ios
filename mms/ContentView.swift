@@ -1,10 +1,3 @@
-//
-//  ContentView.swift
-//  mms
-//
-//  Created by Neil on 2024/11/5.
-//
-
 import SwiftUI
 
 struct ContentView: View {
@@ -13,9 +6,10 @@ struct ContentView: View {
             Image(systemName: "globe")
                 .imageScale(.large)
                 .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text("Hello, world! : " + EnviromentUtils.appName())
         }
         .padding()
+        
     }
 }
 

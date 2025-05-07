@@ -1,0 +1,5 @@
+#include "base.xcconfig"
+
+APP_NAME = "MMS(STG)"
+HOST = "https://mobile.staging.support/"
+BACKUP_HOST = "https://mobile2.staging.support/"
