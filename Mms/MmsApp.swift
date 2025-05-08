@@ -2,7 +2,7 @@ import shared
 import SwiftUI
 
 @main
-struct mmsApp: App {
+struct MmsApp: App {
     init() {
         doInitKoin(networkConfig: NetworkConfigImpl())
     }
