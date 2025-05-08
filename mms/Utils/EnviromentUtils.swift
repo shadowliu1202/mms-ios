@@ -1,19 +1,32 @@
 import Foundation
+import shared
 
-class EnviromentUtils{
+class EnviromentUtils {
     private init() {}
 }
 
-extension EnviromentUtils{
-    static func host () -> String{
-        ProcessInfo.processInfo.environment["host"]!
+extension EnviromentUtils {
+    private static func infoForKey(_ key: String) -> String? {
+        return (Bundle.main.infoDictionary?[key] as? String)
     }
-    
-    static func appName() -> String{
-        infoForKey("AppTest") ?? ""
+
+    static func networkConfig() -> NetworkConfig {
+        #if DEBUG
+            NetworkConfigStub(true, infoForKey("PortalHost") ?? "", infoForKey("PortalHost") ?? "")
+        #else
+            NetworkConfigStub(false, infoForKey("PortalHost")!, infoForKey("PortalHost")!)
+        #endif
     }
-    
-    static private func infoForKey(_ key: String) -> String? {
-            return (Bundle.main.infoDictionary?[key] as? String)
-     }
+}
+
+private final class NetworkConfigStub: NetworkConfig {
+    let debug: Bool
+    let downloadHost: String
+    let host: String
+
+    init(_ debug: Bool, _ downloadHost: String, _ host: String) {
+        self.debug = debug
+        self.downloadHost = downloadHost
+        self.host = host
+    }
 }

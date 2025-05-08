@@ -1,10 +1,12 @@
+import Factory
 import shared
 import SwiftUI
 
 @main
 struct MmsApp: App {
+    @Injected(\.networkConfig) var networkConfig
     init() {
-        doInitKoin(networkConfig: NetworkConfigImpl())
+        doInitKoin(networkConfig: networkConfig)
     }
 
     let module: BrandModule = .init()
@@ -13,12 +15,4 @@ struct MmsApp: App {
             ContentView()
         }
     }
-}
-
-final class NetworkConfigImpl: NetworkConfig {
-    var debug: Bool = true
-
-    var downloadHost: String = ""
-
-    var host: String = ""
 }
