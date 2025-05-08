@@ -1,0 +1,166 @@
+include:
+  - project: 'app/apputils/pipeline-template'
+    ref: master
+    file:
+      - '.before_script_template.yml'
+
+.release_rules:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_REF_NAME == "master"
+      when: on_success
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_TAG
+      when: on_success
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH =~ /^([0-9]+\.[0-9]+\.[0-9]+)-hotfix$/
+      when: on_success
+
+.formal_rules:
+  rules:
+    - if: $CI_COMMIT_REF_NAME == "master"
+      when: never
+    - if: $TARGET_ENVIRONMENT == "pre"
+      when: never
+    - if: $CI_COMMIT_TAG && $CI_PIPELINE_SOURCE == "web"
+      when: on_success
+
+.hotfix_rules:
+  rules:
+    - if: $CI_COMMIT_BRANCH =~ /^([0-9]+\.[0-9]+\.[0-9]+)-hotfix$/
+      when: on_success
+
+.qat_rules:
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - if: $CI_COMMIT_BRANCH =~ /^([0-9]+\.[0-9]+\.[0-9]+)-hotfix$/
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_REF_NAME == "master"
+      when: on_success
+
+.qat_with_stg_rules:
+  rules:
+    - if: $PUBLISH_QAT_WITH_STG == "true" && $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_REF_NAME == "master"
+      when: on_success
+
+stages:
+  - development
+  - versionSync    # Calculate and compare the release version with the previous one
+  - release        # trigger release stream for QAT/STG/PRE/PRO
+  - notify
+
+variables:
+  TARGET_ENVIRONMENT:
+    value: "qat"
+    options:
+      - "qat"
+      - "stg"
+      - "pre"
+    description: "The deployment target. Set to 'qat' by default."
+  BUILD_VARIABLE_PATH:
+    value: "/Users/app/$CI_PROJECT_NAME/buildVariables/"
+
+get_release_version:
+  variables:
+    GIT_STRATEGY: clone
+    # CI_DEBUG_TRACE: "true"
+  tags:
+    - ios-agent-release
+  rules:
+    - !reference [ .qat_rules, rules ]
+  stage: versionSync
+  script:
+    - |
+      echo "SELECT_ENVIRONMENT=qat" >> variables.env
+      last_tag=$(get_common_last_tag)
+      previous_version=$(parse_version_core $last_tag)
+      echo "last tag = $last_tag($previous_version)"
+      echo "PREVIOUS_VERSION=$previous_version" >> variables.env
+      commit_messages=$(fetch_commits_since_tag_to_head "$last_tag")
+      jira_tickets=$(extract_jira_tickets "$commit_messages")
+      jira_tickets=$(echo "$jira_tickets" | tr '\n' ' ')    
+      jira_tickets=$(echo "$jira_tickets" | sed 's/^[ \t]*//;s/[ \t]*$//;s/[[:space:]]\+/ /g')
+      echo "RELATED_ISSUE=$jira_tickets" >> variables.env
+      echo "Get RELATED_ISSUE:$jira_tickets"
+      version=$(get_next_version "$previous_version" "$FORCE_UPDATE" "$BREAKING_CHANGE" "$jira_tickets")
+      echo "RELEASE_VERSION=$version" >> variables.env
+      echo "Release Version:$version Last Version:$previous_version"
+  artifacts:
+    reports:
+      dotenv: variables.env
+
+build_artifacts:
+  tags:
+    - ios-agent-release
+  needs:
+    - job: get_release_version
+  stage: release
+  variables:
+    RELEASE_VERSION: "$RELEASE_VERSION"
+    BUILD_NUMBER: "$CI_PIPELINE_IID"
+    BUILD_ENVIRONMENT: "$TARGET_ENVIRONMENT"
+    KEYSTORE_PATH: "~/kto-keystore"
+  rules:
+    - !reference [ .release_rules, rules ]
+  script:
+    - |
+      TARGET_ENV=$(echo "$TARGET_ENVIRONMENT" | tr '[:upper:]' '[:lower:]')
+      echo "build env ${ReleaseTag}(${BUILD_NUMBER}) to $TARGET_ENVIRONMENT"
+        
+tag_release_version:
+  tags:
+    - ios-agent-release
+  stage: release
+  needs:
+    - job: get_release_version
+    - job: build_artifacts
+  variables:
+    CI_DEBUG_TRACE: "true"
+    RELEASE_VERSION: "$RELEASE_VERSION"
+    BUILD_NUMBER: "$CI_PIPELINE_IID"
+    BUILD_ENVIRONMENT: "$TARGET_ENVIRONMENT"
+  rules:
+    - !reference [ .release_rules, rules ]
+  script:
+    - |
+      tagRelease "$BUILD_ENVIRONMENT" "$BUILD_NUMBER" "$RELEASE_VERSION"
+      echo "tagRelease $RELEASE_VERSION ${BUILD_NUMBER} on ${TARGET_ENVIRONMENT} for ${TARGET_USER}"
+
+update_jira_issues:
+  tags:
+    - ios-agent-release
+  stage: release
+  needs:
+    - job: get_release_version
+    - job: tag_release_version
+  rules:
+    - !reference [ .release_rules, rules ]
+  script:
+    - |
+      TARGET_ENV=$(echo "$TARGET_ENVIRONMENT" | tr '[:upper:]' '[:lower:]')
+      echo "update jira issues $RELATED_ISSUE with $RELEASE_VERSION"
+      update_publish_jira_tickets "release to $TARGET_ENVIRONMENT" "zeta2-$RELEASE_VERSION-$TARGET_ENVIRONMENT" $RELATED_ISSUE
+
+notify_release:
+  stage: notify
+  tags:
+    - ios-agent-release
+  needs:
+    - job: get_release_version
+    - job: update_jira_issues
+  rules:
+    - !reference [ .release_rules, rules ]
+  variables:
+    ISSUE_HOST: "https://jira.higgstar.com/issues/?jql=project%20%3D%20PD%20AND%20labels%20%3D%20"
+    DOWNLOAD_PAGE: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/zeta2/${RELEASE_VERSION}"
+  script:
+    - |
+      TARGET_ENV=$(echo "$TARGET_ENVIRONMENT" | tr '[:upper:]' '[:lower:]')
+      issue_link="${ISSUE_HOST}zeta2-${RELEASE_VERSION}-${TARGET_ENVIRONMENT}"
+      oldVersion=$PREVIOUS_VERSION
+      newVersion=$RELEASE_VERSION        
+      DOWNLOAD_FILE="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/zeta2/${RELEASE_VERSION}/zeta2-${TARGET_USER}-${TARGET_ENVIRONMENT}.apk"      
+      echo "version: $oldVersion to $newVersion on $TARGET_ENV"
+      message_payload=""K
+        DOWNLOAD_PAGE="[link]($DOWNLOAD_PAGE)"
+        DOWNLOAD_PAYLOAD="[pro]($DOWNLOAD_FILE)"
+        message_payload=$(create_new_kto_notify  "${CI_PROJECT_NAME} released" "$oldVersion" "$newVersion" "$TARGET_ENVIRONMENT" "$DOWNLOAD_PAGE" "$issue_link" "$DOWNLOAD_PAYLOAD")
+        curl -H "Content-Type: application/json" -d "${message_payload}" ${APP_ALERT_WEBHOOK_URL}
