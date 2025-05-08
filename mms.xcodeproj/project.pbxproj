@@ -87,7 +87,7 @@
 				28F14D8A2DCB6A2800486405 /* production.xcconfig */,
 				28F14D8B2DCB6A2800486405 /* qat.xcconfig */,
 				28F14D8C2DCB6A2800486405 /* staging.xcconfig */,
-				28865B9D2CD9B1A50016445A /* Mms */,
+				28865B9D2CD9B1A50016445A /* mms */,
 				28865BAE2CD9B1A70016445A /* mmsTests */,
 				28865BB82CD9B1A70016445A /* mmsUITests */,
 				28865B9C2CD9B1A50016445A /* Products */,
@@ -104,7 +104,7 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		28865B9D2CD9B1A50016445A /* Mms */ = {
+		28865B9D2CD9B1A50016445A /* mms */ = {
 			isa = PBXGroup;
 			children = (
 				28F14D982DCB6AB300486405 /* Info.plist */,
@@ -114,7 +114,7 @@
 				28865BA22CD9B1A70016445A /* Assets.xcassets */,
 				28865BA42CD9B1A70016445A /* Preview Content */,
 			);
-			path = Mms;
+			path = mms;
 			sourceTree = "<group>";
 		};
 		28865BA42CD9B1A70016445A /* Preview Content */ = {
