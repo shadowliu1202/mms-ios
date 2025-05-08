@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		283BD5E12DCC5BE200E9D65A /* Core.swift in Sources */ = {isa = PBXBuildFile; fileRef = 283BD5E02DCC5BDF00E9D65A /* Core.swift */; };
+		283BD5E42DCC7CF100E9D65A /* KMPNativeCoroutinesAsync in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E32DCC7CF100E9D65A /* KMPNativeCoroutinesAsync */; };
+		283BD5E62DCC7CF100E9D65A /* KMPNativeCoroutinesCombine in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E52DCC7CF100E9D65A /* KMPNativeCoroutinesCombine */; };
+		283BD5E82DCC7CF100E9D65A /* KMPNativeCoroutinesCore in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E72DCC7CF100E9D65A /* KMPNativeCoroutinesCore */; };
 		28865B9F2CD9B1A50016445A /* MmsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28865B9E2CD9B1A50016445A /* MmsApp.swift */; };
 		28865BA12CD9B1A50016445A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28865BA02CD9B1A50016445A /* ContentView.swift */; };
 		28865BA32CD9B1A70016445A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 28865BA22CD9B1A70016445A /* Assets.xcassets */; };
@@ -14,8 +18,10 @@
 		28865BB02CD9B1A70016445A /* mmsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28865BAF2CD9B1A70016445A /* mmsTests.swift */; };
 		28865BBA2CD9B1A70016445A /* mmsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28865BB92CD9B1A70016445A /* mmsUITests.swift */; };
 		28865BBC2CD9B1A70016445A /* mmsUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28865BBB2CD9B1A70016445A /* mmsUITestsLaunchTests.swift */; };
-		28865BCA2CD9B3220016445A /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 28865BC92CD9B3220016445A /* Shared */; };
+		28CFD99E2DCC553700C2329A /* Factory in Frameworks */ = {isa = PBXBuildFile; productRef = 28CFD99D2DCC553700C2329A /* Factory */; };
 		28F14D8F2DCB6A3D00486405 /* EnviromentUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28F14D8D2DCB6A3D00486405 /* EnviromentUtils.swift */; };
+		28F5BCEC2DCC8ED900CA113D /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 28F5BCEB2DCC8ED900CA113D /* Shared */; };
+		28F5BE352DCC91F400CA113D /* BrandModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28F5BE342DCC91F000CA113D /* BrandModule.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -36,6 +42,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		283BD5E02DCC5BDF00E9D65A /* Core.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core.swift; sourceTree = "<group>"; };
 		28865B9B2CD9B1A50016445A /* mms.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = mms.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		28865B9E2CD9B1A50016445A /* MmsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MmsApp.swift; sourceTree = "<group>"; };
 		28865BA02CD9B1A50016445A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -52,6 +59,8 @@
 		28F14D8C2DCB6A2800486405 /* staging.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = staging.xcconfig; sourceTree = "<group>"; };
 		28F14D8D2DCB6A3D00486405 /* EnviromentUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnviromentUtils.swift; sourceTree = "<group>"; };
 		28F14D982DCB6AB300486405 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		28F5BCE62DCC88CC00CA113D /* shared.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = shared.xcframework; path = ../../brandfoundation/shared/build/XCFrameworks/debug/shared.xcframework; sourceTree = "<group>"; };
+		28F5BE342DCC91F000CA113D /* BrandModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandModule.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -59,7 +68,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				28865BCA2CD9B3220016445A /* Shared in Frameworks */,
+				28F5BCEC2DCC8ED900CA113D /* Shared in Frameworks */,
+				283BD5E82DCC7CF100E9D65A /* KMPNativeCoroutinesCore in Frameworks */,
+				283BD5E62DCC7CF100E9D65A /* KMPNativeCoroutinesCombine in Frameworks */,
+				28CFD99E2DCC553700C2329A /* Factory in Frameworks */,
+				283BD5E42DCC7CF100E9D65A /* KMPNativeCoroutinesAsync in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -80,6 +93,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		283BD4982DCC5BB900E9D65A /* DI */ = {
+			isa = PBXGroup;
+			children = (
+				283BD5E02DCC5BDF00E9D65A /* Core.swift */,
+				28F5BE342DCC91F000CA113D /* BrandModule.swift */,
+			);
+			path = DI;
+			sourceTree = "<group>";
+		};
 		28865B922CD9B1A50016445A = {
 			isa = PBXGroup;
 			children = (
@@ -90,6 +112,7 @@
 				28865B9D2CD9B1A50016445A /* mms */,
 				28865BAE2CD9B1A70016445A /* mmsTests */,
 				28865BB82CD9B1A70016445A /* mmsUITests */,
+				28F5BCE52DCC88CC00CA113D /* Frameworks */,
 				28865B9C2CD9B1A50016445A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -108,6 +131,7 @@
 			isa = PBXGroup;
 			children = (
 				28F14D982DCB6AB300486405 /* Info.plist */,
+				283BD4982DCC5BB900E9D65A /* DI */,
 				28F14D8E2DCB6A3D00486405 /* Utils */,
 				28865B9E2CD9B1A50016445A /* MmsApp.swift */,
 				28865BA02CD9B1A50016445A /* ContentView.swift */,
@@ -150,6 +174,14 @@
 			path = Utils;
 			sourceTree = "<group>";
 		};
+		28F5BCE52DCC88CC00CA113D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				28F5BCE62DCC88CC00CA113D /* shared.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -167,7 +199,11 @@
 			);
 			name = mms;
 			packageProductDependencies = (
-				28865BC92CD9B3220016445A /* Shared */,
+				28CFD99D2DCC553700C2329A /* Factory */,
+				283BD5E32DCC7CF100E9D65A /* KMPNativeCoroutinesAsync */,
+				283BD5E52DCC7CF100E9D65A /* KMPNativeCoroutinesCombine */,
+				283BD5E72DCC7CF100E9D65A /* KMPNativeCoroutinesCore */,
+				28F5BCEB2DCC8ED900CA113D /* Shared */,
 			);
 			productName = mms;
 			productReference = 28865B9B2CD9B1A50016445A /* mms.app */;
@@ -242,7 +278,9 @@
 			);
 			mainGroup = 28865B922CD9B1A50016445A;
 			packageReferences = (
-				28865BC82CD9B3220016445A /* XCRemoteSwiftPackageReference "brand-foundation" */,
+				28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */,
+				283BD5E22DCC7CF100E9D65A /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */,
+				28F5BCEA2DCC896B00CA113D /* XCRemoteSwiftPackageReference "brand-foundation" */,
 			);
 			productRefGroup = 28865B9C2CD9B1A50016445A /* Products */;
 			projectDirPath = "";
@@ -287,7 +325,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				28F14D8F2DCB6A3D00486405 /* EnviromentUtils.swift in Sources */,
+				28F5BE352DCC91F400CA113D /* BrandModule.swift in Sources */,
 				28865BA12CD9B1A50016445A /* ContentView.swift in Sources */,
+				283BD5E12DCC5BE200E9D65A /* Core.swift in Sources */,
 				28865B9F2CD9B1A50016445A /* MmsApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -459,7 +499,6 @@
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 277T679FZ2;
 				ENABLE_PREVIEWS = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mms/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -494,7 +533,6 @@
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 277T679FZ2;
 				ENABLE_PREVIEWS = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mms/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -662,7 +700,6 @@
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 277T679FZ2;
 				ENABLE_PREVIEWS = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mms/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -792,7 +829,6 @@
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 277T679FZ2;
 				ENABLE_PREVIEWS = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mms/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -929,7 +965,6 @@
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 277T679FZ2;
 				ENABLE_PREVIEWS = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mms/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -1066,7 +1101,6 @@
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 277T679FZ2;
 				ENABLE_PREVIEWS = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mms/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -1184,20 +1218,56 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		28865BC82CD9B3220016445A /* XCRemoteSwiftPackageReference "brand-foundation" */ = {
+		283BD5E22DCC7CF100E9D65A /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation.git";
+			repositoryURL = "https://github.com/rickclephas/KMP-NativeCoroutines.git";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+		28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/hmlongco/Factory";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.0.11;
+				minimumVersion = 2.4.3;
+			};
+		};
+		28F5BCEA2DCC896B00CA113D /* XCRemoteSwiftPackageReference "brand-foundation" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.0.12;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		28865BC92CD9B3220016445A /* Shared */ = {
+		283BD5E32DCC7CF100E9D65A /* KMPNativeCoroutinesAsync */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 28865BC82CD9B3220016445A /* XCRemoteSwiftPackageReference "brand-foundation" */;
+			package = 283BD5E22DCC7CF100E9D65A /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */;
+			productName = KMPNativeCoroutinesAsync;
+		};
+		283BD5E52DCC7CF100E9D65A /* KMPNativeCoroutinesCombine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 283BD5E22DCC7CF100E9D65A /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */;
+			productName = KMPNativeCoroutinesCombine;
+		};
+		283BD5E72DCC7CF100E9D65A /* KMPNativeCoroutinesCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 283BD5E22DCC7CF100E9D65A /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */;
+			productName = KMPNativeCoroutinesCore;
+		};
+		28CFD99D2DCC553700C2329A /* Factory */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */;
+			productName = Factory;
+		};
+		28F5BCEB2DCC8ED900CA113D /* Shared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 28F5BCEA2DCC896B00CA113D /* XCRemoteSwiftPackageReference "brand-foundation" */;
 			productName = Shared;
 		};
 /* End XCSwiftPackageProductDependency section */

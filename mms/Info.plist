@@ -2,7 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>AppTest</key>
+	<key>AppName</key>
 	<string>$(APP_NAME)</string>
+	<key>PortalHost</key>
+	<string>$(HOST)</string>
 </dict>
 </plist>
