@@ -137,7 +137,7 @@ update_jira_issues:
     - |
       TARGET_ENV=$(echo "$TARGET_ENVIRONMENT" | tr '[:upper:]' '[:lower:]')
       echo "update jira issues $RELATED_ISSUE with $RELEASE_VERSION"
-      update_publish_jira_tickets "release to $TARGET_ENVIRONMENT" "zeta2-$RELEASE_VERSION-$TARGET_ENVIRONMENT" $RELATED_ISSUE
+      update_publish_jira_tickets "release to $TARGET_ENVIRONMENT" "mms-ios-$RELEASE_VERSION-$TARGET_ENVIRONMENT" $RELATED_ISSUE
 
 notify_release:
   stage: notify
