@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -22,6 +22,12 @@
 		28F14D8F2DCB6A3D00486405 /* EnviromentUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28F14D8D2DCB6A3D00486405 /* EnviromentUtils.swift */; };
 		28F5BCEC2DCC8ED900CA113D /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 28F5BCEB2DCC8ED900CA113D /* Shared */; };
 		28F5BE352DCC91F400CA113D /* BrandModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28F5BE342DCC91F000CA113D /* BrandModule.swift */; };
+		28FDCA982DD31FAF00000A95 /* FactoryTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 28FDCA972DD31FAF00000A95 /* FactoryTesting */; };
+		28FDCBE42DD34B4400000A95 /* MmsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28FDCBE32DD34B3D00000A95 /* MmsViewModel.swift */; };
+		28FDCD2E2DD4323900000A95 /* LobbyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28FDCD2C2DD4323200000A95 /* LobbyScreen.swift */; };
+		28FDCE7A2DD43DB700000A95 /* NavigationMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28FDCE792DD43DB500000A95 /* NavigationMenu.swift */; };
+		28FDCE7C2DD43E8C00000A95 /* TestScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28FDCE7B2DD43E8700000A95 /* TestScreen.swift */; };
+		28FDCE7E2DD43EA200000A95 /* ToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28FDCE7D2DD43EA100000A95 /* ToolbarView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -61,7 +67,16 @@
 		28F14D982DCB6AB300486405 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		28F5BCE62DCC88CC00CA113D /* shared.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = shared.xcframework; path = ../../brandfoundation/shared/build/XCFrameworks/debug/shared.xcframework; sourceTree = "<group>"; };
 		28F5BE342DCC91F000CA113D /* BrandModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandModule.swift; sourceTree = "<group>"; };
+		28FDCBE32DD34B3D00000A95 /* MmsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MmsViewModel.swift; sourceTree = "<group>"; };
+		28FDCD2C2DD4323200000A95 /* LobbyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyScreen.swift; sourceTree = "<group>"; };
+		28FDCE792DD43DB500000A95 /* NavigationMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationMenu.swift; sourceTree = "<group>"; };
+		28FDCE7B2DD43E8700000A95 /* TestScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestScreen.swift; sourceTree = "<group>"; };
+		28FDCE7D2DD43EA100000A95 /* ToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		28FDCA9B2DD346FA00000A95 /* Landing */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Landing; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		28865B982CD9B1A50016445A /* Frameworks */ = {
@@ -80,6 +95,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				28FDCA982DD31FAF00000A95 /* FactoryTesting in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -133,8 +149,9 @@
 				28F14D982DCB6AB300486405 /* Info.plist */,
 				283BD4982DCC5BB900E9D65A /* DI */,
 				28F14D8E2DCB6A3D00486405 /* Utils */,
+				28FDCA992DD346AA00000A95 /* UI */,
 				28865B9E2CD9B1A50016445A /* MmsApp.swift */,
-				28865BA02CD9B1A50016445A /* ContentView.swift */,
+				28FDCBE32DD34B3D00000A95 /* MmsViewModel.swift */,
 				28865BA22CD9B1A70016445A /* Assets.xcassets */,
 				28865BA42CD9B1A70016445A /* Preview Content */,
 			);
@@ -182,6 +199,27 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		28FDCA992DD346AA00000A95 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				28FDCA9B2DD346FA00000A95 /* Landing */,
+				28FDCA9A2DD346F400000A95 /* Lobby */,
+				28865BA02CD9B1A50016445A /* ContentView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		28FDCA9A2DD346F400000A95 /* Lobby */ = {
+			isa = PBXGroup;
+			children = (
+				28FDCE7D2DD43EA100000A95 /* ToolbarView.swift */,
+				28FDCE7B2DD43E8700000A95 /* TestScreen.swift */,
+				28FDCE792DD43DB500000A95 /* NavigationMenu.swift */,
+				28FDCD2C2DD4323200000A95 /* LobbyScreen.swift */,
+			);
+			path = Lobby;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -196,6 +234,9 @@
 			buildRules = (
 			);
 			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				28FDCA9B2DD346FA00000A95 /* Landing */,
 			);
 			name = mms;
 			packageProductDependencies = (
@@ -324,7 +365,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				28FDCE7E2DD43EA200000A95 /* ToolbarView.swift in Sources */,
+				28FDCBE42DD34B4400000A95 /* MmsViewModel.swift in Sources */,
+				28FDCD2E2DD4323900000A95 /* LobbyScreen.swift in Sources */,
 				28F14D8F2DCB6A3D00486405 /* EnviromentUtils.swift in Sources */,
+				28FDCE7C2DD43E8C00000A95 /* TestScreen.swift in Sources */,
+				28FDCE7A2DD43DB700000A95 /* NavigationMenu.swift in Sources */,
 				28F5BE352DCC91F400CA113D /* BrandModule.swift in Sources */,
 				28865BA12CD9B1A50016445A /* ContentView.swift in Sources */,
 				283BD5E12DCC5BE200E9D65A /* Core.swift in Sources */,
@@ -1269,6 +1315,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 28F5BCEA2DCC896B00CA113D /* XCRemoteSwiftPackageReference "brand-foundation" */;
 			productName = Shared;
+		};
+		28FDCA972DD31FAF00000A95 /* FactoryTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */;
+			productName = FactoryTesting;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
