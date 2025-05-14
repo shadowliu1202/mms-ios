@@ -4,6 +4,7 @@ import SwiftUI
 
 @main
 struct MmsApp: App {
+    @StateObject var mmsViewModel = MmsViewModel()
     @Injected(\.networkConfig) var networkConfig
     init() {
         doInitKoin(networkConfig: networkConfig)
@@ -12,7 +13,10 @@ struct MmsApp: App {
     let module: BrandModule = .init()
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationStack {
+                ContentView()
+            }
+            .environmentObject(mmsViewModel)
         }
     }
 }

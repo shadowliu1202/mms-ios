@@ -3,19 +3,19 @@ import KMPNativeCoroutinesAsync
 import SwiftUI
 
 struct ContentView: View {
+    @EnvironmentObject var vm: MmsViewModel
+    @Environment(\.scenePhase) var scenePhase
+    @State var path = NavigationPath()
+    @State private var isReady: Bool = false
     @StateObject private var testModel = TestModel()
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-
-            Button("Test") {
-                testModel.test()
+        ZStack {
+            if vm.isLoggedIn {
+                LobbyScreen().id("Lobby")
+            } else {
+                LandingScreen().id("Landing")
             }
         }
-        .padding()
     }
 }
 
