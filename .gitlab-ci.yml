@@ -58,6 +58,36 @@ variables:
   BUILD_VARIABLE_PATH:
     value: "/Users/app/$CI_PROJECT_NAME/buildVariables/"
 
+quality_analyze:
+  image:
+    name: sonarsource/sonar-scanner-cli:latest
+    entrypoint: [""]
+  stage: development
+  variables:
+    SONAR_HOST_URL: https://sonarcloud.io
+    CI_DEBUG_TRACE: "true"
+    GIT_DEPTH: 0
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
+  rules:
+    - if: ($CI_PIPELINE_SOURCE == "merge_request_event")
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  tags:
+    - app-test-runner
+  cache:
+    key: "${CI_JOB_NAME}"
+    paths:
+      - .sonar/cache
+  script:
+    - sonar-scanner
+  # artifacts:
+  #   paths:
+  #     - shared/build/test-results
+  #   reports:
+  #     junit:
+  #       - shared/build/test-results/**/TEST-*.xml
+  #   expire_in: 2 week
+
+
 get_release_version:
   variables:
     GIT_STRATEGY: clone
