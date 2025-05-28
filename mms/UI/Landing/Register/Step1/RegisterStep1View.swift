@@ -15,15 +15,15 @@ extension View {
 struct RegisterStep1View: View {
     struct Destination: Hashable {}
     
-    @AppStorage("locale") var cultureCode: String?
+    @AppStorage("locale") private var localeString: String = SupportLocaleCompanion().list().first!.cultureCode
     @Environment(\.navigator) private var navigator
 
     var body: some View {
         RegisterStep1Content(
             activeLocales: SupportLocaleCompanion().list(),
-            currentLocale: SupportLocaleCompanion().create(language: cultureCode!),
+            currentLocale: SupportLocaleCompanion().create(language: localeString),
             onNavToStep2: { navigator.append(RegisterStep2Route.Destination()) },
-            onLocaleSelect: { locale in cultureCode = locale.cultureCode },
+            onLocaleSelect: { locale in localeString = locale.cultureCode },
             moveToTerms: { navigator.append(TermsView.Destination()) }
         )
     }

@@ -3,7 +3,6 @@ import shared
 import SimpleToast
 import SwiftUI
 
-@main
 struct MmsApp: App {
     @AppStorage("locale") private var localeString: String = SupportLocaleCompanion().list().first!.cultureCode
     @StateObject var mmsViewModel = MmsViewModel()
@@ -28,12 +27,9 @@ struct MmsApp: App {
                     alignment: .bottom,
                     hideAfter: 2,
                     modifierType: .slide
-                )
-            ) {
-                if let item = toastItem {
-                    ToastView(item: item)
-                }
-            }
+                ),
+                content: { ToastView(item: $0) }
+            )
             .onNavigator(
                 { mmsViewModel.path.append($0) },
                 { mmsViewModel.path.removeLast(mmsViewModel.path.count) }

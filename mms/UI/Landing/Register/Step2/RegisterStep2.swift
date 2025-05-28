@@ -29,7 +29,7 @@ class RegisterStep2: ComposeObservableObject<RegisterStep2.Event> {
     func initialize() async {
         do {
             otpStatus = try await portalAdapter.getCommonOtpStatus()
-            if !otpStatus.isSmsActive { accountType = .email }
+            if !otpStatus.isSmsActive && otpStatus.isMailActive { accountType = .email }
         } catch {
             publisher = .error(error)
         }

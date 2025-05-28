@@ -1,0 +1,10 @@
+[modules.zeta2]
+output = "mmsTests/GeneratedMocks.swift"
+imports = []
+testableImports = ["mms"]
+sources = [
+    "mms/**/*.swift",
+]
+exclude = [
+    "AsyncScheduler", "AsyncSchedulerFactory", "NavItem"
+]
