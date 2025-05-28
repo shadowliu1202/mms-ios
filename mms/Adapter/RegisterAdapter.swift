@@ -9,7 +9,7 @@ protocol RegisterAdapter {
     func verifyRegistration(accountIdentify: String, accountPassword: String) async throws
 }
 
-class RegisterAdapterImpl: RegisterAdapter {
+final class RegisterAdapterImpl: RegisterAdapter {
     private let appService: RegisterAppService
 
     init(brandModule: BrandModule) {

@@ -74,18 +74,11 @@ platform :ios do
   end
 
   lane :tests do
-    run_tests(
-      scheme: "KTO-UnitTests",
-      output_types: 'junit,html',
-      output_files: "KTO_UnitTests_junit.xml,KTO_UnitTests.html"
-    )
-  end
-
-  lane :AIOTests do
-    run_tests(
-      scheme: "AIO-unitTests",
-      output_types: 'junit,html',
-      output_files: "junit.xml,report.html"
+    scan(
+      clean: true,
+      scheme: "qat",
+      xcodebuild_formatter: "xcbeautify",
+      parallel_testing: false
     )
   end
 

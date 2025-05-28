@@ -36,6 +36,7 @@ struct RegisterStep2View: View {
             locale: viewModel.locale,
             requestRegister: viewModel.requestRegister
         )
+        .task { await viewModel.initialize() }
         .onConsume({ _ in }, viewModel) { event in
             switch event {
             case .blocked:
@@ -112,11 +113,14 @@ private struct Content: View {
                     switch type {
                     case .mobile:
                         phoneForm()
+                            .tag("mobile")
                     case .email:
                         emailForm()
+                            .tag("email")
                     }
                 }
             }
+            .tag("tabView")
             .tabViewStyle(.page(indexDisplayMode: .never))
             .ignoresSafeArea(.container, edges: .bottom)
         }

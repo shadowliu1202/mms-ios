@@ -44,6 +44,7 @@ include:
 stages:
   - development
   - versionSync    # Calculate and compare the release version with the previous one
+  - sanityTesting
   - release        # trigger release stream for QAT/STG/PRE/PRO
   - notify
 
@@ -194,3 +195,39 @@ notify_release:
         DOWNLOAD_PAYLOAD="[pro]($DOWNLOAD_FILE)"
         message_payload=$(create_new_kto_notify  "${CI_PROJECT_NAME} released" "$oldVersion" "$newVersion" "$TARGET_ENVIRONMENT" "$DOWNLOAD_PAGE" "$issue_link" "$DOWNLOAD_PAYLOAD")
         curl -H "Content-Type: application/json" -d "${message_payload}" ${APP_ALERT_WEBHOOK_URL}
+
+testing:
+  rules:
+    - if: ($CI_PIPELINE_SOURCE == "merge_request_event")
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_PIPELINE_SCHEDULE_DESCRIPTION == "Auto Integration Test"
+  stage: sanityTesting
+  tags:
+    - ios-agent-release
+  script:
+    - |
+      fastlane tests
+  artifacts:
+    when: always
+    paths:
+      - "fastlane/test_output/"
+    reports:
+      junit:
+        - "fastlane/test_output/report.junit"
+    expire_in: 2 week
+
+notify_failure:
+  needs:
+    - job: testing
+      optional: true
+  stage: sanityTesting
+  rules:
+    - if: ($CI_PIPELINE_SOURCE == "merge_request_event")
+      when: on_failure
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_PIPELINE_SCHEDULE_DESCRIPTION == "Auto Integration Test"
+      when: on_failure
+  tags:
+    - app-test-runner
+  script:
+    - |
+      message_payload=$(create_notify "${CI_PROJECT_NAME} auto test" "Test Fail!!([pipeline]($CI_PIPELINE_URL)) at {{DATE(${CI_JOB_STARTED_AT}, SHORT)}}")
+      curl -H "Content-Type: application/json" -d "${message_payload}" ${APP_ALERT_WEBHOOK_URL}
