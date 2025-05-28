@@ -4,7 +4,13 @@
 <dict>
 	<key>AppName</key>
 	<string>$(APP_NAME)</string>
+	<key>WebHost</key>
+	<string>$(WEB_HOST)</string>
 	<key>PortalHost</key>
 	<string>$(HOST)</string>
+	<key>PortalHostBackup</key>
+	<string>$(BACKUP_HOST)</string>
+	<key>Environment</key>
+	<string>$(ENV)</string>
 </dict>
 </plist>

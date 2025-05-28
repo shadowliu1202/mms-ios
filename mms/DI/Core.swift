@@ -1,8 +1,47 @@
 import Factory
+import Foundation
 import shared
 
 extension Container {
+    var asyncScheduler: Factory<AsyncSchedulerFactory> {
+        self { TaskAsyncSchedulerFactory() }.singleton
+    }
+
     var networkConfig: Factory<NetworkConfig> {
-        self { EnviromentUtils.networkConfig() }.singleton
+        self {
+            NetworkConfigImpl(
+                self.baseConfiguration().isDebug,
+                self.brandConfiguration().webHosts.first!,
+                self.brandConfiguration().apiHosts.first!
+            )
+        }.singleton
+    }
+
+    var userDefaults: Factory<UserDefaults> {
+        self { UserDefaults.standard }.singleton
+    }
+
+    var baseConfiguration: Factory<BaseConfiguration> {
+        self { BaseConfiguration.create() }.singleton
+    }
+
+    var brandConfiguration: Factory<BrandConfiguration> {
+        self { BrandConfiguration.create(self.baseConfiguration()) }.singleton
+    }
+
+    var uiConfiguration: Factory<UiConfiguration> {
+        self { UiConfiguration(baseConfiguration: self.baseConfiguration()) }.singleton
+    }
+}
+
+private final class NetworkConfigImpl: NetworkConfig {
+    let debug: Bool
+    let downloadHost: String
+    let host: String
+
+    init(_ debug: Bool, _ downloadHost: String, _ host: String) {
+        self.debug = debug
+        self.downloadHost = downloadHost
+        self.host = host
     }
 }

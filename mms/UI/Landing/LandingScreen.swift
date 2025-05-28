@@ -1,35 +1,10 @@
 import SwiftUI
 
-struct LandingScreen : View {
-    @EnvironmentObject var vm: MmsViewModel
+struct LandingScreen: View {
     @Environment(\.scenePhase) var scenePhase
-    @State var path = NavigationPath()
-    
-    @StateObject private var testModel = TestModel()
+
     var body: some View {
-        NavigationStack(path: $path) {
-            VStack {
-                Image(systemName: "globe")
-                    .imageScale(.large)
-                    .foregroundStyle(.tint)
-                Text("Hello, world!")
-                Button("Test") {
-                    Task{
-                        await vm.login()
-                    }
-                }
-                NavigationLink(value: RegisterRoute(), label: {
-                    Text("Register")
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 12)
-                        .foregroundStyle(.gray)
-                })
-            }
+        LoginScreen()
             .registerDestination()
-            .padding()
-            .frame(minWidth:0, maxWidth: .infinity, minHeight: 0, maxHeight:.infinity)
-            .background(Color.green)
-        }
     }
 }
-

@@ -1,5 +1,7 @@
 #include "base.xcconfig"
 
+ENV = QAT
 APP_NAME = MMS(QAT)
 HOST = kto-qat-app-vn.pivotsite.com
 BACKUP_HOST = kto-qat-app2-vn.pivotsite.com
+WEB_HOST = kto - qat - app - vn.pivotsite.com

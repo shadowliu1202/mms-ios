@@ -1,14 +1,35 @@
+import Factory
 import SwiftUI
 
 @MainActor
 class MmsViewModel: ObservableObject {
+    @Injected(\.uiConfiguration) private var uiConfiguration
+    @Injected(\.userDefaults) private var userDefaults
+
+    @Published var path = NavigationPath()
+    @Published var isCsProcessing = false
     @Published var isLoggedIn = false
-    
-    func login() async{
-        isLoggedIn = true
+    @AppStorage("locale") private var localeIdentifier: String?
+
+    var isAutoUpdateEnabled: Bool {
+        uiConfiguration.enableAutoUpdate
     }
-    
-    func logout() async{
+
+    func login() async {
+        isLoggedIn = true
+        path = .init()
+    }
+
+    func logout() async {
         isLoggedIn = false
+        path = .init()
+    }
+
+    func setLocaleSimplifiedChinese() {
+        localeIdentifier = "zh_Hans"
+    }
+
+    func setLocaleEnglish() {
+        localeIdentifier = "en_US"
     }
 }
