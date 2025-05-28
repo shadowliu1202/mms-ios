@@ -3,9 +3,17 @@ import shared
 
 extension Container {
     var brandModule: Factory<BrandModule> {
-        self { BrandModule.shared }.singleton
+        self {
+            doInitKoin(networkConfig: self.networkConfig())
+            return BrandModule.shared
+        }.singleton
     }
-    var portalAppService: Factory<PortalAppService> {
-        self { self.brandModule().portal() }
+
+    var portalAdapter: Factory<PortalAdapter> {
+        self { PortalAdapterImpl(brandModule: self.brandModule()) }
+    }
+
+    var registerAdapter: Factory<RegisterAdapter> {
+        self { RegisterAdapterImpl(brandModule: self.brandModule()) }
     }
 }

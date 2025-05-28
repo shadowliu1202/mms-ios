@@ -1,57 +1,50 @@
-//
-//  LobbyScreen.swift
-//  mms
-//
-//  Created by Neil on 2025/5/14.
-//
-
 import SwiftUI
 
 struct LobbyScreen: View {
     @State private var isDrawerOpen = false
     @State private var selectedNavigationItem = 0
 
-    
     var body: some View {
-        NavigationStack {
-            ZStack {
-                TabView(selection: $selectedNavigationItem) {
-                    HomeView(isDrawerOpen: $isDrawerOpen)
-                        .tag(0)
-                    FavoriteView(isDrawerOpen: $isDrawerOpen)
-                        .tag(1)
-                    ChatView(isDrawerOpen: $isDrawerOpen)
-                        .tag(2)
-                    ProfileView(isDrawerOpen: $isDrawerOpen)
-                        .tag(3)
-                }
-            if isDrawerOpen {
-                    Color.black.opacity(0.5)
-                        .edgesIgnoringSafeArea(.all)
-                        .onTapGesture {
-                            withAnimation {
-                                isDrawerOpen = false
-                            }
-                        }
-                }
-                
-                NavigationMenu(isShowing: $isDrawerOpen, content: AnyView(DrawerView(selectedNavigationItem: $selectedNavigationItem, isDrawerOpen: $isDrawerOpen)))
+        ZStack {
+            TabView(selection: $selectedNavigationItem) {
+                HomeView(isDrawerOpen: $isDrawerOpen)
+                    .tag(0)
+                FavoriteView(isDrawerOpen: $isDrawerOpen)
+                    .tag(1)
+                ChatView(isDrawerOpen: $isDrawerOpen)
+                    .tag(2)
+                ProfileView(isDrawerOpen: $isDrawerOpen)
+                    .tag(3)
             }
-            .gesture(
-                DragGesture()
-                    .onEnded { value in
-                        if value.translation.width > 50 {
-                            withAnimation {
-                                isDrawerOpen = true
-                            }
-                        } else if value.translation.width < -50 {
-                            withAnimation {
-                                isDrawerOpen = false
-                            }
+            if isDrawerOpen {
+                Color.black.opacity(0.5)
+                    .edgesIgnoringSafeArea(.all)
+                    .onTapGesture {
+                        withAnimation {
+                            isDrawerOpen = false
                         }
                     }
+            }
+
+            NavigationMenu(
+                isShowing: $isDrawerOpen,
+                content: AnyView(DrawerView(selectedNavigationItem: $selectedNavigationItem, isDrawerOpen: $isDrawerOpen))
             )
         }
+        .gesture(
+            DragGesture()
+                .onEnded { value in
+                    if value.translation.width > 50 {
+                        withAnimation {
+                            isDrawerOpen = true
+                        }
+                    } else if value.translation.width < -50 {
+                        withAnimation {
+                            isDrawerOpen = false
+                        }
+                    }
+                }
+        )
     }
 }
 
@@ -60,30 +53,30 @@ enum NavigationDrawerRowType: Int, CaseIterable {
     case favorite
     case chat
     case profile
-    
+
     var title: String {
         switch self {
         case .home:
-            return "Home"
+            "Home"
         case .favorite:
-            return "Favorite"
+            "Favorite"
         case .chat:
-            return "Chat"
+            "Chat"
         case .profile:
-            return "Profile"
+            "Profile"
         }
     }
-    
+
     var iconName: String {
         switch self {
         case .home:
-            return "home"
+            "home"
         case .favorite:
-            return "favorite"
+            "favorite"
         case .chat:
-            return "chat"
+            "chat"
         case .profile:
-            return "profile"
+            "profile"
         }
     }
 }
