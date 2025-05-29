@@ -36,10 +36,10 @@ struct LandingViewScaffold<Content: View, NavContent: NavItem>: View {
             }
         }
         .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
-        .background(.greyScaleDefault, ignoresSafeAreaEdges: .all)
+        .background(.themeColor(for:.background) , ignoresSafeAreaEdges: .all)
         .safeAreaInset(edge: .top, spacing: 0) {
             LandingNavigationBar(navItem: navItem, items: items)
-                .background(.greyScaleDefault.opacity(0.9))
+                .background(.themeColor(for: .barBackground))
         }
         .navigationBarHidden(true)
     }
