@@ -13,6 +13,7 @@ struct LoginScreen: View {
                     .imageScale(.large)
                     .foregroundStyle(.tint)
                 Text("Hello, world!")
+                    .foregroundStyle(.themeColor(for: .primaryLabel))
 
                 Button("Test") {
                     Task {
@@ -27,7 +28,7 @@ struct LoginScreen: View {
                 Button("set English") {
                     vm.setLocaleEnglish()
                 }
-                
+
                 Button("show toast test") {
                     showToast(toastItem: .init(text: "test"))
                 }

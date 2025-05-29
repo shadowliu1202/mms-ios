@@ -2,8 +2,10 @@ import Factory
 import shared
 import SimpleToast
 import SwiftUI
+import Theming
 
 struct MmsApp: App {
+    @State var myThemeManager: ThemeManager = ThemeManager(initialTheme: .default)
     @AppStorage("locale") private var localeString: String = SupportLocaleCompanion().list().first!.cultureCode
     @StateObject var mmsViewModel = MmsViewModel()
     @Injected(\.networkConfig) var networkConfig
@@ -34,6 +36,8 @@ struct MmsApp: App {
                 { mmsViewModel.path.append($0) },
                 { mmsViewModel.path.removeLast(mmsViewModel.path.count) }
             )
+            .preferredColorScheme(.dark)
         }
+        .withThemeManager(themeManager: myThemeManager)
     }
 }
