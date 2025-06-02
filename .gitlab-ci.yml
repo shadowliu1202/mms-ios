@@ -79,6 +79,8 @@ quality_analyze:
     paths:
       - .sonar/cache
   script:
+    - xcodebuild -project mms.xcodeproj/ -scheme qat -derivedDataPath Build/ -destination 'platform=iOS Simulator,OS=18.4,name=iPhone 16 Pro Max' -enableCodeCoverage YES clean build test CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO
+    - bash xccov-to-sonarqube-generic.sh build/Logs/Test/*.xcresult/ > sonarqube-generic-coverage.xml
     - sonar-scanner
   # artifacts:
   #   paths:
