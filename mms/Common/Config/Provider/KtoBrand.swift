@@ -6,9 +6,9 @@ extension BrandConfiguration {
         BrandConfiguration(
             buildEnvironment: baseConfiguration.environment,
             defaultLocale: Vietnam(),
-            apiHosts: [EnvironmentUtils.infoForKey("PortalHost")!, EnvironmentUtils.infoForKey("PortalHostBackup")!],
+            apiHosts: [EnvironmentUtils.get(by: .portalHost), EnvironmentUtils.get(by: .portalHostBackup)],
             downloadHosts: [],
-            webHosts: [EnvironmentUtils.infoForKey("WebHost")!]
+            webHosts: [EnvironmentUtils.get(by: .webHost)]
         )
     }
 }

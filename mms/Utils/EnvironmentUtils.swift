@@ -3,10 +3,17 @@ import shared
 
 class EnvironmentUtils {
     private init() {}
+
+    enum Key: String {
+        case environment = "Environment",
+             webHost = "WebHost",
+             portalHost = "PortalHost",
+             portalHostBackup = "PortalHostBackup"
+    }
 }
 
 extension EnvironmentUtils {
-    static func infoForKey(_ key: String) -> String? {
-        (Bundle.main.infoDictionary?[key] as? String)
+    static func get(by key: EnvironmentUtils.Key) -> String {
+        Bundle.main.infoDictionary?[key.rawValue] as! String
     }
 }

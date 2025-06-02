@@ -32,8 +32,8 @@ struct BaseConfiguration {
     }
 }
 
-extension BaseConfiguration{
+extension BaseConfiguration {
     static func create() -> BaseConfiguration {
-        BaseConfiguration(environment: EnvironmentUtils.infoForKey("Environment")!)
+        BaseConfiguration(environment: EnvironmentUtils.get(by: .environment))
     }
 }
