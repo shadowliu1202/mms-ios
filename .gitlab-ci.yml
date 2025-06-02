@@ -79,7 +79,7 @@ quality_analyze:
     paths:
       - .sonar/cache
   script:
-    - xcodebuild -project mms.xcodeproj/ -scheme qat -derivedDataPath Build/ -destination 'platform=iOS Simulator,OS=18.4,name=iPhone 16 Pro Max' -enableCodeCoverage YES clean build test CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO
+    - xcodebuild -project mms.xcodeproj/ -scheme qat -derivedDataPath Build/ -destination 'platform=iOS Simulator,OS=18.4,name=iPhone 16 Pro Max' -enableCodeCoverage YES -parallel-testing-enabled NO clean build test CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO | xcpretty --test
     - bash xccov-to-sonarqube-generic.sh build/Logs/Test/*.xcresult/ > sonarqube-generic-coverage.xml
     - sonar-scanner
   # artifacts:
@@ -200,7 +200,6 @@ notify_release:
 
 testing:
   rules:
-    - if: ($CI_PIPELINE_SOURCE == "merge_request_event")
     - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_PIPELINE_SCHEDULE_DESCRIPTION == "Auto Integration Test"
   stage: sanityTesting
   tags:
