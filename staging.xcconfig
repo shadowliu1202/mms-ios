@@ -2,6 +2,3 @@
 
 ENV = STG
 APP_NAME = MMS(STG)
-HOST = mobile.staging.support
-BACKUP_HOST = mobile2.staging.support
-WEB_HOST = staging.support

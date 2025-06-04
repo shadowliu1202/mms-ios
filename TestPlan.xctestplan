@@ -1,0 +1,25 @@
+{
+  "configurations" : [
+    {
+      "id" : "A8AD1430-DCA4-41AF-A50C-5BAB2A1D5D74",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:mms.xcodeproj",
+        "identifier" : "28865BAA2CD9B1A70016445A",
+        "name" : "mmsTests"
+      }
+    }
+  ],
+  "version" : 1
+}
