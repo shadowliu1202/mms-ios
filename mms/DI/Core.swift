@@ -9,10 +9,15 @@ extension Container {
 
     var networkConfig: Factory<NetworkConfig> {
         self {
-            NetworkConfigImpl(
+            let candidate = NetworkConfigUtil(
+                portalHosts: self.brandConfiguration().apiHosts,
+                updateHosts: self.brandConfiguration().downloadHosts
+            ).checkHosts()
+            
+            return NetworkConfigImpl(
                 self.baseConfiguration().isDebug,
-                self.brandConfiguration().webHosts.first!,
-                self.brandConfiguration().apiHosts.first!
+                candidate.updateHost,
+                candidate.portalHost
             )
         }.singleton
     }

@@ -60,6 +60,7 @@
 		28F14D8A2DCB6A2800486405 /* production.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = production.xcconfig; sourceTree = "<group>"; };
 		28F14D8B2DCB6A2800486405 /* qat.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = qat.xcconfig; sourceTree = "<group>"; };
 		28F14D8C2DCB6A2800486405 /* staging.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = staging.xcconfig; sourceTree = "<group>"; };
+		65D19B332DEDAC1C00715932 /* TestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = TestPlan.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -116,6 +117,7 @@
 		28865B922CD9B1A50016445A = {
 			isa = PBXGroup;
 			children = (
+				65D19B332DEDAC1C00715932 /* TestPlan.xctestplan */,
 				28F14D892DCB6A2800486405 /* base.xcconfig */,
 				28F14D8A2DCB6A2800486405 /* production.xcconfig */,
 				28F14D8B2DCB6A2800486405 /* qat.xcconfig */,

@@ -2,6 +2,3 @@
 
 ENV = PROD
 APP_NAME = MMS
-HOST = ktovn.app
-BACKUP_HOST = appktovn.com
-WEB_HOST = www.ktovn.com
