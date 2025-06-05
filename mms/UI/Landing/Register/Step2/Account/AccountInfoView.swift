@@ -82,10 +82,10 @@ extension RegisterStep2View {
                 }
                 .padding(.horizontal, 30)
             }
-            .onChange(of: account.identity) { _ in warningMessage = nil }
-            .onChange(of: account.name) { _ in warningMessage = nil }
-            .onChange(of: account.password) { _ in warningMessage = nil }
-            .onChange(of: account.passwordConfirm) { _ in warningMessage = nil }
+            .onChange(of: account.identity) { warningMessage = nil }
+            .onChange(of: account.name) { warningMessage = nil }
+            .onChange(of: account.password) { warningMessage = nil }
+            .onChange(of: account.passwordConfirm) { warningMessage = nil }
         }
 
         @ViewBuilder

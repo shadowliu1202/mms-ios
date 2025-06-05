@@ -6,5 +6,6 @@ struct LandingScreen: View {
     var body: some View {
         LoginScreen()
             .registerDestination()
+            .resetPasswordDestination()
     }
 }

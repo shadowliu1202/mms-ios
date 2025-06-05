@@ -5,10 +5,11 @@ import SwiftUI
 import Theming
 
 struct MmsApp: App {
-    @State var myThemeManager: ThemeManager = ThemeManager(initialTheme: .default)
+    @State var myThemeManager: ThemeManager = .init(initialTheme: .default)
     @AppStorage("locale") private var localeString: String = SupportLocaleCompanion().list().first!.cultureCode
     @StateObject var mmsViewModel = MmsViewModel()
     @Injected(\.networkConfig) var networkConfig
+    @Injected(\.userDefaults) var userDefaults
     @State private var toastItem: ToastItem?
 
     var body: some Scene {
@@ -37,6 +38,7 @@ struct MmsApp: App {
                 { mmsViewModel.path.removeLast(mmsViewModel.path.count) }
             )
             .preferredColorScheme(.dark)
+            .defaultAppStorage(userDefaults)
         }
         .withThemeManager(themeManager: myThemeManager)
     }

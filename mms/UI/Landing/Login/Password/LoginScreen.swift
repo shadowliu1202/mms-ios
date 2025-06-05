@@ -32,6 +32,9 @@ struct LoginScreen: View {
                 Button("show toast test") {
                     showToast(toastItem: .init(text: "test"))
                 }
+                Button("Reset Password") {
+                    navigator.append(ResetPasswordStep1Route.Destination())
+                }
             }
         }
     }
