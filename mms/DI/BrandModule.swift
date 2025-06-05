@@ -16,4 +16,8 @@ extension Container {
     var registerAdapter: Factory<RegisterAdapter> {
         self { RegisterAdapterImpl(brandModule: self.brandModule()) }
     }
+    
+    var resetPasswordAdapter: Factory<ResetPasswordAdapter> {
+        self { ResetPasswordAdapterImpl(brandModule: self.brandModule()) }
+    }
 }

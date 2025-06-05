@@ -8,7 +8,7 @@ extension View {
                 title: .init(destination.title ?? ""),
                 message: .init(destination.message ?? ""),
                 button: .init(destination.button),
-                backAction: { destination.backAction?() }
+                backAction: destination.backAction
             )
         }
     }

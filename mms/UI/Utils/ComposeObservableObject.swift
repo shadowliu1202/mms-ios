@@ -26,8 +26,8 @@ class ComposeObservableObject<T>: ObservableObject, EventConsumer {
 
 extension View {
     func onConsume<Consumer: EventConsumer>(_ errorHandler: @escaping (Error) -> Void, _ consumer: Consumer, _ consume: @escaping (Consumer.CustomEvent) -> Void = { _ in }) -> some View {
-        return onChange(of: consumer.publisher) { event in
-            switch event {
+        return onChange(of: consumer.publisher) { _, newValue in
+            switch newValue {
             case let .error(err):
                 errorHandler(err)
             case .none:
