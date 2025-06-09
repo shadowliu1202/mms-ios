@@ -12,7 +12,7 @@ extension View {
 
 struct ResetPasswordStep3Route: View {
     struct Destination: Hashable {}
-    @StateObject var resetPassword = ResetPassword()
+    @State var resetPassword = ResetPassword()
 
     var body: some View {
         ResetPasswordStep3View(resetPassword: resetPassword)
@@ -21,7 +21,7 @@ struct ResetPasswordStep3Route: View {
 
 struct ResetPasswordStep3View: View {
     @State private var isExitDialogShown = false
-    @ObservedObject var resetPassword: ResetPassword
+    @Bindable var resetPassword: ResetPassword
 
     @Environment(\.showToast) var showToast
     @Environment(\.navigator) var navigator
@@ -133,5 +133,6 @@ struct Step3ContentView_Previews: PreviewProvider {
             onResetPassword: { _ in },
             onConfirmPopBack: {}
         )
+        .environment(\.theme, .default)
     }
 }

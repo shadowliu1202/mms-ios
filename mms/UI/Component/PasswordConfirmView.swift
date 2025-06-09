@@ -28,6 +28,7 @@ struct PasswordConfirmView: View {
                     password: $password,
                     visibilityToggle: { isPasswordVisible.toggle() }
                 )
+                .tag("passwordField")
                 .frame(maxHeight: .infinity)
 
                 Separator(color: .textPrimary, lineWidth: 0.5)
@@ -38,6 +39,7 @@ struct PasswordConfirmView: View {
                     password: $passwordConfirm,
                     visibilityToggle: nil
                 )
+                .tag("confirmPasswordField")
                 .frame(maxHeight: .infinity)
             }
             .frame(height: 120, alignment: .topLeading)
@@ -87,6 +89,7 @@ struct PasswordConfirmView: View {
                         .foregroundStyle(.greyScaleWhite)
                         .focused($isFocus)
                         .accentColor(.primaryDefault)
+                        .tag("inputField")
 
                     if let action = visibilityToggle {
                         Image(systemName: isPasswordVisible ? "eye.fill" : "eye.slash.fill")

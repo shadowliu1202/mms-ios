@@ -17,6 +17,14 @@ protocol EventConsumer {
     func consumed()
 }
 
+@Observable
+class EventPublisher<T> : EventConsumer {
+    var publisher: PublishEvent<T>? = nil
+    func consumed() {
+        publisher = nil
+    }
+}
+
 class ComposeObservableObject<T>: ObservableObject, EventConsumer {
     @Published var publisher: PublishEvent<T>? = nil
     func consumed() {
