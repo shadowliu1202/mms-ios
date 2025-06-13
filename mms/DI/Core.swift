@@ -7,13 +7,21 @@ extension Container {
         self { TaskAsyncSchedulerFactory() }.singleton
     }
 
+    var baseConfiguration: Factory<BaseConfiguration> {
+        self { BaseConfiguration.create() }.singleton
+    }
+
+    var brandConfiguration: Factory<BrandConfiguration> {
+        self { BrandConfiguration.create(self.baseConfiguration()) }.singleton
+    }
+
     var networkConfig: Factory<NetworkConfig> {
         self {
             let candidate = NetworkConfigUtil(
                 portalHosts: self.brandConfiguration().apiHosts,
                 updateHosts: self.brandConfiguration().downloadHosts
             ).checkHosts()
-            
+
             return NetworkConfigImpl(
                 self.baseConfiguration().isDebug,
                 candidate.updateHost,
@@ -26,16 +34,12 @@ extension Container {
         self { UserDefaults.standard }.singleton
     }
 
-    var baseConfiguration: Factory<BaseConfiguration> {
-        self { BaseConfiguration.create() }.singleton
-    }
-
-    var brandConfiguration: Factory<BrandConfiguration> {
-        self { BrandConfiguration.create(self.baseConfiguration()) }.singleton
-    }
-
     var uiConfiguration: Factory<UiConfiguration> {
         self { UiConfiguration(baseConfiguration: self.baseConfiguration()) }.singleton
+    }
+
+    var contextConfiguration: Factory<ContextConfiguration> {
+        self { ContextConfiguration(networkConfig: self.networkConfig(), baseConfig: self.baseConfiguration()) }
     }
 }
 
