@@ -7,10 +7,16 @@
     " " : {
 
     },
+    "(%@)" : {
+
+    },
     "(%lld)" : {
 
     },
     "(QAT) Auto verify" : {
+
+    },
+    "%@" : {
 
     },
     "|" : {
@@ -4951,7 +4957,6 @@
       }
     },
     "common_cn_down_confirm" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4974,7 +4979,6 @@
       }
     },
     "common_cn_service_down" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -7513,7 +7517,6 @@
       }
     },
     "common_login" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8569,7 +8572,6 @@
       }
     },
     "common_or" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -10947,7 +10949,6 @@
       }
     },
     "common_tip_cn_down_title_warm" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -16141,9 +16142,6 @@
     "Favorite View" : {
 
     },
-    "Hello, world!" : {
-
-    },
     "Home View" : {
 
     },
@@ -20527,7 +20525,6 @@
 
     },
     "login_account_identity" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -20550,7 +20547,6 @@
       }
     },
     "login_account_remember_me" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -20596,7 +20592,6 @@
       }
     },
     "login_by_otp" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -20757,7 +20752,6 @@
       }
     },
     "login_captcha" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -20780,7 +20774,6 @@
       }
     },
     "login_captcha_new" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -20803,7 +20796,6 @@
       }
     },
     "login_enter_captcha_to_prceed" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -20872,7 +20864,6 @@
       }
     },
     "login_invalid_username_password_captcha" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -21367,7 +21358,6 @@
       }
     },
     "login_tips_1" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -21413,7 +21403,6 @@
       }
     },
     "login_tips_1_highlight_link" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -22752,7 +22741,13 @@
     "OTP" : {
 
     },
+    "OtpScreen" : {
+
+    },
     "pop to root" : {
+
+    },
+    "Portal Maintenance Screen" : {
 
     },
     "product_add_favorite" : {
@@ -27630,18 +27625,6 @@
         }
       }
     },
-    "Reset Password" : {
-
-    },
-    "set Chinese" : {
-
-    },
-    "set English" : {
-
-    },
-    "show toast test" : {
-
-    },
     "sportsbook_bet_rules" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -27733,12 +27716,6 @@
           }
         }
       }
-    },
-    "test" : {
-
-    },
-    "Test" : {
-
     },
     "testing" : {
 
@@ -30708,6 +30685,9 @@
           }
         }
       }
+    },
+    "切換中文" : {
+
     }
   },
   "version" : "1.0"
