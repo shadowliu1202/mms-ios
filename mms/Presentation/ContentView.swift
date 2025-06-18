@@ -5,6 +5,7 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject var mmsViewModel: MmsViewModel
     @State private var toastItem: ToastItem?
+    @State private var showCs: Bool = false
 
     var body: some View {
         NavigationStack(path: $mmsViewModel.path) {
@@ -20,7 +21,8 @@ struct ContentView: View {
             .errorDestination()
             .termsDestination()
         }
-
+        .fullScreenCover(isPresented: $showCs, content: { Text("test") })
+        .customerServiceFloatingButton(true, 3) { showCs = true }
         .environment(\.isCsProcessing, $mmsViewModel.isCsProcessing)
         .onShowToast { toastItem = $0 }
         .simpleToast(
