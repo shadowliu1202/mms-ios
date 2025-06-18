@@ -28,4 +28,8 @@ extension Container {
     var loginStateAdapter: Factory<LoginStateAdapter> {
         self { LoginStateAdapter(brandModule: self.brandModule()) }
     }
+    
+    var csClientAdapter: Factory<CsClientAdapter>{
+        self { CsClientAdapter(brandModule: self.brandModule()) }
+    }
 }
