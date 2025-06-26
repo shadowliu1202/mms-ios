@@ -69,7 +69,7 @@ extension LoginScreen {
     private func forceChinese() -> some View {
         HStack {
             Circle()
-                .fill(vm.localeIdentifier == MmsViewModel.SimplifiedChinese ? Color.green : Color.red)
+                .fill(vm.isForceChinese ? Color.green : Color.red)
                 .frame(width: 8, height: 8)
             Spacer().frame(width: 8)
             Text("切換中文")
