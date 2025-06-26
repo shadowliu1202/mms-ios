@@ -4,15 +4,13 @@ import SwiftUI
 
 @MainActor
 class MmsViewModel: ObservableObject {
-    static let SimplifiedChinese = "zh_Hans"
-    static let English = "en_US"
     @ObservationIgnored @Injected(\.uiConfiguration) private var uiConfiguration
     @ObservationIgnored @Injected(\.userDefaults) private var userDefaults
     @ObservationIgnored @Injected(\.loginStateAdapter) private var loginStateAdapter
     @Published var path = NavigationPath()
     @Published var isCsProcessing = false
     @Published var isLoggedIn = false
-    @AppStorage("locale") private(set) var localeIdentifier: String?
+    @AppStorage("forceChinese") private(set) var isForceChinese: Bool = false
     private var cancellables = Set<AnyCancellable>()
 
     init() {
@@ -20,7 +18,6 @@ class MmsViewModel: ObservableObject {
             .receive(on: DispatchQueue.main)
             .first()
             .sink { [weak self] isLoggedIn in
-                print("Test loginStateAdapter isLoggedIn: \(isLoggedIn)")
                 self?.isLoggedIn = isLoggedIn
             }
             .store(in: &cancellables)
@@ -45,15 +42,7 @@ class MmsViewModel: ObservableObject {
         }
     }
 
-    func setLocaleSimplifiedChinese() {
-        localeIdentifier = MmsViewModel.SimplifiedChinese
-    }
-
-    func setLocaleEnglish() {
-        localeIdentifier = MmsViewModel.English
-    }
-
     func toggleForceChinese() {
-        if localeIdentifier == MmsViewModel.SimplifiedChinese { localeIdentifier = MmsViewModel.English } else { localeIdentifier = MmsViewModel.SimplifiedChinese }
+        isForceChinese = !isForceChinese
     }
 }

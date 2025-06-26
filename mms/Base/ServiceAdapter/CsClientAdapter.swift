@@ -57,8 +57,8 @@ class CsClientAdapter {
         try await asyncFunction(for: client.getExitSurvey())
     }
 
-    func answerExitSurvey(answers: CustomerServiceDTO.CSSurveyAnswers? = nil) async throws {
-        try await asyncFunction(for: client.answerExitSurvey(answers: answers))
+    func answerExitSurvey(roomId: String, answers: CustomerServiceDTO.CSSurveyAnswers? = nil) async throws {
+        try await asyncFunction(for: client.answerExitSurvey(roomId: roomId, answers: answers))
     }
 
     func send(message: String) async throws {
@@ -84,6 +84,7 @@ class CsClientAdapter {
     func checkConnection() async throws -> Connection.Status {
         try await asyncFunction(for: client.checkConnection())
     }
+
     func postOfflineMessage(string: String, email: String) async throws {
         try await asyncFunction(for: client.postOfflineMessage(string: string, email: email))
     }
