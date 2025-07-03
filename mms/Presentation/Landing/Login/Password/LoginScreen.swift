@@ -22,13 +22,11 @@ struct LoginScreen: View {
                     onResetPasswordClicked: { navigator.append(ResetPasswordStep1Route.Destination()) },
                     onOtpLoginClicked: { navigator.append(OtpLoginScreen.Destination()) }
                 )
-                .registerOtpLoginDestination()
-                .resetPasswordDestination()
                 .onConsume(loginViewModel, handleError) { event in
                     switch event {
-                    case .loginSuccess:
+                    case .loginSuccess(let locale, let type):
                         withAnimation {
-                            vm.login()
+                            vm.login(playerLocale: locale)
                         }
                     case .serviceDown:
                         alertServiceDown = true

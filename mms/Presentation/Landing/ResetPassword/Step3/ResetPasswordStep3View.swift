@@ -37,7 +37,7 @@ struct ResetPasswordStep3View: View {
         .onConsume(resetPassword) { event in
             switch event {
             case .resetSuccess:
-                showToast(toastItem: .init(text: "login_resetpassword_success", type: .success))
+                showToast(.init(text: "login_resetpassword_success", type: .success))
                 navigator.popToRoot()
             case .navToError:
                 navigator.append(

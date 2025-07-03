@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AppName</key>
+	<string>$(APP_NAME)</string>
+	<key>Brand Provider</key>
+	<string>KTO</string>
+	<key>Environment</key>
+	<string>$(ENV)</string>
+	<key>PortalHost</key>
+	<string>$(HOST)</string>
+	<key>PortalHostBackup</key>
+	<string>$(BACKUP_HOST)</string>
+	<key>WebHost</key>
+	<string>$(WEB_HOST)</string>
+</dict>
+</plist>

@@ -23,12 +23,19 @@
 /* End PBXAggregateTarget section */
 
 /* Begin PBXBuildFile section */
+		2807A5312E14D298002A0B2B /* KMPNativeCoroutinesCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2807A5272E14D298002A0B2B /* KMPNativeCoroutinesCore */; };
+		2807A5322E14D298002A0B2B /* KMPNativeCoroutinesCombine in Frameworks */ = {isa = PBXBuildFile; productRef = 2807A5262E14D298002A0B2B /* KMPNativeCoroutinesCombine */; };
+		2807A5332E14D298002A0B2B /* Theming in Frameworks */ = {isa = PBXBuildFile; productRef = 2807A52C2E14D298002A0B2B /* Theming */; };
+		2807A5342E14D298002A0B2B /* Factory in Frameworks */ = {isa = PBXBuildFile; productRef = 2807A5222E14D298002A0B2B /* Factory */; };
+		2807A5352E14D298002A0B2B /* SimpleToast in Frameworks */ = {isa = PBXBuildFile; productRef = 2807A52A2E14D298002A0B2B /* SimpleToast */; };
+		2807A5362E14D298002A0B2B /* KMPNativeCoroutinesAsync in Frameworks */ = {isa = PBXBuildFile; productRef = 2807A5242E14D298002A0B2B /* KMPNativeCoroutinesAsync */; };
+		2807AF912E164EDD002A0B2B /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 2807AF902E164EDD002A0B2B /* Shared */; };
+		2807AF952E164EF4002A0B2B /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 2807AF942E164EF4002A0B2B /* Shared */; };
 		283BD5E42DCC7CF100E9D65A /* KMPNativeCoroutinesAsync in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E32DCC7CF100E9D65A /* KMPNativeCoroutinesAsync */; };
 		283BD5E62DCC7CF100E9D65A /* KMPNativeCoroutinesCombine in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E52DCC7CF100E9D65A /* KMPNativeCoroutinesCombine */; };
 		283BD5E82DCC7CF100E9D65A /* KMPNativeCoroutinesCore in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E72DCC7CF100E9D65A /* KMPNativeCoroutinesCore */; };
 		286C781C2DE8399E00B37D77 /* Theming in Frameworks */ = {isa = PBXBuildFile; productRef = 286C781B2DE8399E00B37D77 /* Theming */; };
 		28CFD99E2DCC553700C2329A /* Factory in Frameworks */ = {isa = PBXBuildFile; productRef = 28CFD99D2DCC553700C2329A /* Factory */; };
-		28F5BCEC2DCC8ED900CA113D /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 28F5BCEB2DCC8ED900CA113D /* Shared */; };
 		28FDCA982DD31FAF00000A95 /* FactoryTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 28FDCA972DD31FAF00000A95 /* FactoryTesting */; };
 		656FE48B2DDD721100621DDA /* SimpleToast in Frameworks */ = {isa = PBXBuildFile; productRef = 656FE48A2DDD721100621DDA /* SimpleToast */; };
 		65F207782DE46A08007669A8 /* Cuckoo in Frameworks */ = {isa = PBXBuildFile; productRef = 65F207772DE46A08007669A8 /* Cuckoo */; };
@@ -53,6 +60,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		2807A5402E14D298002A0B2B /* mms-spplus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "mms-spplus.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2807A5462E14D2F5002A0B2B /* shared.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = shared.xcframework; path = ../../brandfoundation/shared/build/XCFrameworks/release/shared.xcframework; sourceTree = "<group>"; };
 		28865B9B2CD9B1A50016445A /* mms.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = mms.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		28865BAB2CD9B1A70016445A /* mmsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = mmsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		28865BB52CD9B1A70016445A /* mmsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = mmsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -64,31 +73,56 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		65DBFBEB2DD46F0B00412090 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+		2807A67F2E14D35B002A0B2B /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Base/Config/Provider/KtoBrand.swift,
 				Info.plist,
+				spplus.plist,
+			);
+			target = 2807A5212E14D298002A0B2B /* mms-spplus */;
+		};
+		2807A6812E14D35E002A0B2B /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Base/Config/Provider/SPPlusBrand.swift,
+				Info.plist,
+				spplus.plist,
 			);
 			target = 28865B9A2CD9B1A50016445A /* mms */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		65DBFBDB2DD46F0B00412090 /* mms */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (65DBFBEB2DD46F0B00412090 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = mms; sourceTree = "<group>"; };
+		2807A5CD2E14D350002A0B2B /* mms */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2807A6812E14D35E002A0B2B /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 2807A67F2E14D35B002A0B2B /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = mms; sourceTree = "<group>"; };
 		65DBFBEE2DD46F1E00412090 /* mmsUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = mmsUITests; sourceTree = "<group>"; };
 		65DBFBF22DD46F1E00412090 /* mmsTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = mmsTests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		2807A52F2E14D298002A0B2B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2807A5312E14D298002A0B2B /* KMPNativeCoroutinesCore in Frameworks */,
+				2807A5322E14D298002A0B2B /* KMPNativeCoroutinesCombine in Frameworks */,
+				2807AF952E164EF4002A0B2B /* Shared in Frameworks */,
+				2807A5332E14D298002A0B2B /* Theming in Frameworks */,
+				2807A5342E14D298002A0B2B /* Factory in Frameworks */,
+				2807A5352E14D298002A0B2B /* SimpleToast in Frameworks */,
+				2807A5362E14D298002A0B2B /* KMPNativeCoroutinesAsync in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		28865B982CD9B1A50016445A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				28F5BCEC2DCC8ED900CA113D /* Shared in Frameworks */,
 				283BD5E82DCC7CF100E9D65A /* KMPNativeCoroutinesCore in Frameworks */,
 				283BD5E62DCC7CF100E9D65A /* KMPNativeCoroutinesCombine in Frameworks */,
 				286C781C2DE8399E00B37D77 /* Theming in Frameworks */,
 				28CFD99E2DCC553700C2329A /* Factory in Frameworks */,
+				2807AF912E164EDD002A0B2B /* Shared in Frameworks */,
 				656FE48B2DDD721100621DDA /* SimpleToast in Frameworks */,
 				283BD5E42DCC7CF100E9D65A /* KMPNativeCoroutinesAsync in Frameworks */,
 			);
@@ -122,7 +156,7 @@
 				28F14D8A2DCB6A2800486405 /* production.xcconfig */,
 				28F14D8B2DCB6A2800486405 /* qat.xcconfig */,
 				28F14D8C2DCB6A2800486405 /* staging.xcconfig */,
-				65DBFBDB2DD46F0B00412090 /* mms */,
+				2807A5CD2E14D350002A0B2B /* mms */,
 				65DBFBF22DD46F1E00412090 /* mmsTests */,
 				65DBFBEE2DD46F1E00412090 /* mmsUITests */,
 				28F5BCE52DCC88CC00CA113D /* Frameworks */,
@@ -136,6 +170,7 @@
 				28865B9B2CD9B1A50016445A /* mms.app */,
 				28865BAB2CD9B1A70016445A /* mmsTests.xctest */,
 				28865BB52CD9B1A70016445A /* mmsUITests.xctest */,
+				2807A5402E14D298002A0B2B /* mms-spplus.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -143,6 +178,7 @@
 		28F5BCE52DCC88CC00CA113D /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				2807A5462E14D2F5002A0B2B /* shared.xcframework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -150,6 +186,35 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		2807A5212E14D298002A0B2B /* mms-spplus */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2807A5382E14D298002A0B2B /* Build configuration list for PBXNativeTarget "mms-spplus" */;
+			buildPhases = (
+				2807A52E2E14D298002A0B2B /* Sources */,
+				2807A52F2E14D298002A0B2B /* Frameworks */,
+				2807A5372E14D298002A0B2B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				2807A5CD2E14D350002A0B2B /* mms */,
+			);
+			name = "mms-spplus";
+			packageProductDependencies = (
+				2807A5222E14D298002A0B2B /* Factory */,
+				2807A5242E14D298002A0B2B /* KMPNativeCoroutinesAsync */,
+				2807A5262E14D298002A0B2B /* KMPNativeCoroutinesCombine */,
+				2807A5272E14D298002A0B2B /* KMPNativeCoroutinesCore */,
+				2807A52A2E14D298002A0B2B /* SimpleToast */,
+				2807A52C2E14D298002A0B2B /* Theming */,
+				2807AF942E164EF4002A0B2B /* Shared */,
+			);
+			productName = mms;
+			productReference = 2807A5402E14D298002A0B2B /* mms-spplus.app */;
+			productType = "com.apple.product-type.application";
+		};
 		28865B9A2CD9B1A50016445A /* mms */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 28865BBF2CD9B1A70016445A /* Build configuration list for PBXNativeTarget "mms" */;
@@ -163,7 +228,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				65DBFBDB2DD46F0B00412090 /* mms */,
+				2807A5CD2E14D350002A0B2B /* mms */,
 			);
 			name = mms;
 			packageProductDependencies = (
@@ -171,9 +236,9 @@
 				283BD5E32DCC7CF100E9D65A /* KMPNativeCoroutinesAsync */,
 				283BD5E52DCC7CF100E9D65A /* KMPNativeCoroutinesCombine */,
 				283BD5E72DCC7CF100E9D65A /* KMPNativeCoroutinesCore */,
-				28F5BCEB2DCC8ED900CA113D /* Shared */,
 				656FE48A2DDD721100621DDA /* SimpleToast */,
 				286C781B2DE8399E00B37D77 /* Theming */,
+				2807AF902E164EDD002A0B2B /* Shared */,
 			);
 			productName = mms;
 			productReference = 28865B9B2CD9B1A50016445A /* mms.app */;
@@ -262,17 +327,18 @@
 			packageReferences = (
 				28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */,
 				283BD5E22DCC7CF100E9D65A /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */,
-				28F5BCEA2DCC896B00CA113D /* XCRemoteSwiftPackageReference "brand-foundation" */,
 				656FE4892DDD721100621DDA /* XCRemoteSwiftPackageReference "SimpleToast" */,
 				65F207762DE46A08007669A8 /* XCRemoteSwiftPackageReference "Cuckoo" */,
 				65F2078E2DE46C9F007669A8 /* XCRemoteSwiftPackageReference "ViewInspector" */,
 				286C781A2DE8399E00B37D77 /* XCRemoteSwiftPackageReference "swiftui-theming" */,
+				2807AF8F2E164EDD002A0B2B /* XCRemoteSwiftPackageReference "brand-foundation" */,
 			);
 			productRefGroup = 28865B9C2CD9B1A50016445A /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				28865B9A2CD9B1A50016445A /* mms */,
+				2807A5212E14D298002A0B2B /* mms-spplus */,
 				28865BAA2CD9B1A70016445A /* mmsTests */,
 				28865BB42CD9B1A70016445A /* mmsUITests */,
 				6550C4652DD49585001DBCA4 /* i18n */,
@@ -281,6 +347,13 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		2807A5372E14D298002A0B2B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		28865B992CD9B1A50016445A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -325,6 +398,13 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		2807A52E2E14D298002A0B2B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		28865B972CD9B1A50016445A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -366,6 +446,251 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		2807A5392E14D298002A0B2B /* ProductionDebug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 28F14D8A2DCB6A2800486405 /* production.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"mms/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 277T679FZ2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = mms/spplus.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.higgs.mms;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match Development com.higgs.mms";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = ProductionDebug;
+		};
+		2807A53A2E14D298002A0B2B /* QatDebug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 28F14D8B2DCB6A2800486405 /* qat.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"mms/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 277T679FZ2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = mms/spplus.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.higgs.mms;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match Development com.higgs.mms";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = QatDebug;
+		};
+		2807A53B2E14D298002A0B2B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 28F14D8B2DCB6A2800486405 /* qat.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"mms/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 277T679FZ2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = mms/spplus.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.higgs.mms;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match Development com.higgs.mms";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2807A53C2E14D298002A0B2B /* StagingDebug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 28F14D8C2DCB6A2800486405 /* staging.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"mms/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 277T679FZ2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = mms/spplus.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.higgs.mms;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match Development com.higgs.mms";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = StagingDebug;
+		};
+		2807A53D2E14D298002A0B2B /* ProductionRelease */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 28F14D8A2DCB6A2800486405 /* production.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"mms/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 277T679FZ2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = mms/spplus.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.higgs.mms;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match Development com.higgs.mms";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = ProductionRelease;
+		};
+		2807A53E2E14D298002A0B2B /* QatRelease */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 28F14D8B2DCB6A2800486405 /* qat.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"mms/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 277T679FZ2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = mms/spplus.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.higgs.mms;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match Development com.higgs.mms";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = QatRelease;
+		};
+		2807A53F2E14D298002A0B2B /* StagingRelease */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 28F14D8C2DCB6A2800486405 /* staging.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"mms/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 277T679FZ2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = mms/spplus.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.higgs.mms;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match Development com.higgs.mms";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = StagingRelease;
+		};
 		28865BBD2CD9B1A70016445A /* ProductionDebug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 28F14D8A2DCB6A2800486405 /* production.xcconfig */;
@@ -1363,6 +1688,20 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		2807A5382E14D298002A0B2B /* Build configuration list for PBXNativeTarget "mms-spplus" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2807A5392E14D298002A0B2B /* ProductionDebug */,
+				2807A53A2E14D298002A0B2B /* QatDebug */,
+				2807A53B2E14D298002A0B2B /* Debug */,
+				2807A53C2E14D298002A0B2B /* StagingDebug */,
+				2807A53D2E14D298002A0B2B /* ProductionRelease */,
+				2807A53E2E14D298002A0B2B /* QatRelease */,
+				2807A53F2E14D298002A0B2B /* StagingRelease */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = ProductionRelease;
+		};
 		28865B962CD9B1A50016445A /* Build configuration list for PBXProject "mms" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1436,6 +1775,46 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		2807A5232E14D298002A0B2B /* XCRemoteSwiftPackageReference "Factory" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/hmlongco/Factory";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.4.3;
+			};
+		};
+		2807A5252E14D298002A0B2B /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/rickclephas/KMP-NativeCoroutines.git";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+		2807A52B2E14D298002A0B2B /* XCRemoteSwiftPackageReference "SimpleToast" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sanzaru/SimpleToast.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.10.1;
+			};
+		};
+		2807A52D2E14D298002A0B2B /* XCRemoteSwiftPackageReference "swiftui-theming" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/alexanderwe/swiftui-theming";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.1.0;
+			};
+		};
+		2807AF8F2E164EDD002A0B2B /* XCRemoteSwiftPackageReference "brand-foundation" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.0.21;
+			};
+		};
 		283BD5E22DCC7CF100E9D65A /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/rickclephas/KMP-NativeCoroutines.git";
@@ -1458,14 +1837,6 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 2.4.3;
-			};
-		};
-		28F5BCEA2DCC896B00CA113D /* XCRemoteSwiftPackageReference "brand-foundation" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation";
-			requirement = {
-				kind = exactVersion;
-				version = 0.0.19;
 			};
 		};
 		656FE4892DDD721100621DDA /* XCRemoteSwiftPackageReference "SimpleToast" */ = {
@@ -1495,6 +1866,46 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		2807A5222E14D298002A0B2B /* Factory */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2807A5232E14D298002A0B2B /* XCRemoteSwiftPackageReference "Factory" */;
+			productName = Factory;
+		};
+		2807A5242E14D298002A0B2B /* KMPNativeCoroutinesAsync */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2807A5252E14D298002A0B2B /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */;
+			productName = KMPNativeCoroutinesAsync;
+		};
+		2807A5262E14D298002A0B2B /* KMPNativeCoroutinesCombine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2807A5252E14D298002A0B2B /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */;
+			productName = KMPNativeCoroutinesCombine;
+		};
+		2807A5272E14D298002A0B2B /* KMPNativeCoroutinesCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2807A5252E14D298002A0B2B /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */;
+			productName = KMPNativeCoroutinesCore;
+		};
+		2807A52A2E14D298002A0B2B /* SimpleToast */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2807A52B2E14D298002A0B2B /* XCRemoteSwiftPackageReference "SimpleToast" */;
+			productName = SimpleToast;
+		};
+		2807A52C2E14D298002A0B2B /* Theming */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2807A52D2E14D298002A0B2B /* XCRemoteSwiftPackageReference "swiftui-theming" */;
+			productName = Theming;
+		};
+		2807AF902E164EDD002A0B2B /* Shared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2807AF8F2E164EDD002A0B2B /* XCRemoteSwiftPackageReference "brand-foundation" */;
+			productName = Shared;
+		};
+		2807AF942E164EF4002A0B2B /* Shared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2807AF8F2E164EDD002A0B2B /* XCRemoteSwiftPackageReference "brand-foundation" */;
+			productName = Shared;
+		};
 		283BD5E32DCC7CF100E9D65A /* KMPNativeCoroutinesAsync */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 283BD5E22DCC7CF100E9D65A /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */;
@@ -1519,11 +1930,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */;
 			productName = Factory;
-		};
-		28F5BCEB2DCC8ED900CA113D /* Shared */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 28F5BCEA2DCC896B00CA113D /* XCRemoteSwiftPackageReference "brand-foundation" */;
-			productName = Shared;
 		};
 		28FDCA972DD31FAF00000A95 /* FactoryTesting */ = {
 			isa = XCSwiftPackageProductDependency;

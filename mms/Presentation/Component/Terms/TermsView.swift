@@ -17,11 +17,5 @@ struct TermsView: View {
         Button("pop to root") {
             navigator.popToRoot()
         }
-
-        Button("login") {
-            Task {
-                await mmsViewModel.login()
-            }
-        }
     }
 }

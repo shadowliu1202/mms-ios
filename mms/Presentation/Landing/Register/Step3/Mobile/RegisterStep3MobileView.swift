@@ -29,6 +29,7 @@ struct RegisterStep3MobileRoute: View {
 }
 
 struct RegisterStep3MobileView: View {
+    @AppStorage(UserDefaults.playerLocale) private var localeString: String = SupportLocaleCompanion().list().first!.cultureCode
     @EnvironmentObject var vm: MmsViewModel
     @Environment(\.showToast) var showToast
     @Environment(\.navigator) var navigator
@@ -62,14 +63,14 @@ struct RegisterStep3MobileView: View {
             switch event {
             case .verified:
                 Task {
-                    await vm.login()
+                    vm.login(playerLocale: SupportLocaleCompanion().create(language: localeString))
                 }
             case .exceedResendLimit:
                 dialogType = .exceedResendLimit
             case .fatalError:
                 navigator.append(errorDestination)
             case .resendSuccess:
-                showToast(toastItem: .init(text: "common_otp_send_success", type: .success))
+                showToast(.init(text: "common_otp_send_success", type: .success))
             }
         }
     }

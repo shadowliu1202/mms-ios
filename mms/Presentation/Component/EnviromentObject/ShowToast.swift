@@ -3,7 +3,7 @@ import SwiftUI
 struct ShowToast {
     typealias Action = (ToastItem) -> Void
     let action: Action
-    func callAsFunction(toastItem: ToastItem) {
+    func callAsFunction(_ toastItem: ToastItem) {
         action(toastItem)
     }
 }

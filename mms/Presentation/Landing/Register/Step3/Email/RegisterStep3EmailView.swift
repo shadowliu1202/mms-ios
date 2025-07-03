@@ -53,12 +53,12 @@ struct RegisterStep3EmailView: View {
         .task { await viewModel.initialize(identity: identity, password: password) }
         .onConsume(viewModel) { event in
             switch event {
-            case .verified:
-                Task { await mmsViewModel.login() }
+            case .verified(let playerLocale):
+                mmsViewModel.login(playerLocale: playerLocale)
             case .invalid:
                 dialogType = .verificationFailed
             case .resendSuccess:
-                showToast(toastItem: .init(text: "common_otp_send_success", type: .success))
+                showToast(.init(text: "common_otp_send_success", type: .success))
             case .exceedLimit:
                 dialogType = .exceedSendLimit
             }

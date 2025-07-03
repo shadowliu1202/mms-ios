@@ -64,7 +64,7 @@ struct ResetPasswordStep1View: View {
             case let .moveToNextStep(type, identity):
                 retryCount = 0
                 lockUntil = .distantPast
-                showToast(toastItem: .init(text: "common_otp_send_success", type: .success))
+                showToast(.init(text: "common_otp_send_success", type: .success))
                 navigator.append(ResetPasswordStep2Route.Destination(type: type, identity: identity))
             case let .verifyError(accountType):
                 retryCount += 1

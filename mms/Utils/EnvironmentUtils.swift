@@ -2,6 +2,9 @@ import Foundation
 import shared
 
 class EnvironmentUtils {
+    @XCConfigValue(key: "Brand Provider")
+    static var provider: String
+
     private init() {}
 
     enum Key: String {
