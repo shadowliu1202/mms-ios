@@ -43,7 +43,7 @@ struct RegisterStep2View: View {
                 showServiceBlockedDialog = true
 
             case let .proceedRegistration(type, identity, password):
-                showToast(toastItem: .init(
+                showToast(.init(
                     text: type == .mobile ? "common_otp_send_success" : "common_otp_mail_send_success",
                     type: .success
                 ))

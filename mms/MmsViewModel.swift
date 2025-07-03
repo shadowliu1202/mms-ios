@@ -1,5 +1,6 @@
 import Combine
 import Factory
+import shared
 import SwiftUI
 
 @MainActor
@@ -7,7 +8,6 @@ class MmsViewModel: ObservableObject {
     @ObservationIgnored @Injected(\.uiConfiguration) private var uiConfiguration
     @ObservationIgnored @Injected(\.userDefaults) private var userDefaults
     @ObservationIgnored @Injected(\.loginStateAdapter) private var loginStateAdapter
-    @Published var path = NavigationPath()
     @Published var isCsProcessing = false
     @Published var isLoggedIn = false
     @AppStorage("forceChinese") private(set) var isForceChinese: Bool = false
@@ -27,7 +27,8 @@ class MmsViewModel: ObservableObject {
         uiConfiguration.enableAutoUpdate
     }
 
-    func login() {
+    func login(playerLocale: SupportLocale) {
+        userDefaults.set(playerLocale.cultureCode, forKey: UserDefaults.playerLocale)
         isLoggedIn = true
     }
 

@@ -39,7 +39,10 @@ extension Container {
     }
 
     var contextConfiguration: Factory<ContextConfiguration> {
-        self { ContextConfiguration(networkConfig: self.networkConfig(), baseConfig: self.baseConfiguration()) }
+        let userDefaults = self.userDefaults()
+        let brandConfiguration = self.brandConfiguration()
+        let cachedLocale = userDefaults.string(forKey: UserDefaults.playerLocale) ?? brandConfiguration.defaultLocale.cultureCode
+        return self { ContextConfiguration(userLocale: SupportLocaleCompanion.shared.create(language: cachedLocale), networkConfig: self.networkConfig(), baseConfig: self.baseConfiguration()) }
     }
 }
 
@@ -53,4 +56,8 @@ private final class NetworkConfigImpl: NetworkConfig {
         self.downloadHost = downloadHost
         self.host = host
     }
+}
+
+extension UserDefaults {
+    static let playerLocale = "playerLocale"
 }

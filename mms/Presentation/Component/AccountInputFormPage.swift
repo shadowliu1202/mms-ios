@@ -34,6 +34,7 @@ struct AccountInputFormPage: View {
                         label: "common_mobile",
                         error: account.identityResult
                     )
+                    .autocapitalization(.none)
                     .keyboardType(.phonePad)
                 case .email:
                     MmsTextField(
@@ -41,6 +42,7 @@ struct AccountInputFormPage: View {
                         label: "common_email",
                         error: account.identityResult
                     )
+                    .autocapitalization(.none)
                     .keyboardType(.emailAddress)
                 }
                 Spacer().frame(height: 40)
@@ -86,8 +88,16 @@ struct AccountInputFormPage: View {
                 .frame(height: 48)
             }
         )
+        .buttonStyle(.fill)
         .disabled(disabled || countDownSecond > .zero)
     }
+}
+
+#Preview {
+    AccountInputFormPage(locale: China.shared, accountType: .mobile, errorMsg: .constant(nil), lockSeconds: .zero) { _, _ in
+    }
+    .environment(\.theme, .default)
+    .preferredColorScheme(.dark)
 }
 
 final class AccountVerification: ObservableObject {

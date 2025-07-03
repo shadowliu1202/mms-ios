@@ -10,7 +10,7 @@ struct MmsApp: App {
     @StateObject var mmsViewModel = MmsViewModel()
     @State private var isWelcomed = false
     @State var myThemeManager: ThemeManager = .init(initialTheme: .default)
-    @AppStorage("playerLocale") private var localeString: String = SupportLocaleCompanion().list().first!.cultureCode
+    @AppStorage(UserDefaults.playerLocale) private var localeString: String = SupportLocaleCompanion().list().first!.cultureCode
     @AppStorage("forceChinese") private var isForceChinese: Bool = false
     @Injected(\.userDefaults) var userDefaults
 
@@ -26,6 +26,7 @@ struct MmsApp: App {
                 WelcomeScreen {
                     isWelcomed = true
                 }
+                .preferredColorScheme(.dark)
             }
         }
         .withThemeManager(themeManager: myThemeManager)

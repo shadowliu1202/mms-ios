@@ -30,7 +30,7 @@ class LoginViewModel: ComposeObservableObject<LoginViewModel.Event> {
     }
 
     enum Event {
-        case loginSuccess(LoginDto.DefaultProductType?)
+        case loginSuccess(SupportLocale, LoginDto.DefaultProductType?)
         case serviceDown
     }
 
@@ -63,7 +63,7 @@ class LoginViewModel: ComposeObservableObject<LoginViewModel.Event> {
                 state.inProgress = true
                 let playerData = try await loginAdapter.login(account: state.account!, password: state.password!, captcha: state.captchaText)
                 rememberAccountIfNeeded()
-                publisher = .event(.loginSuccess(playerData.defaultProductType))
+                publisher = .event(.loginSuccess(playerData.playerLocale, playerData.defaultProductType))
                 state.inProgress = false
             } catch {
                 state.inProgress = false

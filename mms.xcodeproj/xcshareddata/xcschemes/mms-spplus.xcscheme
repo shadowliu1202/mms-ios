@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1610"
+   LastUpgradeVersion = "1630"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -15,52 +15,23 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "28865B9A2CD9B1A50016445A"
-               BuildableName = "mms.app"
-               BlueprintName = "mms"
+               BlueprintIdentifier = "2807A5212E14D298002A0B2B"
+               BuildableName = "mms-spplus.app"
+               BlueprintName = "mms-spplus"
                ReferencedContainer = "container:mms.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
-      buildConfiguration = "QatDebug"
+      buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
-      shouldUseLaunchSchemeArgsEnv = "YES">
-      <TestPlans>
-         <TestPlanReference
-            reference = "container:TestPlan.xctestplan"
-            default = "YES">
-         </TestPlanReference>
-      </TestPlans>
-      <Testables>
-         <TestableReference
-            skipped = "NO"
-            parallelizable = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "28865BAA2CD9B1A70016445A"
-               BuildableName = "mmsTests.xctest"
-               BlueprintName = "mmsTests"
-               ReferencedContainer = "container:mms.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "NO"
-            parallelizable = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "28865BB42CD9B1A70016445A"
-               BuildableName = "mmsUITests.xctest"
-               BlueprintName = "mmsUITests"
-               ReferencedContainer = "container:mms.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
-      </Testables>
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      shouldAutocreateTestPlan = "YES">
    </TestAction>
    <LaunchAction
-      buildConfiguration = "QatDebug"
+      buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       launchStyle = "0"
@@ -73,15 +44,15 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "28865B9A2CD9B1A50016445A"
-            BuildableName = "mms.app"
-            BlueprintName = "mms"
+            BlueprintIdentifier = "2807A5212E14D298002A0B2B"
+            BuildableName = "mms-spplus.app"
+            BlueprintName = "mms-spplus"
             ReferencedContainer = "container:mms.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
    <ProfileAction
-      buildConfiguration = "QatRelease"
+      buildConfiguration = "ProductionRelease"
       shouldUseLaunchSchemeArgsEnv = "YES"
       savedToolIdentifier = ""
       useCustomWorkingDirectory = "NO"
@@ -90,18 +61,18 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "28865B9A2CD9B1A50016445A"
-            BuildableName = "mms.app"
-            BlueprintName = "mms"
+            BlueprintIdentifier = "2807A5212E14D298002A0B2B"
+            BuildableName = "mms-spplus.app"
+            BlueprintName = "mms-spplus"
             ReferencedContainer = "container:mms.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
    <AnalyzeAction
-      buildConfiguration = "QatDebug">
+      buildConfiguration = "Debug">
    </AnalyzeAction>
    <ArchiveAction
-      buildConfiguration = "QatRelease"
+      buildConfiguration = "ProductionRelease"
       revealArchiveInOrganizer = "YES">
    </ArchiveAction>
 </Scheme>

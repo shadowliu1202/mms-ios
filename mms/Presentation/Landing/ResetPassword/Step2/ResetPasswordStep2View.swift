@@ -74,7 +74,7 @@ struct ResetPasswordStep2View: View {
             case .fatalError:
                 navigator.append(errorDestination)
             case .resendSuccess:
-                showToast(toastItem: .init(text: "common_otp_send_success", type: .success))
+                showToast(.init(text: "common_otp_send_success", type: .success))
             case .otpCheckError:
                 errorKey = "register_step3_incorrect_otp"
             }

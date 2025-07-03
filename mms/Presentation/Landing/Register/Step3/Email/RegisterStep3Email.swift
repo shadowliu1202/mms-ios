@@ -7,7 +7,7 @@ import SwiftUI
 class RegisterStep3Email: ComposeObservableObject<RegisterStep3Email.Event> {
     private static let AutoVerifyInterval: TimeInterval = 5
     enum Event {
-        case verified,
+        case verified(SupportLocale),
              invalid,
              resendSuccess,
              exceedLimit
@@ -47,7 +47,7 @@ class RegisterStep3Email: ComposeObservableObject<RegisterStep3Email.Event> {
     private func verifyAndLogin(_ identity: String, _ password: String) async throws -> Event {
         do {
             try await registerAdapter.verifyRegistration(accountIdentify: identity, accountPassword: password)
-            return .verified
+            return .verified(SupportLocaleCompanion().default())
         } catch  _ as AccountNotVerifiedException {
             return .invalid
         } catch {

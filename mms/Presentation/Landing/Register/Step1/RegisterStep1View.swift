@@ -16,7 +16,7 @@ extension View {
 struct RegisterStep1View: View {
     struct Destination: Hashable {}
     
-    @AppStorage("playerLocale") private var localeString: String = SupportLocaleCompanion().list().first!.cultureCode
+    @AppStorage(UserDefaults.playerLocale) private var localeString: String = SupportLocaleCompanion().list().first!.cultureCode
     @Environment(\.navigator) private var navigator
 
     var body: some View {

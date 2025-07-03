@@ -23,8 +23,7 @@ extension RegisterStep2View {
         var body: some View {
             ScrollView {
                 VStack(alignment: .leading) {
-                    Spacer().frame(height: 12)
-
+                    Spacer().fixed(20)
                     switch account.accountType {
                     case .mobile:
                         errorMessage(warningMessage?.toMobileKey())

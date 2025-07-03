@@ -8,18 +8,14 @@ struct ContentView: View {
     @State private var showCs: Bool = false
 
     var body: some View {
-        NavigationStack(path: $mmsViewModel.path) {
-            ZStack {
-                if mmsViewModel.isLoggedIn {
-                    LobbyScreen().id("Lobby")
-                        .transition(.move(edge: .trailing))
-                } else {
-                    LandingScreen().id("Landing")
-                        .transition(.move(edge: .leading))
-                }
+        ZStack {
+            if mmsViewModel.isLoggedIn {
+                LobbyScreen().id("Lobby")
+                    .transition(.move(edge: .trailing))
+            } else {
+                LandingScreen().id("Landing")
+                    .transition(.move(edge: .leading))
             }
-            .errorDestination()
-            .termsDestination()
         }
         .fullScreenCover(isPresented: $showCs, content: { Text("test") })
         .customerServiceFloatingButton(true, 3) { showCs = true }
@@ -33,10 +29,6 @@ struct ContentView: View {
                 modifierType: .slide
             ),
             content: { ToastView(item: $0) }
-        )
-        .onNavigator(
-            { mmsViewModel.path.append($0) },
-            { mmsViewModel.path.removeLast(mmsViewModel.path.count) }
         )
     }
 }

@@ -5068,7 +5068,6 @@
       }
     },
     "common_confirm_leaving_title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8865,7 +8864,6 @@
       }
     },
     "common_otp_sent_content_email" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -20521,9 +20519,6 @@
         }
       }
     },
-    "login" : {
-
-    },
     "login_account_identity" : {
       "localizations" : {
         "en-US" : {
@@ -20614,7 +20609,6 @@
       }
     },
     "login_by_otp_step_1_description" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -20637,7 +20631,6 @@
       }
     },
     "login_by_otp_step_1_title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -20660,7 +20653,6 @@
       }
     },
     "login_by_otp_step_2_email_description" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -20683,7 +20675,6 @@
       }
     },
     "login_by_otp_step_2_mobile_description" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -20706,7 +20697,6 @@
       }
     },
     "login_by_otp_step_2_title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -21335,7 +21325,6 @@
       }
     },
     "login_servce_unaviable" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -22739,9 +22728,6 @@
       }
     },
     "OTP" : {
-
-    },
-    "OtpScreen" : {
 
     },
     "pop to root" : {
