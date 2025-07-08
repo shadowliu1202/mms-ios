@@ -1,52 +1,39 @@
 import SwiftUI
 
 struct Fill: ButtonStyle {
+    @Environment(\.isEnabled) var isEnabled: Bool
+
     func makeBody(configuration: Self.Configuration) -> some View {
-        ButtonStyleContent { isEnabled in
-            configuration.label
-                .foregroundColor(isEnabled ? .greyScaleWhite : .greyScaleWhite.opacity(0.4))
-                .background(
-                    RoundedRectangle(cornerRadius: 8)
-                        .foregroundColor(isEnabled ? .primaryDefault : .primaryDefault.opacity(0.3)))
-                .opacity(configuration.isPressed ? 0.8 : 1.0)
-        }
+        configuration.label
+            .foregroundColor(isEnabled ? .greyScaleWhite : .greyScaleWhite.opacity(0.4))
+            .background(
+                RoundedRectangle(cornerRadius: 8)
+                    .foregroundColor(isEnabled ? .primaryDefault : .primaryDefault.opacity(0.3))
+            )
+            .opacity(configuration.isPressed ? 0.8 : 1.0)
     }
 }
 
-struct Fill_Previews: PreviewProvider {
-    struct Preview: View {
-        @State private var isSelected = true
-
-        var body: some View {
-            VStack(spacing: 20) {
-                Button(
-                    action: {
-                        isSelected.toggle()
-                    },
-                    label: {
-                        Text("Press Me")
-                            .padding(10)
-                    })
-                    .buttonStyle(.fill)
-                    .frame(width: 150)
-
-                Button(
-                    action: {
-                        isSelected.toggle()
-                    },
-                    label: {
-                        Text("Press Me")
-                            .padding(10)
-                    })
-                    .buttonStyle(.fill)
-                    .frame(width: 150)
-                    .disabled(true)
+#Preview {
+    VStack(spacing: 20) {
+        Button(
+            action: {},
+            label: {
+                Text("Press Me").padding(10)
             }
-        }
-    }
+        )
+        .buttonStyle(.fill)
+        .frame(width: 150)
 
-    static var previews: some View {
-        Preview()
+        Button(
+            action: {},
+            label: {
+                Text("Press Me").padding(10)
+            }
+        )
+        .buttonStyle(.fill)
+        .frame(width: 150)
+        .disabled(true)
     }
 }
 

@@ -140,11 +140,12 @@ struct NavigationItem<Content: View>: View {
 }
 
 struct CsItem: View {
-//    @Environment(\.startCS) private var startCS
+    @Environment(\.enterCs) var enterCs
+    
     var body: some View {
         Button(
             action: {
-//                startCS()
+                enterCs()
             },
             label: {
                 Text("customerservice_action_bar_title")

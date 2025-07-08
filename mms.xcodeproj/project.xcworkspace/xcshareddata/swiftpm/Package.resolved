@@ -1,5 +1,5 @@
 {
-  "originHash" : "5e169b696670a79382484a825cf6badaac4237e74f5a04cf78409cc7016ccace",
+  "originHash" : "da59d6fd408a8931a88f8205ebd861451cfdf78b394035e37d337e01a9873d41",
   "pins" : [
     {
       "identity" : "aexml",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation",
       "state" : {
-        "revision" : "dc0be113ffe0d10b2240a57b78aa48aca8d37294",
-        "version" : "0.0.21"
+        "revision" : "9fd043a358a442a61b04fd8a7c396c666a3761e5",
+        "version" : "0.0.23"
       }
     },
     {
@@ -53,6 +53,15 @@
       "state" : {
         "branch" : "master",
         "revision" : "f578834650dfc29564365aaaf5c77257ca6890bd"
+      }
+    },
+    {
+      "identity" : "lottie-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/airbnb/lottie-spm.git",
+      "state" : {
+        "revision" : "04f2fd18cc9404a0a0917265a449002674f24ec9",
+        "version" : "4.5.2"
       }
     },
     {

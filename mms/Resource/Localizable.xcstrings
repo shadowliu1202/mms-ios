@@ -5159,7 +5159,6 @@
       }
     },
     "common_continue" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6124,7 +6123,6 @@
       }
     },
     "common_done" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6528,7 +6526,6 @@
       }
     },
     "common_field_must_fill_2" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6574,7 +6571,6 @@
       }
     },
     "common_finish" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -9479,7 +9475,6 @@
       }
     },
     "common_please_select" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -10442,7 +10437,6 @@
       }
     },
     "common_skip" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -10602,7 +10596,6 @@
       }
     },
     "common_stop" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -13815,7 +13808,6 @@
       }
     },
     "customerservice_chat_ended" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -13861,7 +13853,6 @@
       }
     },
     "customerservice_chat_room_close_confirm_content" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -13884,7 +13875,6 @@
       }
     },
     "customerservice_chat_room_close_confirm_title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -13907,7 +13897,6 @@
       }
     },
     "customerservice_chat_room_connecting_title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -13976,7 +13965,6 @@
       }
     },
     "customerservice_chat_room_title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -13999,7 +13987,6 @@
       }
     },
     "customerservice_chat_room_unread_below" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -14022,7 +14009,6 @@
       }
     },
     "customerservice_chat_room_your_queue_number %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -14091,7 +14077,6 @@
       }
     },
     "customerservice_leave_a_message_confirm" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -14114,7 +14099,6 @@
       }
     },
     "customerservice_leave_a_message_content" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -14137,7 +14121,6 @@
       }
     },
     "customerservice_leave_a_message_title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -14206,7 +14189,6 @@
       }
     },
     "customerservice_offline_survey_hint" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -14229,7 +14211,6 @@
       }
     },
     "customerservice_offline_survey_title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -14298,7 +14279,6 @@
       }
     },
     "customerservice_stop_call_content" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -14321,7 +14301,6 @@
       }
     },
     "customerservice_stop_call_title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -27611,6 +27590,9 @@
         }
       }
     },
+    "ScrollToBottom" : {
+
+    },
     "sportsbook_bet_rules" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -27702,9 +27684,6 @@
           }
         }
       }
-    },
-    "test" : {
-
     },
     "testing" : {
 

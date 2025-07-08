@@ -8,6 +8,7 @@ class MmsViewModel: ObservableObject {
     @ObservationIgnored @Injected(\.uiConfiguration) private var uiConfiguration
     @ObservationIgnored @Injected(\.userDefaults) private var userDefaults
     @ObservationIgnored @Injected(\.loginStateAdapter) private var loginStateAdapter
+    @ObservationIgnored @Injected(\.asyncImageCookieManager) private var asyncImageCookieManager
     @Published var isCsProcessing = false
     @Published var isLoggedIn = false
     @AppStorage("forceChinese") private(set) var isForceChinese: Bool = false
@@ -36,6 +37,7 @@ class MmsViewModel: ObservableObject {
         Task { @MainActor in
             do {
                 try await loginStateAdapter.logout()
+                asyncImageCookieManager.clearCookies()
                 isLoggedIn = false // should put in Task to trigger animation
             } catch {
                 print("\(error)")

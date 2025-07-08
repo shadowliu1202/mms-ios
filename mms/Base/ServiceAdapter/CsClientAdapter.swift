@@ -6,9 +6,9 @@ import shared
 
 class CsClientAdapter {
     private let client: CSClient
-
-    init(brandModule: BrandModule) {
-        client = brandModule.csClient()
+    
+    init(client: CSClient) {
+        self.client = client
     }
 
     var connection: AnyPublisher<Connection.Status, any Error> {
@@ -45,7 +45,7 @@ class CsClientAdapter {
         try await asyncFunction(for: client.connectWith(answers: answers))
     }
 
-    func close(force: Bool = false) async throws {
+    func close(force: Bool = false) async throws -> RoomId {
         try await asyncFunction(for: client.close(force: force))
     }
 
@@ -57,7 +57,7 @@ class CsClientAdapter {
         try await asyncFunction(for: client.getExitSurvey())
     }
 
-    func answerExitSurvey(roomId: String, answers: CustomerServiceDTO.CSSurveyAnswers? = nil) async throws {
+    func answerExitSurvey(roomId: RoomId, answers: CustomerServiceDTO.CSSurveyAnswers? = nil) async throws {
         try await asyncFunction(for: client.answerExitSurvey(roomId: roomId, answers: answers))
     }
 
