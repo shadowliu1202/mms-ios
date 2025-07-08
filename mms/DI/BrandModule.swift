@@ -30,6 +30,10 @@ extension Container {
     }
     
     var csClientAdapter: Factory<CsClientAdapter>{
-        self { CsClientAdapter(brandModule: self.brandModule()) }
+        self { CsClientAdapter(client: self.brandModule().csClient()) }
+    }
+    
+    var csMarketingAdapter: Factory<CsMarketingAdapter>{
+        self { CsMarketingAdapter(appService: self.brandModule().csMarketing()) }
     }
 }

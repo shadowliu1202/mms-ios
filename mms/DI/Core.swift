@@ -39,10 +39,24 @@ extension Container {
     }
 
     var contextConfiguration: Factory<ContextConfiguration> {
-        let userDefaults = self.userDefaults()
-        let brandConfiguration = self.brandConfiguration()
+        let userDefaults = userDefaults()
+        let brandConfiguration = brandConfiguration()
         let cachedLocale = userDefaults.string(forKey: UserDefaults.playerLocale) ?? brandConfiguration.defaultLocale.cultureCode
-        return self { ContextConfiguration(userLocale: SupportLocaleCompanion.shared.create(language: cachedLocale), networkConfig: self.networkConfig(), baseConfig: self.baseConfiguration()) }
+        return self { ContextConfiguration(
+            userLocale: SupportLocaleCompanion.shared.create(language: cachedLocale),
+            networkConfig: self.networkConfig(),
+            baseConfig: self.baseConfiguration()
+        ) }
+    }
+
+    var asyncImageCookieManager: Factory<AsyncImageCookieManager> {
+        self {
+            AsyncImageCookieManager(
+                networkConfig: self.networkConfig(),
+                cookieStorage: HTTPCookieStorage.shared,
+                ktorClient: self.brandModule().httpClient()
+            )
+        }.singleton
     }
 }
 

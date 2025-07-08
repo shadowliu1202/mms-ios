@@ -13,11 +13,13 @@ struct MmsApp: App {
     @AppStorage(UserDefaults.playerLocale) private var localeString: String = SupportLocaleCompanion().list().first!.cultureCode
     @AppStorage("forceChinese") private var isForceChinese: Bool = false
     @Injected(\.userDefaults) var userDefaults
+    @Injected(\.asyncImageCookieManager) var asyncImageCookieManager
 
     var body: some Scene {
         WindowGroup {
             if isWelcomed {
                 ContentView()
+                    .task { try? await asyncImageCookieManager.syncCookies() }
                     .preferredColorScheme(.dark)
                     .foregroundStyle(.textPrimary)
                     .tint(.primaryDefault)

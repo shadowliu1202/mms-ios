@@ -10,7 +10,7 @@ extension Duration {
     }
 }
 
-extension Kotlinx_datetimeInstant {
+extension KInstant {
     func toDate() -> Date {
         let timeInterval = Double(epochSeconds) + Double(nanosecondsOfSecond) / 1_000_000_000
         return Date(timeIntervalSince1970: timeInterval)
@@ -18,12 +18,12 @@ extension Kotlinx_datetimeInstant {
 }
 
 extension Date {
-    func toInstant() -> Kotlinx_datetimeInstant {
+    func toInstant() -> KInstant {
         let timeInterval = timeIntervalSince1970
         let epochSeconds = Int64(timeInterval)
         let fractional = timeInterval - Double(epochSeconds)
         let nanosecondAdjustment = Int32((fractional * 1_000_000_000).rounded())
-        return Kotlinx_datetimeInstant.companion.fromEpochSeconds(epochSeconds: epochSeconds, nanosecondAdjustment: nanosecondAdjustment)
+        return KInstant.companion.fromEpochSeconds(epochSeconds: epochSeconds, nanosecondAdjustment: nanosecondAdjustment)
     }
 
     func toDateTimeWrappedString() -> String? {
@@ -36,5 +36,11 @@ extension Date {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         return formatter.string(for: self)
+    }
+    
+    func toTimeString() -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm:ss"
+        return formatter.string(for: self)!
     }
 }

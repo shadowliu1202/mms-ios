@@ -35,6 +35,7 @@ class LoginViewModel: ComposeObservableObject<LoginViewModel.Event> {
     }
 
     @Published var state = State()
+    @ObservationIgnored @Injected(\.asyncImageCookieManager) private var asyncImageCookieManager
     @ObservationIgnored @Injected(\.loginAdapter) private var loginAdapter
     private var cancellables = Set<AnyCancellable>()
 
@@ -63,6 +64,7 @@ class LoginViewModel: ComposeObservableObject<LoginViewModel.Event> {
                 state.inProgress = true
                 let playerData = try await loginAdapter.login(account: state.account!, password: state.password!, captcha: state.captchaText)
                 rememberAccountIfNeeded()
+                try await asyncImageCookieManager.syncCookies()
                 publisher = .event(.loginSuccess(playerData.playerLocale, playerData.defaultProductType))
                 state.inProgress = false
             } catch {
