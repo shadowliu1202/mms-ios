@@ -114,4 +114,5 @@ Packages
 /sonarqube-generic-coverage.xml
 /.scannerwork/**/*
 /build/**/*.xcuserstate
-/mms.xcodeproj/project.xcworkspace/xcuserdata/
+/xcuserdata/
+/xcuserdata/**/*
