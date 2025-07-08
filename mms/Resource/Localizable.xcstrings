@@ -19,6 +19,19 @@
     "%@" : {
 
     },
+    "%@ %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ •••••••" : {
+
+    },
     "|" : {
 
     },
@@ -263,6 +276,12 @@
           }
         }
       }
+    },
+    "ArcadeScreen2" : {
+
+    },
+    "ArcadeScreen3" : {
+
     },
     "balancelog_afterbalance" : {
       "extractionState" : "stale",
@@ -4082,7 +4101,7 @@
         }
       }
     },
-    "Chat View" : {
+    "CasinoScreen" : {
 
     },
     "common_about_kto" : {
@@ -4477,7 +4496,6 @@
       }
     },
     "common_arcade" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4774,7 +4792,6 @@
       }
     },
     "common_casino" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -5733,7 +5750,6 @@
       }
     },
     "common_customerservice" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -5963,7 +5979,6 @@
       }
     },
     "common_deposit" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6845,7 +6860,6 @@
       }
     },
     "common_hide" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -7167,7 +7181,6 @@
       }
     },
     "common_keno" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -7489,7 +7502,6 @@
       }
     },
     "common_level_2 %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -7534,7 +7546,6 @@
       }
     },
     "common_logout" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8927,7 +8938,6 @@
       }
     },
     "common_p2p" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -10391,7 +10401,6 @@
       }
     },
     "common_show" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -10459,7 +10468,6 @@
       }
     },
     "common_slot" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -10504,7 +10512,6 @@
       }
     },
     "common_sportsbook" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -11946,7 +11953,6 @@
       }
     },
     "common_withdrawal" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -16116,16 +16122,13 @@
         }
       }
     },
-    "Favorite View" : {
-
-    },
-    "Home View" : {
-
-    },
     "Home2Route" : {
 
     },
     "Home2Screen View" : {
+
+    },
+    "HomeView or Default Product or Product" : {
 
     },
     "jinyidigital_annually_transfer_upper_limit" : {
@@ -21392,9 +21395,6 @@
         }
       }
     },
-    "Logout" : {
-
-    },
     "notification_delete_button" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -22706,7 +22706,13 @@
         }
       }
     },
+    "NumberGameScreen" : {
+
+    },
     "OTP" : {
+
+    },
+    "P2pScreen" : {
 
     },
     "pop to root" : {
@@ -25106,9 +25112,6 @@
           }
         }
       }
-    },
-    "Profile View" : {
-
     },
     "profile_about" : {
       "extractionState" : "stale",
@@ -27590,7 +27593,16 @@
         }
       }
     },
+    "root" : {
+
+    },
+    "SbkScreen" : {
+
+    },
     "ScrollToBottom" : {
+
+    },
+    "SlotScreen" : {
 
     },
     "sportsbook_bet_rules" : {

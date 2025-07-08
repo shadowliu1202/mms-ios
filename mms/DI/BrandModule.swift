@@ -9,6 +9,10 @@ extension Container {
         }.singleton
     }
 
+    var playerAdapter: Factory<PlayerAdapter> {
+        self { PlayerAdapter(playerService: self.brandModule().player()) }
+    }
+
     var portalAdapter: Factory<PortalAdapter> {
         self { PortalAdapterImpl(brandModule: self.brandModule()) }
     }
@@ -32,7 +36,7 @@ extension Container {
     var csClientAdapter: Factory<CsClientAdapter>{
         self { CsClientAdapter(client: self.brandModule().csClient()) }
     }
-    
+
     var csMarketingAdapter: Factory<CsMarketingAdapter>{
         self { CsMarketingAdapter(appService: self.brandModule().csMarketing()) }
     }

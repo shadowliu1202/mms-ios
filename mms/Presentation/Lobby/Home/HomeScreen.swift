@@ -1,0 +1,52 @@
+import SwiftUI
+
+struct HomeScreen: View {
+    @Binding var isDrawerOpen: Bool
+    @Environment(\.navigator) var navigator
+
+    var body: some View {
+        VStack {
+            ToolbarView(title: "Home", iconAction: {
+                isDrawerOpen.toggle()
+            })
+            Spacer()
+            
+            Text("HomeView or Default Product or Product")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+                .foregroundColor(.green)
+
+            Button {
+                navigator.append(Home2Screen.Destination())
+            } label: {
+                Text("Home2Route")
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 12)
+                    .foregroundStyle(.gray)
+            }
+
+            Spacer()
+        }
+    }
+}
+
+
+extension View {
+    func registerHome2Destination() -> some View {
+        navigationDestination(for: Home2Screen.Destination.self) { _ in
+            Home2Screen()
+        }
+    }
+}
+
+struct Home2Screen: View {
+    struct Destination: Hashable {}
+    var body: some View {
+        VStack {
+            Spacer()
+            Text("Home2Screen View")
+            Spacer()
+        }
+        .padding(.horizontal, 24)
+    }
+}

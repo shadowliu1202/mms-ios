@@ -2,20 +2,34 @@ import SwiftUI
 
 struct LobbyScreen: View {
     struct Destination: Hashable {}
-    @State private var isDrawerOpen = false
-    @State private var selectedNavigationItem = 0
+    @State var path = NavigationPath()
+    var body: some View {
+        NavigationStack(path: $path) {
+            LobbyDrawer()
+        }
+        .onNavigator(
+            { path.append($0) },
+            { path.removeLast(path.count) }
+        )
+    }
+}
 
+struct LobbyDrawer: View {
+    @State private var isDrawerOpen = false
+    @State private var selectedNavigationItem: RootDestination = .home
+    @EnvironmentObject var vm: MmsViewModel
     var body: some View {
         ZStack {
-            TabView(selection: $selectedNavigationItem) {
-                HomeView(isDrawerOpen: $isDrawerOpen)
-                    .tag(0)
-                FavoriteView(isDrawerOpen: $isDrawerOpen)
-                    .tag(1)
-                ChatView(isDrawerOpen: $isDrawerOpen)
-                    .tag(2)
-                ProfileView(isDrawerOpen: $isDrawerOpen)
-                    .tag(3)
+            switch selectedNavigationItem {
+            case .home: HomeScreen(isDrawerOpen: $isDrawerOpen)
+                .registerHome2Destination()
+            case .sbk: SbkScreen(isDrawerOpen: $isDrawerOpen)
+            case .casino: CasinoScreen(isDrawerOpen: $isDrawerOpen)
+            case .slot: SlotScreen(isDrawerOpen: $isDrawerOpen)
+            case .numbergame: NumberGameScreen(isDrawerOpen: $isDrawerOpen)
+            case .arcade: ArcadeScreen(isDrawerOpen: $isDrawerOpen)
+                .registerArcadeGraph()
+            case .p2p: P2pScreen(isDrawerOpen: $isDrawerOpen)
             }
             if isDrawerOpen {
                 Color.black.opacity(0.5)
@@ -29,7 +43,9 @@ struct LobbyScreen: View {
 
             NavigationMenu(
                 isShowing: $isDrawerOpen,
-                content: AnyView(DrawerView(selectedNavigationItem: $selectedNavigationItem, isDrawerOpen: $isDrawerOpen))
+                content: AnyView(DrawerView(selectedNavigation: $selectedNavigationItem, isDrawerOpen: $isDrawerOpen, onLogout: {
+                    vm.logout()
+                }))
             )
         }
         .gesture(
@@ -46,38 +62,5 @@ struct LobbyScreen: View {
                     }
                 }
         )
-    }
-}
-
-enum NavigationDrawerRowType: Int, CaseIterable {
-    case home = 0
-    case favorite
-    case chat
-    case profile
-
-    var title: String {
-        switch self {
-        case .home:
-            "Home"
-        case .favorite:
-            "Favorite"
-        case .chat:
-            "Chat"
-        case .profile:
-            "Profile"
-        }
-    }
-
-    var iconName: String {
-        switch self {
-        case .home:
-            "home"
-        case .favorite:
-            "favorite"
-        case .chat:
-            "chat"
-        case .profile:
-            "profile"
-        }
     }
 }

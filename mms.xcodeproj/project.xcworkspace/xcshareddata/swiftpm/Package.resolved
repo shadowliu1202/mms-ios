@@ -1,5 +1,5 @@
 {
-  "originHash" : "da59d6fd408a8931a88f8205ebd861451cfdf78b394035e37d337e01a9873d41",
+  "originHash" : "dcd801d8a59d083e3010567b411377893c56e452a05ee97a1a631ec24523fe24",
   "pins" : [
     {
       "identity" : "aexml",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation",
       "state" : {
-        "revision" : "9fd043a358a442a61b04fd8a7c396c666a3761e5",
-        "version" : "0.0.23"
+        "revision" : "15116f3b83374ad27e4d5b5f109ee735506c4a30",
+        "version" : "0.0.24"
       }
     },
     {
