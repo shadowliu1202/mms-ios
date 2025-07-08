@@ -29,15 +29,16 @@
 		2807A5342E14D298002A0B2B /* Factory in Frameworks */ = {isa = PBXBuildFile; productRef = 2807A5222E14D298002A0B2B /* Factory */; };
 		2807A5352E14D298002A0B2B /* SimpleToast in Frameworks */ = {isa = PBXBuildFile; productRef = 2807A52A2E14D298002A0B2B /* SimpleToast */; };
 		2807A5362E14D298002A0B2B /* KMPNativeCoroutinesAsync in Frameworks */ = {isa = PBXBuildFile; productRef = 2807A5242E14D298002A0B2B /* KMPNativeCoroutinesAsync */; };
-		2807AF912E164EDD002A0B2B /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 2807AF902E164EDD002A0B2B /* Shared */; };
-		2807AF952E164EF4002A0B2B /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 2807AF942E164EF4002A0B2B /* Shared */; };
 		283BD5E42DCC7CF100E9D65A /* KMPNativeCoroutinesAsync in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E32DCC7CF100E9D65A /* KMPNativeCoroutinesAsync */; };
 		283BD5E62DCC7CF100E9D65A /* KMPNativeCoroutinesCombine in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E52DCC7CF100E9D65A /* KMPNativeCoroutinesCombine */; };
 		283BD5E82DCC7CF100E9D65A /* KMPNativeCoroutinesCore in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E72DCC7CF100E9D65A /* KMPNativeCoroutinesCore */; };
 		286C781C2DE8399E00B37D77 /* Theming in Frameworks */ = {isa = PBXBuildFile; productRef = 286C781B2DE8399E00B37D77 /* Theming */; };
 		28CFD99E2DCC553700C2329A /* Factory in Frameworks */ = {isa = PBXBuildFile; productRef = 28CFD99D2DCC553700C2329A /* Factory */; };
+		28D341D52E1D10B100B6A0BC /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 28D341D42E1D10B100B6A0BC /* Shared */; };
+		28D341D92E1D10C700B6A0BC /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 28D341D82E1D10C700B6A0BC /* Shared */; };
+		28D349052E1D166200B6A0BC /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 28D349042E1D166200B6A0BC /* Lottie */; };
+		28D349082E1D166B00B6A0BC /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 28D349072E1D166B00B6A0BC /* Lottie */; };
 		28FDCA982DD31FAF00000A95 /* FactoryTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 28FDCA972DD31FAF00000A95 /* FactoryTesting */; };
-		65437B5B2E05488A0066740E /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 65437B5A2E05488A0066740E /* Lottie */; };
 		656FE48B2DDD721100621DDA /* SimpleToast in Frameworks */ = {isa = PBXBuildFile; productRef = 656FE48A2DDD721100621DDA /* SimpleToast */; };
 		65F207782DE46A08007669A8 /* Cuckoo in Frameworks */ = {isa = PBXBuildFile; productRef = 65F207772DE46A08007669A8 /* Cuckoo */; };
 		65F207902DE46C9F007669A8 /* ViewInspector in Frameworks */ = {isa = PBXBuildFile; productRef = 65F2078F2DE46C9F007669A8 /* ViewInspector */; };
@@ -77,7 +78,7 @@
 		2807A67F2E14D35B002A0B2B /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Base/Config/Provider/KtoBrand.swift,
+				Base/Config/Merchant/KtoBrand.swift,
 				Info.plist,
 				spplus.plist,
 			);
@@ -86,7 +87,7 @@
 		2807A6812E14D35E002A0B2B /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Base/Config/Provider/SPPlusBrand.swift,
+				Base/Config/Merchant/SPPlusBrand.swift,
 				Info.plist,
 				spplus.plist,
 			);
@@ -107,11 +108,12 @@
 			files = (
 				2807A5312E14D298002A0B2B /* KMPNativeCoroutinesCore in Frameworks */,
 				2807A5322E14D298002A0B2B /* KMPNativeCoroutinesCombine in Frameworks */,
-				2807AF952E164EF4002A0B2B /* Shared in Frameworks */,
+				28D341D92E1D10C700B6A0BC /* Shared in Frameworks */,
 				2807A5332E14D298002A0B2B /* Theming in Frameworks */,
 				2807A5342E14D298002A0B2B /* Factory in Frameworks */,
 				2807A5352E14D298002A0B2B /* SimpleToast in Frameworks */,
 				2807A5362E14D298002A0B2B /* KMPNativeCoroutinesAsync in Frameworks */,
+				28D349082E1D166B00B6A0BC /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -123,10 +125,10 @@
 				283BD5E62DCC7CF100E9D65A /* KMPNativeCoroutinesCombine in Frameworks */,
 				286C781C2DE8399E00B37D77 /* Theming in Frameworks */,
 				28CFD99E2DCC553700C2329A /* Factory in Frameworks */,
-				2807AF912E164EDD002A0B2B /* Shared in Frameworks */,
+				28D341D52E1D10B100B6A0BC /* Shared in Frameworks */,
 				656FE48B2DDD721100621DDA /* SimpleToast in Frameworks */,
 				283BD5E42DCC7CF100E9D65A /* KMPNativeCoroutinesAsync in Frameworks */,
-				65437B5B2E05488A0066740E /* Lottie in Frameworks */,
+				28D349052E1D166200B6A0BC /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -211,7 +213,8 @@
 				2807A5272E14D298002A0B2B /* KMPNativeCoroutinesCore */,
 				2807A52A2E14D298002A0B2B /* SimpleToast */,
 				2807A52C2E14D298002A0B2B /* Theming */,
-				2807AF942E164EF4002A0B2B /* Shared */,
+				28D341D82E1D10C700B6A0BC /* Shared */,
+				28D349072E1D166B00B6A0BC /* Lottie */,
 			);
 			productName = mms;
 			productReference = 2807A5402E14D298002A0B2B /* mms-spplus.app */;
@@ -240,8 +243,8 @@
 				283BD5E72DCC7CF100E9D65A /* KMPNativeCoroutinesCore */,
 				656FE48A2DDD721100621DDA /* SimpleToast */,
 				286C781B2DE8399E00B37D77 /* Theming */,
-				65437B5A2E05488A0066740E /* Lottie */,
-				2807AF902E164EDD002A0B2B /* Shared */,
+				28D341D42E1D10B100B6A0BC /* Shared */,
+				28D349042E1D166200B6A0BC /* Lottie */,
 			);
 			productName = mms;
 			productReference = 28865B9B2CD9B1A50016445A /* mms.app */;
@@ -334,8 +337,8 @@
 				65F207762DE46A08007669A8 /* XCRemoteSwiftPackageReference "Cuckoo" */,
 				65F2078E2DE46C9F007669A8 /* XCRemoteSwiftPackageReference "ViewInspector" */,
 				286C781A2DE8399E00B37D77 /* XCRemoteSwiftPackageReference "swiftui-theming" */,
-				65437B592E05488A0066740E /* XCRemoteSwiftPackageReference "lottie-spm" */,
-				2807AF8F2E164EDD002A0B2B /* XCRemoteSwiftPackageReference "brand-foundation" */,
+				28D341D32E1D10B100B6A0BC /* XCRemoteSwiftPackageReference "brand-foundation" */,
+				28D349032E1D166200B6A0BC /* XCRemoteSwiftPackageReference "lottie-spm" */,
 			);
 			productRefGroup = 28865B9C2CD9B1A50016445A /* Products */;
 			projectDirPath = "";
@@ -831,7 +834,6 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mms/Info.plist;
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to upload and share photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -867,7 +869,6 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mms/Info.plist;
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to upload and share photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1034,7 +1035,6 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mms/Info.plist;
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to upload and share photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1171,7 +1171,6 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mms/Info.plist;
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to upload and share photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1344,7 +1343,6 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mms/Info.plist;
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to upload and share photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1490,7 +1488,6 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mms/Info.plist;
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to upload and share photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1629,7 +1626,6 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mms/Info.plist;
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to upload and share photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1818,14 +1814,6 @@
 				minimumVersion = 0.1.0;
 			};
 		};
-		2807AF8F2E164EDD002A0B2B /* XCRemoteSwiftPackageReference "brand-foundation" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation";
-			requirement = {
-				kind = exactVersion;
-				version = 0.0.23;
-			};
-		};
 		283BD5E22DCC7CF100E9D65A /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/rickclephas/KMP-NativeCoroutines.git";
@@ -1850,7 +1838,15 @@
 				minimumVersion = 2.4.3;
 			};
 		};
-		65437B592E05488A0066740E /* XCRemoteSwiftPackageReference "lottie-spm" */ = {
+		28D341D32E1D10B100B6A0BC /* XCRemoteSwiftPackageReference "brand-foundation" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.0.24;
+			};
+		};
+		28D349032E1D166200B6A0BC /* XCRemoteSwiftPackageReference "lottie-spm" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/airbnb/lottie-spm.git";
 			requirement = {
@@ -1915,16 +1911,6 @@
 			package = 2807A52D2E14D298002A0B2B /* XCRemoteSwiftPackageReference "swiftui-theming" */;
 			productName = Theming;
 		};
-		2807AF902E164EDD002A0B2B /* Shared */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 2807AF8F2E164EDD002A0B2B /* XCRemoteSwiftPackageReference "brand-foundation" */;
-			productName = Shared;
-		};
-		2807AF942E164EF4002A0B2B /* Shared */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 2807AF8F2E164EDD002A0B2B /* XCRemoteSwiftPackageReference "brand-foundation" */;
-			productName = Shared;
-		};
 		283BD5E32DCC7CF100E9D65A /* KMPNativeCoroutinesAsync */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 283BD5E22DCC7CF100E9D65A /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */;
@@ -1950,15 +1936,30 @@
 			package = 28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */;
 			productName = Factory;
 		};
+		28D341D42E1D10B100B6A0BC /* Shared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 28D341D32E1D10B100B6A0BC /* XCRemoteSwiftPackageReference "brand-foundation" */;
+			productName = Shared;
+		};
+		28D341D82E1D10C700B6A0BC /* Shared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 28D341D32E1D10B100B6A0BC /* XCRemoteSwiftPackageReference "brand-foundation" */;
+			productName = Shared;
+		};
+		28D349042E1D166200B6A0BC /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 28D349032E1D166200B6A0BC /* XCRemoteSwiftPackageReference "lottie-spm" */;
+			productName = Lottie;
+		};
+		28D349072E1D166B00B6A0BC /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 28D349032E1D166200B6A0BC /* XCRemoteSwiftPackageReference "lottie-spm" */;
+			productName = Lottie;
+		};
 		28FDCA972DD31FAF00000A95 /* FactoryTesting */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */;
 			productName = FactoryTesting;
-		};
-		65437B5A2E05488A0066740E /* Lottie */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 65437B592E05488A0066740E /* XCRemoteSwiftPackageReference "lottie-spm" */;
-			productName = Lottie;
 		};
 		656FE48A2DDD721100621DDA /* SimpleToast */ = {
 			isa = XCSwiftPackageProductDependency;

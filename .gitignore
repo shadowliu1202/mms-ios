@@ -113,4 +113,5 @@ Packages
 ### SwiftPackageManager template
 /sonarqube-generic-coverage.xml
 /.scannerwork/**/*
-/build/**/*
+/build/**/*.xcuserstate
+/mms.xcodeproj/project.xcworkspace/xcuserdata/

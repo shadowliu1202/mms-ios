@@ -12,7 +12,6 @@ struct ToolbarView: View {
             }
             Spacer()
         }
-        .background(Color.white)
         .overlay(
             Text(title)
                 .font(.headline)
