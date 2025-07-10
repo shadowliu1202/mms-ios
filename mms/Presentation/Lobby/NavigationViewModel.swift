@@ -2,6 +2,12 @@ import Factory
 import shared
 import SwiftUI
 
+enum MaintananceStatus {
+    case all
+    case until(time: KInstant)
+    case available
+}
+
 class NavigationViewModel: ComposeObservableObject<OtpLoginStep2.Event> {
     @Injected(\.contextConfiguration) private var contextConfiguration
     @Injected(\.playerAdapter) private var playerAdapter
@@ -12,7 +18,19 @@ class NavigationViewModel: ComposeObservableObject<OtpLoginStep2.Event> {
     struct State {
         var playerBalance: AccountCurrency = .zero
         var playerInfo: PlayerInfo? = nil
+        var portalStatus: Portal.Maintenance? = nil
         var isProcessing: Bool = false
+
+        func productStatus(type: ProductType) -> MaintananceStatus {
+            guard let status = portalStatus else { return .available }
+            switch onEnum(of: status) {
+            case .allPortal(let duration):
+                return .all
+            case .product(let status):
+                guard let maintainUntil = status.getMaintenanceTime(productType: type) else { return .available }
+                return .until(time: maintainUntil)
+            }
+        }
     }
 
     override init() {
@@ -21,10 +39,12 @@ class NavigationViewModel: ComposeObservableObject<OtpLoginStep2.Event> {
     }
 
     func refreshMenu() {
-        Task { @MainActor in
+        Task { @MainActor in 
             do {
-                state.playerBalance = try await playerAdapter.getBalance().balance
-                state.playerInfo = try await playerAdapter.getInformation()
+                async let playerBalance = playerAdapter.getBalance().balance
+                async let playerInfo = playerAdapter.getInformation()
+                async let portal = portalAdapter.getPortalStatus()
+                await state = try .init(playerBalance: playerBalance, playerInfo: playerInfo, portalStatus: portal)
             } catch {
                 print("error : \(error)")
             }
@@ -32,7 +52,7 @@ class NavigationViewModel: ComposeObservableObject<OtpLoginStep2.Event> {
     }
 
     func refreshPlayerBalance() {
-        Task { @MainActor in
+        Task {
             state.playerBalance = try await playerAdapter.getBalance().balance
         }
     }
