@@ -54,7 +54,7 @@ struct DrawerContent: View {
     let onBalanceRefreshClicked: () -> Void
     let state: NavigationViewModel.State
 
-    @State private var isBalanceHidden: Bool = false
+    @State private var isBalanceHidden: Bool = true
 
     var body: some View {
         VStack(alignment: .leading) {
@@ -65,7 +65,11 @@ struct DrawerContent: View {
                 Spacer().width(15)
                 Image("Notification-None")
                 Spacer().width(15)
-                Image("Close")
+                Button {
+                    isDrawerOpen.toggle()
+                } label: {
+                    Image("Close")
+                }
             }
             .padding(.horizontal, 30)
 
@@ -75,56 +79,54 @@ struct DrawerContent: View {
 
             Divider().frame(height: 2).background(.greyScaleChatWindow)
 
-            HStack(alignment: .center) {
-                Image("Note").padding(.vertical, 12)
-                Spacer().width(10)
-                if isBalanceHidden {
-                    Text("\(state.playerBalance.symbol) •••••••")
-                } else {
-                    Text("\(state.playerBalance.symbol) \(state.playerBalance.formatString())")
-                }
-
-                Spacer()
-                Button {
-                    onBalanceRefreshClicked()
-                } label: {
-                    Image("Refresh")
-                }
-
-                Spacer().width(28)
-
-                Text(isBalanceHidden ? "common_show" : "common_hide")
-            }
-            .padding(.horizontal, 30)
+            playerBalance().padding(.horizontal, 30)
 
             Divider().frame(height: 2).background(.greyScaleChatWindow)
 
             Grid(verticalSpacing: 12) {
                 GridRow {
-                    ProductItem(isSelect: selectedNavigation == .sbk, title: "common_sportsbook", image: "SBK") {
+                    ProductItem(isSelect: selectedNavigation == .sbk,
+                                maintainStatus: state.productStatus(type: .sbk),
+                                title: "common_sportsbook", image: "SBK")
+                    {
                         selectedNavigation = .sbk
                         isDrawerOpen.toggle()
                     }
-                    ProductItem(isSelect: selectedNavigation == .casino, title: "common_casino", image: "Casino") {
+                    ProductItem(isSelect: selectedNavigation == .casino,
+                                maintainStatus: state.productStatus(type: .casino),
+                                title: "common_casino", image: "Casino")
+                    {
                         selectedNavigation = .casino
                         isDrawerOpen.toggle()
                     }
-                    ProductItem(isSelect: selectedNavigation == .slot, title: "common_slot", image: "Slot") {
+                    ProductItem(isSelect: selectedNavigation == .slot,
+                                maintainStatus: state.productStatus(type: .slot),
+                                title: "common_slot", image: "Slot")
+                    {
                         selectedNavigation = .slot
                         isDrawerOpen.toggle()
                     }
-                    ProductItem(isSelect: selectedNavigation == .numbergame, title: "common_keno", image: "Number Game") {
+                    ProductItem(isSelect: selectedNavigation == .numbergame,
+                                maintainStatus: state.productStatus(type: .numberGame),
+                                title: "common_keno", image: "Number Game")
+                    {
                         selectedNavigation = .numbergame
                         isDrawerOpen.toggle()
                     }
                 }
                 .frame(maxWidth: .infinity)
                 GridRow {
-                    ProductItem(isSelect: selectedNavigation == .p2p, title: "common_p2p", image: "P2P") {
+                    ProductItem(isSelect: selectedNavigation == .p2p,
+                                maintainStatus: state.productStatus(type: .p2P),
+                                title: "common_p2p", image: "P2P")
+                    {
                         selectedNavigation = .p2p
                         isDrawerOpen.toggle()
                     }
-                    ProductItem(isSelect: selectedNavigation == .arcade, title: "common_arcade", image: "Arcade") {
+                    ProductItem(isSelect: selectedNavigation == .arcade,
+                                maintainStatus: state.productStatus(type: .arcade),
+                                title: "common_arcade", image: "Arcade")
+                    {
                         selectedNavigation = .arcade
                         isDrawerOpen.toggle()
                     }
@@ -153,7 +155,9 @@ struct DrawerContent: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(.greyScaleSidebar)
     }
+}
 
+extension DrawerContent {
     @ViewBuilder
     func playerInfo() -> some View {
         HStack {
@@ -172,6 +176,35 @@ struct DrawerContent: View {
             }
         }
     }
+
+    @ViewBuilder
+    func playerBalance() -> some View {
+        HStack(alignment: .center) {
+            Image("Note").padding(.vertical, 12)
+            Spacer().width(10)
+            if isBalanceHidden {
+                Text("\(state.playerBalance.symbol) •••••••")
+            } else {
+                Text("\(state.playerBalance.symbol) \(state.playerBalance.formatString())")
+            }
+
+            Spacer()
+            Button {
+                onBalanceRefreshClicked()
+            } label: {
+                Image("Refresh")
+            }
+
+            Spacer().width(28)
+
+            Button {
+                isBalanceHidden.toggle()
+            } label: {
+                Text(isBalanceHidden ? "common_show" : "common_hide")
+                    .frame(maxWidth: 40)
+            }
+        }
+    }
 }
 
 #Preview {
@@ -179,13 +212,21 @@ struct DrawerContent: View {
                   isDrawerOpen: .constant(true),
                   onLogout: {},
                   onBalanceRefreshClicked: {},
-                  state: .init(playerBalance: FiatFactory.shared.create(supportLocale: Vietnam.shared, amount: "999999999")))
-        .environment(\.theme, .default)
-        .preferredColorScheme(.dark)
+                  state: .init(
+                      playerBalance: FiatFactory.shared.create(supportLocale: Vietnam.shared, amount: "999999999"),
+                      portalStatus: Portal.MaintenanceProduct(maintenanceUntil: [
+                          .sbk: Date().addingTimeInterval(10).toInstant(),
+                          .slot: Date().addingTimeInterval(1000).toInstant(),
+                      ],
+                      availableProducts: [])
+                  ))
+                  .environment(\.theme, .default)
+                  .preferredColorScheme(.dark)
 }
 
 private struct ProductItem: View {
     @State var isSelect: Bool
+    let maintainStatus: MaintananceStatus
     let title: LocalizedStringKey
     let image: String
     let onClick: () -> Void
@@ -205,6 +246,18 @@ private struct ProductItem: View {
                         .renderingMode(isSelect ? .template : .original)
                         .foregroundColor(.white)
                         .padding(10)
+                        .overlay {
+                            if case .until(let time) = maintainStatus {
+                                Circle()
+                                    .fill(.greyScaleDefault.opacity(0.7))
+                                    .stroke(Color.gray, style: StrokeStyle(lineWidth: 2, dash: [2, 2]))
+                                let remain = time.toDate().timeIntervalSince(Date())
+                                Text(formatTimeInterval(remain))
+                                    .multilineTextAlignment(.center)
+                                    .foregroundColor(.white)
+                                    .font(Font.custom("PingFang SC", size: 12).weight(.semibold))
+                            }
+                        }
                 }
                 .frame(width: 56, height: 56)
             })
@@ -224,4 +277,12 @@ struct VerticalLabelStyle: LabelStyle {
                 .foregroundColor(isSelect ? .greyScaleWhite : .textPrimary)
         }
     }
+}
+
+private func formatTimeInterval(_ interval: TimeInterval) -> String {
+    let formatter = DateComponentsFormatter()
+    formatter.allowedUnits = [.minute, .second]
+    formatter.unitsStyle = .positional // Outputs "mm:ss"
+    formatter.zeroFormattingBehavior = .pad // Ensures leading zeros (e.g., "05:09")
+    return formatter.string(from: interval) ?? "00:00"
 }

@@ -33,8 +33,8 @@
 		283BD5E62DCC7CF100E9D65A /* KMPNativeCoroutinesCombine in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E52DCC7CF100E9D65A /* KMPNativeCoroutinesCombine */; };
 		283BD5E82DCC7CF100E9D65A /* KMPNativeCoroutinesCore in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E72DCC7CF100E9D65A /* KMPNativeCoroutinesCore */; };
 		286C781C2DE8399E00B37D77 /* Theming in Frameworks */ = {isa = PBXBuildFile; productRef = 286C781B2DE8399E00B37D77 /* Theming */; };
+		28702E4F2E1E3C770033D36E /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 28702E4E2E1E3C770033D36E /* Shared */; };
 		28CFD99E2DCC553700C2329A /* Factory in Frameworks */ = {isa = PBXBuildFile; productRef = 28CFD99D2DCC553700C2329A /* Factory */; };
-		28D341D52E1D10B100B6A0BC /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 28D341D42E1D10B100B6A0BC /* Shared */; };
 		28D341D92E1D10C700B6A0BC /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 28D341D82E1D10C700B6A0BC /* Shared */; };
 		28D349052E1D166200B6A0BC /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 28D349042E1D166200B6A0BC /* Lottie */; };
 		28D349082E1D166B00B6A0BC /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 28D349072E1D166B00B6A0BC /* Lottie */; };
@@ -125,8 +125,8 @@
 				283BD5E62DCC7CF100E9D65A /* KMPNativeCoroutinesCombine in Frameworks */,
 				286C781C2DE8399E00B37D77 /* Theming in Frameworks */,
 				28CFD99E2DCC553700C2329A /* Factory in Frameworks */,
-				28D341D52E1D10B100B6A0BC /* Shared in Frameworks */,
 				656FE48B2DDD721100621DDA /* SimpleToast in Frameworks */,
+				28702E4F2E1E3C770033D36E /* Shared in Frameworks */,
 				283BD5E42DCC7CF100E9D65A /* KMPNativeCoroutinesAsync in Frameworks */,
 				28D349052E1D166200B6A0BC /* Lottie in Frameworks */,
 			);
@@ -243,8 +243,8 @@
 				283BD5E72DCC7CF100E9D65A /* KMPNativeCoroutinesCore */,
 				656FE48A2DDD721100621DDA /* SimpleToast */,
 				286C781B2DE8399E00B37D77 /* Theming */,
-				28D341D42E1D10B100B6A0BC /* Shared */,
 				28D349042E1D166200B6A0BC /* Lottie */,
+				28702E4E2E1E3C770033D36E /* Shared */,
 			);
 			productName = mms;
 			productReference = 28865B9B2CD9B1A50016445A /* mms.app */;
@@ -1931,15 +1931,15 @@
 			package = 286C781A2DE8399E00B37D77 /* XCRemoteSwiftPackageReference "swiftui-theming" */;
 			productName = Theming;
 		};
+		28702E4E2E1E3C770033D36E /* Shared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 28D341D32E1D10B100B6A0BC /* XCRemoteSwiftPackageReference "brand-foundation" */;
+			productName = Shared;
+		};
 		28CFD99D2DCC553700C2329A /* Factory */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */;
 			productName = Factory;
-		};
-		28D341D42E1D10B100B6A0BC /* Shared */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 28D341D32E1D10B100B6A0BC /* XCRemoteSwiftPackageReference "brand-foundation" */;
-			productName = Shared;
 		};
 		28D341D82E1D10C700B6A0BC /* Shared */ = {
 			isa = XCSwiftPackageProductDependency;
