@@ -2,7 +2,7 @@ import Photos
 import shared
 import SwiftUI
 
-extension ChatRoomView {
+extension ChatMessagesView {
     struct MessageContent: View {
         let host: String
         let message: CustomerServiceDTO.ChatMessage
@@ -96,7 +96,7 @@ extension ChatRoomView {
 }
 
 #Preview {
-    ChatRoomView.MessageContent(
+    ChatMessagesView.MessageContent(
         host: "",
         message: .init(
             id: "",

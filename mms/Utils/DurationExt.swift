@@ -32,10 +32,10 @@ extension Date {
         return formatter.string(for: self)
     }
 
-    func toDateTimeString() -> String? {
+    func toDateTimeString() -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        return formatter.string(for: self)
+        return formatter.string(for: self)!
     }
     
     func toTimeString() -> String {

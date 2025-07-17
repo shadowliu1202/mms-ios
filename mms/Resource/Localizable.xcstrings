@@ -5910,7 +5910,6 @@
       }
     },
     "common_delete_all" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -5933,7 +5932,6 @@
       }
     },
     "common_delete_count %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6160,7 +6158,6 @@
       }
     },
     "common_edit" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -10079,7 +10076,6 @@
       }
     },
     "common_select_all" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -11356,7 +11352,6 @@
       }
     },
     "common_unselect_all" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -13768,7 +13763,6 @@
       }
     },
     "customerservice_call_immediately" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -14037,7 +14031,6 @@
       }
     },
     "customerservice_history_edit_title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -14060,7 +14053,6 @@
       }
     },
     "customerservice_history_title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -14239,7 +14231,6 @@
       }
     },
     "customerservice_online" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {

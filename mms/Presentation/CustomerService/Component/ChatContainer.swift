@@ -1,6 +1,6 @@
 import SwiftUI
 
-extension ChatRoomView {
+extension ChatMessagesView {
     struct ChatContainer: View {
         enum Position {
             case left, right
@@ -91,11 +91,11 @@ extension ChatRoomView {
 
 #Preview {
     VStack {
-        ChatRoomView.ChatContainer(datetime: KInstant.companion.DISTANT_FUTURE, type: .left) {
+        ChatMessagesView.ChatContainer(datetime: KInstant.companion.DISTANT_FUTURE, type: .left) {
             Text("Left Container")
         }
 
-        ChatRoomView.ChatContainer(datetime: KInstant.companion.DISTANT_FUTURE, type: .right) {
+        ChatMessagesView.ChatContainer(datetime: KInstant.companion.DISTANT_FUTURE, type: .right) {
             Text("Right Container")
         }
     }

@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "calling_disable.svg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
