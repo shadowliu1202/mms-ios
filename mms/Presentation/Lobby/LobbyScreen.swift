@@ -6,6 +6,7 @@ struct LobbyScreen: View {
     var body: some View {
         NavigationStack(path: $path) {
             LobbyDrawer()
+                .registerCsDestinations()
         }
         .onNavigator(
             { path.append($0) },
@@ -18,18 +19,26 @@ struct LobbyDrawer: View {
     @State private var isDrawerOpen = false
     @State private var selectedNavigationItem: RootDestination = .home
     @EnvironmentObject var vm: MmsViewModel
+    @Environment(\.navigator) var navigator
+    @Environment(\.showToast) var showToast
     var body: some View {
         ZStack {
             switch selectedNavigationItem {
-            case .home: HomeScreen(isDrawerOpen: $isDrawerOpen)
-                .registerHome2Destination()
+            case .home:
+                HomeScreen(isDrawerOpen: $isDrawerOpen)
+                    .registerHome2Destination()
             case .sbk: SbkScreen(isDrawerOpen: $isDrawerOpen)
-            case .casino: CasinoScreen(isDrawerOpen: $isDrawerOpen)
-            case .slot: SlotScreen(isDrawerOpen: $isDrawerOpen)
-            case .numbergame: NumberGameScreen(isDrawerOpen: $isDrawerOpen)
-            case .arcade: ArcadeScreen(isDrawerOpen: $isDrawerOpen)
-                .registerArcadeGraph()
-            case .p2p: P2pScreen(isDrawerOpen: $isDrawerOpen)
+            case .casino:
+                CasinoScreen(isDrawerOpen: $isDrawerOpen)
+            case .slot:
+                SlotScreen(isDrawerOpen: $isDrawerOpen)
+            case .numbergame:
+                NumberGameScreen(isDrawerOpen: $isDrawerOpen)
+            case .arcade:
+                ArcadeScreen(isDrawerOpen: $isDrawerOpen)
+                    .registerArcadeGraph()
+            case .p2p:
+                P2pScreen(isDrawerOpen: $isDrawerOpen)
             }
             if isDrawerOpen {
                 Color.black.opacity(0.5)
@@ -43,9 +52,13 @@ struct LobbyDrawer: View {
 
             NavigationMenu(
                 isShowing: $isDrawerOpen,
-                content: AnyView(DrawerView(selectedNavigation: $selectedNavigationItem, isDrawerOpen: $isDrawerOpen, onLogout: {
-                    vm.logout()
-                }))
+                content: AnyView(
+                    DrawerView(
+                        selectedNavigation: $selectedNavigationItem,
+                        isDrawerOpen: $isDrawerOpen,
+                        onLogout: { vm.logout() }
+                    )
+                )
             )
         }
         .gesture(
@@ -62,5 +75,12 @@ struct LobbyDrawer: View {
                     }
                 }
         )
+        .onOpenSideMenu { isDrawerOpen = true }
+        .onHandleError { error in
+            showToast(.init(
+                text: "\(error.localizedDescription)",
+                type: .error
+            ))
+        }
     }
 }

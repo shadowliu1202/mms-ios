@@ -34,22 +34,27 @@ struct DrawerView: View {
     let onLogout: () -> Void
 
     @StateObject private var viewModel: NavigationViewModel = .init()
+    @Environment(\.navigator) private var navigator
 
     var body: some View {
-        DrawerContent(selectedNavigation: $selectedNavigation,
-                      isDrawerOpen: $isDrawerOpen,
-                      onLogout: onLogout,
-                      onBalanceRefreshClicked: viewModel.refreshMenu,
-                      state: viewModel.state)
-            .onChange(of: isDrawerOpen) { _, newValue in
-                if newValue { viewModel.refreshMenu() }
-            }
+        DrawerContent(
+            selectedNavigation: $selectedNavigation,
+            isDrawerOpen: $isDrawerOpen,
+            onNavigate: { navigator.append($0) },
+            onLogout: onLogout,
+            onBalanceRefreshClicked: viewModel.refreshMenu,
+            state: viewModel.state
+        )
+        .onChange(of: isDrawerOpen) { _, newValue in
+            if newValue { viewModel.refreshMenu() }
+        }
     }
 }
 
 struct DrawerContent: View {
     @Binding var selectedNavigation: RootDestination
     @Binding var isDrawerOpen: Bool
+    let onNavigate: (any Hashable) -> Void
     let onLogout: () -> Void
     let onBalanceRefreshClicked: () -> Void
     let state: NavigationViewModel.State
@@ -142,7 +147,12 @@ struct DrawerContent: View {
 
                 Label("common_withdrawal", image: "Withdrawl").padding(.horizontal, 30)
 
-                Label("common_customerservice", image: "Customer Service").padding(.horizontal, 30)
+                Label("common_customerservice", image: "Customer Service")
+                    .padding(.horizontal, 30)
+                    .onTapGesture {
+                        onNavigate(CsMainScreen.Destination())
+                        isDrawerOpen.toggle()
+                    }
                 Button {
                     onLogout()
                 } label: {
@@ -210,6 +220,7 @@ extension DrawerContent {
 #Preview {
     DrawerContent(selectedNavigation: .constant(.casino),
                   isDrawerOpen: .constant(true),
+                  onNavigate: { _ in },
                   onLogout: {},
                   onBalanceRefreshClicked: {},
                   state: .init(
@@ -247,7 +258,7 @@ private struct ProductItem: View {
                         .foregroundColor(.white)
                         .padding(10)
                         .overlay {
-                            if case .until(let time) = maintainStatus {
+                            if case let .until(time) = maintainStatus {
                                 Circle()
                                     .fill(.greyScaleDefault.opacity(0.7))
                                     .stroke(Color.gray, style: StrokeStyle(lineWidth: 2, dash: [2, 2]))

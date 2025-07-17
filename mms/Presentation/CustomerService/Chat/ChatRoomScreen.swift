@@ -74,13 +74,13 @@ struct ChatRoomView: View {
             if let readMessages, let unreadMessages {
                 ScrollView {
                     LazyVStack(spacing: 12) {
-                        chats(by: readMessages)
+                        ChatMessagesView(host: host, messages: readMessages)
 
                         if !unreadMessages.isEmpty {
                             unreadDivider()
                         }
 
-                        chats(by: unreadMessages)
+                        ChatMessagesView(host: host, messages: unreadMessages)
 
                         Color.clear.frame(height: 1)
                             .id(BottomIndicatorId)
@@ -146,43 +146,6 @@ struct ChatRoomView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             Rectangle().fill(.textPrimary).frame(height: 1)
-        }
-    }
-
-    @ViewBuilder
-    private func chats(by messages: [CustomerServiceDTO.ChatMessage]) -> some View {
-        ForEach(messages, id: \.id) { message in
-            ZStack {
-                switch message.speaker.type {
-                case .player, .cs:
-                    ChatContainer(datetime: message.createTime, type: message.speaker.toContainerPosition()) {
-                        MessageContent(host: host, message: message)
-                            .font(.system(size: 14))
-                            .foregroundStyle(.greyScaleDefault)
-                    }
-                case .system:
-                    VStack {
-                        Text(message.createTime?.toDate().toDateTimeString() ?? "")
-                        MessageContent(host: host, message: message)
-                            .font(.system(size: 12))
-                            .foregroundStyle(.greyScaleWhite)
-                    }
-                }
-            }
-            .id(message.id)
-        }
-    }
-}
-
-private extension CustomerServiceDTO.Speaker {
-    func toContainerPosition() -> ChatRoomView.ChatContainer.Position {
-        switch type {
-        case .player:
-            .right
-        case .cs:
-            .left
-        case .system:
-            fatalError()
         }
     }
 }

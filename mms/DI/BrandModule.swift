@@ -32,12 +32,16 @@ extension Container {
     var loginStateAdapter: Factory<LoginStateAdapter> {
         self { LoginStateAdapter(brandModule: self.brandModule()) }
     }
-    
-    var csClientAdapter: Factory<CsClientAdapter>{
+
+    var csClientAdapter: Factory<CsClientAdapter> {
         self { CsClientAdapter(client: self.brandModule().csClient()) }
     }
 
-    var csMarketingAdapter: Factory<CsMarketingAdapter>{
+    var csMarketingAdapter: Factory<CsMarketingAdapter> {
         self { CsMarketingAdapter(appService: self.brandModule().csMarketing()) }
+    }
+
+    var csHistoryAdapter: Factory<CsHistoryAdapter> {
+        self { CsHistoryAdapter(appService: self.brandModule().csHistory()) }
     }
 }
