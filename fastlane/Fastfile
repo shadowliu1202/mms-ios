@@ -76,7 +76,7 @@ platform :ios do
   lane :tests do
     scan(
       clean: true,
-      scheme: "qat",
+      scheme: "mms-kto-qat",
       xcodebuild_formatter: "xcbeautify",
       parallel_testing: false
     )
