@@ -43,3 +43,4 @@ target_folder: 匯出位置根目錄
 
 1. 調整/新增/修改文檔
 2. XCode -> choose scheme i18n -> Run
+
