@@ -4289,7 +4289,6 @@
       }
     },
     "common_all_maintenance" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -5681,7 +5680,6 @@
       }
     },
     "common_cs_email_description" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -7338,7 +7336,6 @@
       }
     },
     "common_kto" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -7749,7 +7746,6 @@
       }
     },
     "common_maintenance_description_parameterize %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -22709,9 +22705,6 @@
     "pop to root" : {
 
     },
-    "Portal Maintenance Screen" : {
-
-    },
     "product_add_favorite" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -28172,6 +28165,9 @@
           }
         }
       }
+    },
+    "We deeply regret that KTO has restricted the access and not accepting any customers from your area." : {
+
     },
     "withdrawal_account" : {
       "extractionState" : "stale",

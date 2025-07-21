@@ -19,7 +19,7 @@ extension Theme {
 extension Theme {
     private static func createDefaultTheme() -> Theme {
         let colors: Theme.ColorMap = [
-            .primaryLabel: ThemeColor(lightColor: .primary, darkColor: .primary),
+            .primaryLabel: ThemeColor(lightColor: .primary, darkColor: .textPrimary),
             .background: ThemeColor(lightColor: .white, darkColor: .greyScaleDefault),
             .barBackground: ThemeColor(lightColor: .white, darkColor: .greyScaleDefault.opacity(0.9))
         ]

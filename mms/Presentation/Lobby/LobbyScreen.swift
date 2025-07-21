@@ -82,5 +82,9 @@ struct LobbyDrawer: View {
                 type: .error
             ))
         }
+        .onChange(of: vm.isLoggedIn, initial: true) { previoudValue, isLoggedIn in
+            print("logged in changed \(isLoggedIn) \(previoudValue)")
+            if !isLoggedIn { vm.logout() }
+        }
     }
 }

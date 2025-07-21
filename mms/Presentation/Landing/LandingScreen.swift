@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct LandingScreen: View {
+    @EnvironmentObject var mmsViewModel: MmsViewModel
     @Environment(\.scenePhase) var scenePhase
     @Environment(\.showToast) var showToast
     @State var path = NavigationPath()
@@ -10,7 +11,6 @@ struct LandingScreen: View {
             LoginScreen()
                 .registerDestination()
                 .resetPasswordDestination()
-                .registerPortalMaintenanceDestination()
                 .registerOtpLogin()
                 .errorDestination()
                 .termsDestination()

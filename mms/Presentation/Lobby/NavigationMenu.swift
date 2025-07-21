@@ -78,7 +78,7 @@ struct DrawerContent: View {
             }
             .padding(.horizontal, 30)
 
-            Spacer().hieght(29)
+            Spacer().height(29)
 
             playerInfo().padding(.horizontal, 30)
 
@@ -147,7 +147,7 @@ struct DrawerContent: View {
 
                 Label("common_withdrawal", image: "Withdrawl").padding(.horizontal, 30)
 
-                Label("common_customerservice", image: "Customer Service")
+                Label("common_customerservice", image: .menuCustomerService)
                     .padding(.horizontal, 30)
                     .onTapGesture {
                         onNavigate(CsMainScreen.Destination())

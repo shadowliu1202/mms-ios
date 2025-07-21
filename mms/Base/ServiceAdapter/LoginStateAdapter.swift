@@ -10,14 +10,18 @@ class LoginStateAdapter {
         self.appService = brandModule.loginState()
     }
 
-    func isLogin() -> AnyPublisher<Bool, Never> {
+    func isLogin() async throws -> Bool {
+        return try await createPublisher(for: appService.isLogin()).firstOrThrow().boolValue
+    }
+
+    func observeLogin() -> AnyPublisher<Bool, Never> {
         return createPublisher(for: appService.isLogin())
             .assertNoFailure()
             .map { data in data.boolValue }
             .eraseToAnyPublisher()
     }
 
-    func logout() async throws  {
+    func logout() async throws {
         try await asyncFunction(for: appService.logout())
     }
 }

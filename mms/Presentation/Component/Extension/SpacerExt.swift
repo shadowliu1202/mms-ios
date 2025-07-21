@@ -9,7 +9,7 @@ extension Spacer {
         frame(width: fixSize).fixedSize()
     }
 
-    func hieght(_ fixSize: CGFloat) -> some View {
+    func height(_ fixSize: CGFloat) -> some View {
         frame(height: fixSize).fixedSize()
     }
 }
