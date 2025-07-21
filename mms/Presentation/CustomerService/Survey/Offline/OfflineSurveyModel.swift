@@ -34,7 +34,7 @@ class OfflineSurveyModel: EventPublisher<OfflineSurveyModel.Event> {
     }
     
     func initialize() async throws {
-        isLogin = try await loginStateAdapter.isLogin().firstOrThrow()
+        isLogin = try await loginStateAdapter.isLogin()
     }
     
     func submit() {

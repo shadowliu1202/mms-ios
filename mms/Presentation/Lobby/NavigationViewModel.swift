@@ -39,14 +39,14 @@ class NavigationViewModel: ComposeObservableObject<OtpLoginStep2.Event> {
     }
 
     func refreshMenu() {
-        Task { @MainActor in 
+        Task { @MainActor in
             do {
                 async let playerBalance = playerAdapter.getBalance().balance
                 async let playerInfo = playerAdapter.getInformation()
                 async let portal = portalAdapter.getPortalStatus()
                 await state = try .init(playerBalance: playerBalance, playerInfo: playerInfo, portalStatus: portal)
             } catch {
-                print("error : \(error)")
+                publisher = .error(error)
             }
         }
     }

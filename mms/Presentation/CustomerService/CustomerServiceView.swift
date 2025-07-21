@@ -2,15 +2,15 @@ import SimpleToast
 import SwiftUI
 
 extension View {
-    func customerServiceEntry() -> some View {
-        modifier(CustomerServiceEntry())
+    func bindCustomerServiceManager() -> some View {
+        modifier(CustomerServiceManager())
     }
 }
 
-private struct CustomerServiceEntry: ViewModifier {
+private struct CustomerServiceManager: ViewModifier {
     @State private var customerServiceModel = CustomerServiceModel()
     @State private var showCs: Bool = false
-    
+
     func body(content: Content) -> some View {
         content
             .fullScreenCover(isPresented: $showCs) { CustomerServiceView(customerServiceModel: customerServiceModel) }

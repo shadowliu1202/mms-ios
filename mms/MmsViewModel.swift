@@ -4,20 +4,30 @@ import shared
 import SwiftUI
 
 @MainActor
-class MmsViewModel: ObservableObject {
+class MmsViewModel: ComposeObservableObject<MmsViewModel.Event> {
+    enum Event {
+        case restrictedArea, maintenance(Duration), cdnError, normal
+    }
+
     @ObservationIgnored @Injected(\.uiConfiguration) private var uiConfiguration
     @ObservationIgnored @Injected(\.userDefaults) private var userDefaults
     @ObservationIgnored @Injected(\.loginStateAdapter) private var loginStateAdapter
+    @ObservationIgnored @Injected(\.portalAdapter) private var portalAdapter
     @ObservationIgnored @Injected(\.asyncImageCookieManager) private var asyncImageCookieManager
     @Published var isCsProcessing = false
     @Published var isLoggedIn = false
+    @Published var isLoginReady = false
+
     @AppStorage("forceChinese") private(set) var isForceChinese: Bool = false
     private var cancellables = Set<AnyCancellable>()
 
-    init() {
-        loginStateAdapter.isLogin()
+    override init() {
+        super.init()
+        Task { @MainActor in
+            isLoginReady = try await loginStateAdapter.isLogin()
+        }
+        loginStateAdapter.observeLogin()
             .receive(on: DispatchQueue.main)
-            .first()
             .sink { [weak self] isLoggedIn in
                 self?.isLoggedIn = isLoggedIn
             }
@@ -30,15 +40,15 @@ class MmsViewModel: ObservableObject {
 
     func login(playerLocale: SupportLocale) {
         userDefaults.set(playerLocale.cultureCode, forKey: UserDefaults.playerLocale)
-        isLoggedIn = true
+        isLoginReady = true
     }
 
     func logout() {
         Task { @MainActor in
             do {
-                try await loginStateAdapter.logout()
                 asyncImageCookieManager.clearCookies()
-                isLoggedIn = false // should put in Task to trigger animation
+                try await loginStateAdapter.logout()
+                isLoginReady = false // should put in Task to trigger animation
             } catch {
                 print("\(error)")
             }

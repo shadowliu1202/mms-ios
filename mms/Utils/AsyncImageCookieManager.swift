@@ -31,7 +31,7 @@ class AsyncImageCookieManager {
             }
         }
     }
-    
+
     func clearCookies() {
         cookieStorage.cookies?.forEach { cookieStorage.deleteCookie($0) }
     }

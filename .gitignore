@@ -116,3 +116,4 @@ Packages
 /build/**/*.xcuserstate
 /xcuserdata/
 /xcuserdata/**/*
+**/xcuserdata/**/*
