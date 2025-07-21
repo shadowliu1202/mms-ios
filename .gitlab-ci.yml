@@ -182,12 +182,12 @@ notify_release:
   rules:
     - !reference [ .release_rules, rules ]
   variables:
-    ISSUE_HOST: "https://jira.higgstar.com/issues/?jql=project%20%3D%20PD%20AND%20labels%20%3D%20"
+    ISSUE_HOST: "/issues/?jql=labels%20%3D%20"
     DOWNLOAD_PAGE: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/zeta2/${RELEASE_VERSION}"
   script:
     - |
       TARGET_ENV=$(echo "$TARGET_ENVIRONMENT" | tr '[:upper:]' '[:lower:]')
-      issue_link="${ISSUE_HOST}zeta2-${RELEASE_VERSION}-${TARGET_ENVIRONMENT}"
+      issue_link="${JIRA_BASE_URL}${ISSUE_HOST}zeta2-${RELEASE_VERSION}-${TARGET_ENVIRONMENT}"
       oldVersion=$PREVIOUS_VERSION
       newVersion=$RELEASE_VERSION        
       DOWNLOAD_FILE="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/zeta2/${RELEASE_VERSION}/zeta2-${TARGET_USER}-${TARGET_ENVIRONMENT}.apk"      
