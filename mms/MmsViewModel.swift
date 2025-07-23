@@ -14,7 +14,7 @@ class MmsViewModel: ComposeObservableObject<MmsViewModel.Event> {
     @ObservationIgnored @Injected(\.loginStateAdapter) private var loginStateAdapter
     @ObservationIgnored @Injected(\.portalAdapter) private var portalAdapter
     @ObservationIgnored @Injected(\.asyncImageCookieManager) private var asyncImageCookieManager
-    @Published var isCsProcessing = false
+    
     @Published var isLoggedIn = false
     @Published var isLoginReady = false
 

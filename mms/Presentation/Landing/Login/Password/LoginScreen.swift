@@ -24,7 +24,7 @@ struct LoginScreen: View {
                 )
                 .onConsume(loginViewModel, handleError) { event in
                     switch event {
-                    case .loginSuccess(let locale, let type):
+                    case .loginSuccess(let locale, _):
                         withAnimation {
                             vm.login(playerLocale: locale)
                         }

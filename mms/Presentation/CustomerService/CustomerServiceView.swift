@@ -13,6 +13,7 @@ private struct CustomerServiceManager: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            .environment(\.isCsProcessing, customerServiceModel.hasChatRoom)
             .fullScreenCover(isPresented: $showCs) { CustomerServiceView(customerServiceModel: customerServiceModel) }
             .customerServiceFloatingButton(customerServiceModel.hasChatRoom, customerServiceModel.unreadMessageCount) { showCs = true }
             .onEnterCs { showCs = true }

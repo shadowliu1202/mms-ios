@@ -40,7 +40,6 @@ struct LoginView: View {
 }
 
 #Preview {
-    var supportLocale: SupportLocale = China.shared
     LoginView(state: .constant(.init(loginError: .Failed1to5Exception(isLocked: false))))
         .environmentObject(MmsViewModel())
         .environment(\.theme, .default)

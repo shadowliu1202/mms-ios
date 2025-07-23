@@ -20,7 +20,6 @@ struct ContentView: View {
         }
         .bindCustomerServiceManager()
         .bindOutOfServiceManager()
-        .environment(\.isCsProcessing, $mmsViewModel.isCsProcessing)
         .onShowToast { toastItem = $0 }
         .simpleToast(
             item: $toastItem,

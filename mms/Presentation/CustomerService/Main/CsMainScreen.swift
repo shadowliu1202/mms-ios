@@ -3,9 +3,9 @@ import shared
 import SwiftUI
 
 extension View {
-    func registerCsDestinations() -> some View {
+    func registerCsDestinations(isDrawerOpen: Binding<Bool>) -> some View {
         navigationDestination(for: CsMainScreen.Destination.self) { _ in
-            CsMainScreen()
+            CsMainScreen(isDrawerOpen: isDrawerOpen)
                 .csEditHistoryDestination()
                 .chatHistoryDestination()
         }
@@ -16,20 +16,24 @@ struct CsMainScreen: View {
     struct Destination: Hashable {}
 
     @Environment(\.navigator) private var navigator
-    @Environment(\.openSideMenu) private var openSideMenu
     @Environment(\.enterCs) private var enterCs
     @Environment(\.handleError) private var handleError
     @State private var model: CsMainModel = .init()
 
+    let isDrawerOpen: Binding<Bool>
+
     var body: some View {
         CsMainView(
             isInChat: model.isInChat,
-            onOpenSideMenu: { openSideMenu() },
             pagingState: model.chatHistorySource.state,
-            onNavigateToEdit: { navigator.append(CsEditHistoryScreen.Destination()) },
             onStartCs: { enterCs() },
             onRecordSelected: { navigator.append(ChatHistoryScreen.Destination(roomId: $0.roomId)) },
             onLoadMore: { model.chatHistorySource.loadNextPage() }
+        )
+        .menuTopBar(
+            title: "customerservice_online",
+            isDrawerOpen: isDrawerOpen,
+            trailingView: { Button { navigator.append(CsEditHistoryScreen.Destination()) } label: { Text("common_edit") } }
         )
         .onChange(of: model.chatHistorySource.state) {
             if let error = model.chatHistorySource.state.error {
@@ -42,9 +46,7 @@ struct CsMainScreen: View {
 
 private struct CsMainView: View {
     let isInChat: Bool
-    let onOpenSideMenu: () -> Void
     let pagingState: PagingState<CustomerServiceDTO.ChatHistoriesHistory>
-    let onNavigateToEdit: () -> Void
     let onStartCs: () -> Void
     let onRecordSelected: (CustomerServiceDTO.ChatHistoriesHistory) -> Void
     let onLoadMore: () -> Void
@@ -83,11 +85,6 @@ private struct CsMainView: View {
             }
         }
         .mmsBackgroundColor()
-        .lobbyTopBar(
-            navigationButton: .init(type: .home, action: { onOpenSideMenu() }),
-            title: "customerservice_online",
-            actions: [.init(view: { AnyView(Text("common_edit")) }, action: { onNavigateToEdit() })]
-        )
     }
 }
 
@@ -131,7 +128,6 @@ private struct PreviewView: View {
     var body: some View {
         CsMainView(
             isInChat: isInChat,
-            onOpenSideMenu: {},
             pagingState: .init(
                 nextPage: 1,
                 hasMore: true,
@@ -143,7 +139,6 @@ private struct PreviewView: View {
                     )
                 }
             ),
-            onNavigateToEdit: {},
             onStartCs: {},
             onRecordSelected: { _ in },
             onLoadMore: {}

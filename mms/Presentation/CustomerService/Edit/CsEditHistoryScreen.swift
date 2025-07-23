@@ -19,12 +19,12 @@ struct CsEditHistoryScreen: View {
     var body: some View {
         CsEditHistoryView(
             pagingState: model.chatHistorySource.state,
-            onPopBack: { dismiss() },
             onLoadMore: { model.chatHistorySource.loadNextPage() },
             onDelete: { model.delete($0, by: $1) }
         )
-        .onChange(of: model.chatHistorySource.state){
-            if let error = model.chatHistorySource.state.error{
+        .topBar(leadingView: { Button { dismiss() } label: { Image(.arrowLeft) } })
+        .onChange(of: model.chatHistorySource.state) {
+            if let error = model.chatHistorySource.state.error {
                 handleError(error: error)
             }
         }
@@ -39,7 +39,6 @@ struct CsEditHistoryScreen: View {
 
 struct CsEditHistoryView: View {
     let pagingState: PagingState<CustomerServiceDTO.ChatHistoriesHistory>
-    let onPopBack: () -> Void
     let onLoadMore: () -> Void
     let onDelete: (CsHistorySelectionStrategy, [CustomerServiceDTO.ChatHistoriesHistory]) -> Void
     @State private var selectionStrategy: CsHistorySelectionStrategy = .include
@@ -96,7 +95,6 @@ struct CsEditHistoryView: View {
             }
         }
         .mmsBackgroundColor()
-        .lobbyTopBar(navigationButton: .init(type: .back, action: { onPopBack() }))
         .safeAreaInset(edge: .bottom) {
             Button(action: { onDelete(selectionStrategy, selectedItems) }) {
                 let text: LocalizedStringKey = switch selectionStrategy {
@@ -156,7 +154,6 @@ struct CsEditHistoryView: View {
             },
             totalCount: 10
         ),
-        onPopBack: {},
         onLoadMore: {},
         onDelete: { _, _ in }
     )
