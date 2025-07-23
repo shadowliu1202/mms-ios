@@ -13826,7 +13826,6 @@
       }
     },
     "customerservice_chat_history_empty" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {

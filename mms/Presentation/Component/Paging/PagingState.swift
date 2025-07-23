@@ -1,15 +1,19 @@
 import SwiftUI
 
-struct PagingState<T> : Equatable {
-    static func == (lhs: PagingState<T>, rhs: PagingState<T>) -> Bool {
-        return false
+struct PagingState<T>: Equatable {
+    static func == (_: PagingState<T>, _: PagingState<T>) -> Bool {
+        false
     }
-    
+
     var nextPage: Int = 1
     var hasMore: Bool = true
     var data: [T] = []
     var totalCount: Int = 0
     var error: Error?
+
+    func isLoadedEmpty() -> Bool {
+        !hasMore && data.isEmpty
+    }
 }
 
 @Observable
@@ -20,10 +24,10 @@ class PagingSource<T> {
         var hasMore: Bool
     }
 
-    private let loadMore: (Int) async throws -> Result<PageResult,Error>
+    private let loadMore: (Int) async throws -> Result<PageResult, Error>
     var state = PagingState<T>()
 
-    init(loadMore: @escaping (Int) async throws -> Result<PageResult,Error>) {
+    init(loadMore: @escaping (Int) async throws -> Result<PageResult, Error>) {
         self.loadMore = loadMore
     }
 
@@ -36,9 +40,9 @@ class PagingSource<T> {
             do {
                 if state.hasMore {
                     let result = try await loadMore(state.nextPage)
-                    
+
                     switch result {
-                    case .success(let success):
+                    case let .success(success):
                         state.hasMore = success.hasMore
                         if success.hasMore {
                             state.nextPage += 1
@@ -46,7 +50,7 @@ class PagingSource<T> {
 
                         state.data += success.data
                         state.totalCount = success.totalCount
-                    case .failure(let failure):
+                    case let .failure(failure):
                         state.error = failure
                     }
                 }

@@ -64,27 +64,46 @@ private struct CsMainView: View {
             .padding(30)
             .disabled(isInChat)
 
-            Divider()
-
-            ScrollView {
-                PagingLazyVStack(
-                    pagingState: pagingState,
-                    onLoadMore: { onLoadMore() },
-                    itemView: { item in
-                        VStack(spacing: 0) {
-                            CsRecordView(record: item)
-                                .padding(.vertical, 24)
-                                .padding(.horizontal, 30)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            Divider()
+            if pagingState.isLoadedEmpty() {
+                emptyView()
+            } else {
+                Divider()
+                ScrollView {
+                    PagingLazyVStack(
+                        pagingState: pagingState,
+                        onLoadMore: { onLoadMore() },
+                        itemView: { item in
+                            VStack(spacing: 0) {
+                                CsRecordView(record: item)
+                                    .padding(.vertical, 24)
+                                    .padding(.horizontal, 30)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                Divider()
+                            }
+                            .contentShape(Rectangle())
+                            .onTapGesture { onRecordSelected(item) }
                         }
-                        .contentShape(Rectangle())
-                        .onTapGesture { onRecordSelected(item) }
-                    }
-                )
+                    )
+                }
             }
         }
         .mmsBackgroundColor()
+    }
+
+    @ViewBuilder
+    private func emptyView() -> some View {
+        VStack() {
+            Spacer().frame(height:96)
+            Image(.emptyChat)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 128, height: 128)
+
+            Text("customerservice_chat_history_empty")
+                .font(.system(size: 14))
+                .foregroundStyle(.textPrimary)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 }
 
@@ -122,16 +141,20 @@ private struct CallButtonStyle: ButtonStyle {
 
 #Preview { PreviewView(isInChat: true) }
 #Preview { PreviewView(isInChat: false) }
+#Preview { PreviewView(isLoading: false, dataCount: 0) }
 
 private struct PreviewView: View {
-    let isInChat: Bool
+    var isInChat: Bool = true
+    var isLoading: Bool = false
+    var dataCount : Int = 10
+    
     var body: some View {
         CsMainView(
             isInChat: isInChat,
             pagingState: .init(
                 nextPage: 1,
-                hasMore: true,
-                data: (0 ..< 10).map { index in
+                hasMore: isLoading,
+                data: (0 ..< dataCount).map { index in
                     CustomerServiceDTO.ChatHistoriesHistory(
                         createDate: KInstant.companion.DISTANT_FUTURE,
                         title: String(repeating: "title \(index) ", count: 20),
