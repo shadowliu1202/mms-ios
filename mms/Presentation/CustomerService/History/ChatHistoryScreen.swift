@@ -22,8 +22,11 @@ struct ChatHistoryScreen: View {
     var body: some View {
         ChatHistoryView(
             host: model.getImageHost(),
-            messages: model.chats,
-            onPopBack: { dismiss() }
+            messages: model.chats
+        )
+        .topBar(
+            title: "customerservice_history_title",
+            leadingView: { Button { dismiss() } label: { Image(.arrowLeft) } }
         )
         .task { await model.initialize(by: roomId) }
         .onConsume(model, handleError)
@@ -33,7 +36,6 @@ struct ChatHistoryScreen: View {
 struct ChatHistoryView: View {
     let host: String
     let messages: [CustomerServiceDTO.ChatMessage]?
-    let onPopBack: () -> Void
     var body: some View {
         ScrollView {
             ChatMessagesView(host: "", messages: messages ?? [])
@@ -41,10 +43,6 @@ struct ChatHistoryView: View {
                 .padding(.horizontal, 30)
         }
         .background(.greyScaleChatWindow)
-        .lobbyTopBar(
-            navigationButton: .init(type: .back, action: { onPopBack() }),
-            title: "customerservice_history_title"
-        )
     }
 }
 
@@ -106,8 +104,7 @@ private func createChat(by index: Int) -> CustomerServiceDTO.ChatMessage {
 #Preview {
     ChatHistoryView(
         host: "",
-        messages: messages,
-        onPopBack: {}
+        messages: messages
     )
     .environment(\.theme, .default)
     .preferredColorScheme(.dark)

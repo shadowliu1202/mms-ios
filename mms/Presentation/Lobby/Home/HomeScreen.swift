@@ -6,11 +6,8 @@ struct HomeScreen: View {
 
     var body: some View {
         VStack {
-            ToolbarView(title: "Home", iconAction: {
-                isDrawerOpen.toggle()
-            })
             Spacer()
-            
+
             Text("HomeView or Default Product or Product")
                 .font(.largeTitle)
                 .fontWeight(.bold)
@@ -27,9 +24,9 @@ struct HomeScreen: View {
 
             Spacer()
         }
+        .menuTopBar(title: "home", isDrawerOpen: $isDrawerOpen)
     }
 }
-
 
 extension View {
     func registerHome2Destination() -> some View {
@@ -41,6 +38,7 @@ extension View {
 
 struct Home2Screen: View {
     struct Destination: Hashable {}
+    @Environment(\.dismiss) var dismiss
     var body: some View {
         VStack {
             Spacer()
@@ -48,5 +46,9 @@ struct Home2Screen: View {
             Spacer()
         }
         .padding(.horizontal, 24)
+        .topBar(
+            title: "home2",
+            leadingView: { Button { dismiss() } label: { Image(.arrowLeft) } }
+        )
     }
 }

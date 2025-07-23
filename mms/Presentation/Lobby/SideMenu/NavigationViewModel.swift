@@ -24,7 +24,7 @@ class NavigationViewModel: ComposeObservableObject<OtpLoginStep2.Event> {
         func productStatus(type: ProductType) -> MaintananceStatus {
             guard let status = portalStatus else { return .available }
             switch onEnum(of: status) {
-            case .allPortal(let duration):
+            case .allPortal:
                 return .all
             case .product(let status):
                 guard let maintainUntil = status.getMaintenanceTime(productType: type) else { return .available }

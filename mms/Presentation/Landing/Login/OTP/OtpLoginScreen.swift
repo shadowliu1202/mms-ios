@@ -30,7 +30,7 @@ struct OtpLoginScreen: View {
             .disabled(viewModel.state.isProcessing)
             .onConsume(viewModel, handleError) { event in
                 switch event {
-                case let .exceedResendLimit(selectMethod):
+                case .exceedResendLimit:
                     alertExceedResendLimit = true
                 case let .moveToNextStep(type, identity):
                     showToast(.init(text: "common_otp_send_success", type: .success))

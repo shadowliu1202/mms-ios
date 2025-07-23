@@ -63,7 +63,7 @@ struct LandingNavigationBar: View {
     let navItem: any NavItem
     let items: [ItemViews]
     @Environment(\.dismiss) var dismiss
-    @Environment(\.isCsProcessing) var inCs: Binding<Bool>
+    @Environment(\.isCsProcessing) var inCs: Bool
     init(navItem: any NavItem, items: [ItemViews]) {
         self.navItem = navItem
         self.items = items
@@ -86,7 +86,7 @@ struct LandingNavigationBar: View {
                 ForEach(0 ..< items.count, id: \.self) { index in
                     switch items[index] {
                     case let .cs(view):
-                        if !inCs.wrappedValue {
+                        if !inCs {
                             view
                             if index < items.count - 1 { divider() }
                         } else {

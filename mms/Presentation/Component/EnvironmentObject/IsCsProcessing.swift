@@ -1,11 +1,11 @@
 import SwiftUI
 
 struct BindingEnvironmentKey: EnvironmentKey {
-    static let defaultValue: Binding<Bool> = .constant(false)
+    static let defaultValue: Bool = false
 }
 
 extension EnvironmentValues {
-    var isCsProcessing: Binding<Bool> {
+    var isCsProcessing: Bool {
         get { self[BindingEnvironmentKey.self] }
         set { self[BindingEnvironmentKey.self] = newValue }
     }
