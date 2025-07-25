@@ -3,7 +3,8 @@ import Factory
 import Foundation
 import shared
 
-class OtpLoginObject: ComposeObservableObject<OtpLoginObject.Event> {
+@Observable
+class OtpLoginObject: EventPublisher<OtpLoginObject.Event> {
     enum Event {
         case exceedResendLimit(AccountSelection)
         case moveToNextStep(AccountSelection, String)
@@ -28,9 +29,9 @@ class OtpLoginObject: ComposeObservableObject<OtpLoginObject.Event> {
     @ObservationIgnored @Injected(\.loginAdapter) private var loginAdapter
     @ObservationIgnored @Injected(\.brandConfiguration) private var brandConfiguration
 
-    @Published private(set) var state: State = .init()
-    @Published var accountType: AccountSelection = .mobile
-    @Published private(set) var otpStatus: OtpStatus = .init(isSmsActive: true, isMailActive: true)
+    private(set) var state: State = .init()
+    var accountType: AccountSelection = .mobile
+    private(set) var otpStatus: OtpStatus = .init(isSmsActive: true, isMailActive: true)
 
     override init() {
         super.init()

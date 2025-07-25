@@ -3,7 +3,8 @@ import Factory
 import Foundation
 import shared
 
-class ResetPasswordStep1: ComposeObservableObject<ResetPasswordStep1.Event> {
+@Observable
+class ResetPasswordStep1: EventPublisher<ResetPasswordStep1.Event> {
     enum Event {
         case exceedResendLimit(AccountSelection)
         case moveToNextStep(AccountSelection, String)
@@ -13,18 +14,20 @@ class ResetPasswordStep1: ComposeObservableObject<ResetPasswordStep1.Event> {
     static let RetryLimit = 11
     static let RetryCountDownTime = 60.0
 
-    @Injected(\.asyncScheduler) private var asyncScheduler
-    @Injected(\.portalAdapter) private var portalAdapter
-    @Injected(\.resetPasswordAdapter) private var resetPasswordAdapter
-    @Injected(\.brandConfiguration) private var brandConfiguration
+    @ObservationIgnored @Injected(\.asyncScheduler) private var asyncScheduler
+    @ObservationIgnored @Injected(\.portalAdapter) private var portalAdapter
+    @ObservationIgnored @Injected(\.resetPasswordAdapter) private var resetPasswordAdapter
+    @ObservationIgnored @Injected(\.brandConfiguration) private var brandConfiguration
 
-    lazy var locale: SupportLocale = brandConfiguration.defaultLocale
+    var locale: SupportLocale {
+        brandConfiguration.defaultLocale
+    }
 
     private var cancellables = Set<AnyCancellable>()
 
-    @Published private(set) var isProcessing = false
-    @Published private(set) var otpStatus: Portal.OtpStatus = .init(isMailActive: true, isSmsActive: true)
-    @Published var accountType: AccountSelection = .mobile
+    private(set) var isProcessing = false
+    private(set) var otpStatus: Portal.OtpStatus = .init(isMailActive: true, isSmsActive: true)
+    var accountType: AccountSelection = .mobile
 
     func initialize() async {
         do {

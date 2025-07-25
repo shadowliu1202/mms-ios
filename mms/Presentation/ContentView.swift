@@ -3,7 +3,7 @@ import KMPNativeCoroutinesAsync
 import SwiftUI
 
 struct ContentView: View {
-    @EnvironmentObject var mmsViewModel: MmsViewModel
+    @Environment(MmsViewModel.self) var mmsViewModel
     @Environment(\.scenePhase) var scenePhase
     @Environment(\.navigator) var navigator
     @State private var toastItem: ToastItem?

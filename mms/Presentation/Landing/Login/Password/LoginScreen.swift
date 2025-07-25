@@ -6,10 +6,10 @@ import Theming
 struct LoginScreen: View {
     @Injected(\.uiConfiguration) private var uiConfiguration
     @Environment(\.navigator) var navigator
-    @EnvironmentObject var vm: MmsViewModel
+    @Environment(MmsViewModel.self) var vm: MmsViewModel
     @Environment(\.showToast) var showToast
     @Environment(\.handleError) var handleError
-    @StateObject var loginViewModel = LoginViewModel()
+    @State var loginViewModel = LoginViewModel()
     @State private var alertServiceDown: Bool = false
 
     var body: some View {

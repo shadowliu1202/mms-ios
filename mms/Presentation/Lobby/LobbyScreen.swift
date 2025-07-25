@@ -18,7 +18,7 @@ struct LobbyDrawer<Content: View>: View {
     @State var path = NavigationPath()
     @Binding var isDrawerOpen: Bool
     @State private var selectedNavigationItem: RootDestination = .home
-    @EnvironmentObject var vm: MmsViewModel
+    @Environment(MmsViewModel.self) var vm
     @Environment(\.showToast) var showToast
 
     let content: (AnyView) -> Content

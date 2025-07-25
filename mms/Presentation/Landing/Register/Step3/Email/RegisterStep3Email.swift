@@ -4,7 +4,8 @@ import Foundation
 import shared
 import SwiftUI
 
-class RegisterStep3Email: ComposeObservableObject<RegisterStep3Email.Event> {
+@Observable
+class RegisterStep3Email: EventPublisher<RegisterStep3Email.Event> {
     private static let AutoVerifyInterval: TimeInterval = 5
     enum Event {
         case verified(SupportLocale),
@@ -13,13 +14,15 @@ class RegisterStep3Email: ComposeObservableObject<RegisterStep3Email.Event> {
              exceedLimit
     }
 
-    @Injected(\.asyncScheduler) private var asyncScheduler
-    @Injected(\.registerAdapter) private var registerAdapter
-    @Injected(\.uiConfiguration) private var uiConfiguration
+    @ObservationIgnored @Injected(\.asyncScheduler) private var asyncScheduler
+    @ObservationIgnored @Injected(\.registerAdapter) private var registerAdapter
+    @ObservationIgnored @Injected(\.uiConfiguration) private var uiConfiguration
 
-    lazy var isAutoVerifyShown: Bool = uiConfiguration.showRegisterAutoVerifyToggle
+    var isAutoVerifyShown: Bool {
+        uiConfiguration.showRegisterAutoVerifyToggle
+    }
 
-    @Published var isAutoVerify: Bool = true
+    var isAutoVerify: Bool = true
 
     func initialize(identity: String, password: String) async {
         while !Task.isCancelled {
@@ -48,7 +51,7 @@ class RegisterStep3Email: ComposeObservableObject<RegisterStep3Email.Event> {
         do {
             try await registerAdapter.verifyRegistration(accountIdentify: identity, accountPassword: password)
             return .verified(SupportLocaleCompanion().default())
-        } catch  _ as AccountNotVerifiedException {
+        } catch _ as AccountNotVerifiedException {
             return .invalid
         } catch {
             throw error

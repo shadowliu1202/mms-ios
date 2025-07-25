@@ -1,8 +1,10 @@
 import Combine
 import Factory
 import shared
+import SwiftUI
 
-class OtpLoginStep2: ComposeObservableObject<OtpLoginStep2.Event> {
+@Observable
+class OtpLoginStep2: EventPublisher<OtpLoginStep2.Event> {
     enum Event {
         case verified(SupportLocale, LoginDto.DefaultProductType?), exceedResendLimit(AccountSelection), fatalError, resendSuccess
     }
@@ -12,11 +14,11 @@ class OtpLoginStep2: ComposeObservableObject<OtpLoginStep2.Event> {
         var isProcessing: Bool = false
     }
 
-    @Injected(\.contextConfiguration) private var contextConfiguration
-    @Injected(\.loginAdapter) private var loginAdapter
-    @Published var state: State = .init()
-    @Published var accountType: AccountSelection = .mobile
-    
+    @ObservationIgnored @Injected(\.contextConfiguration) private var contextConfiguration
+    @ObservationIgnored @Injected(\.loginAdapter) private var loginAdapter
+    var state: State = .init()
+    var accountType: AccountSelection = .mobile
+
     func clearError() {
         state.verifyError = nil
     }

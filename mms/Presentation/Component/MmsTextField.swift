@@ -162,20 +162,20 @@ struct ConfirmPasswordField: View {
 
     var body: some View {
         let firstField: any View = if !showSecureContent {
-            SecureField("", text: $password, prompt: Text("account_new_password_placeholder").foregroundColor(.textPrimary))
+            SecureField("", text: $password, prompt: Text("").foregroundColor(.textPrimary))
                 .focused($isFirstSecureFieldFocused)
                 .onAppear { isFirstSecureFieldFocused = isFirstTextFieldFocused }
         } else {
-            TextField("", text: $password, prompt: Text("account_new_password_placeholder").foregroundColor(.textPrimary))
+            TextField("", text: $password, prompt: Text("").foregroundColor(.textPrimary))
                 .focused($isFirstTextFieldFocused)
                 .onAppear { isFirstTextFieldFocused = isFirstSecureFieldFocused }
         }
         let secondField: any View = if !showSecureContent {
-            SecureField("", text: $confirmPassword, prompt: Text("account_confirm_password_placeholder").foregroundColor(.textPrimary))
+            SecureField("", text: $confirmPassword, prompt: Text("").foregroundColor(.textPrimary))
                 .focused($isSecondSecureFieldFocused)
                 .onAppear { isSecondSecureFieldFocused = isSecondTextFieldFocused }
         } else {
-            TextField("", text: $confirmPassword, prompt: Text("account_confirm_password_placeholder").foregroundColor(.textPrimary))
+            TextField("", text: $confirmPassword, prompt: Text("").foregroundColor(.textPrimary))
                 .focused($isSecondTextFieldFocused)
                 .onAppear { isSecondTextFieldFocused = isSecondSecureFieldFocused }
         }
@@ -227,7 +227,7 @@ struct ConfirmPasswordField: View {
             switch hintState {
             case .general:
                 Spacer().frame(height: 4)
-                Text("account_password_hint")
+                Text("")
                     .font(.system(size: 14))
                     .foregroundStyle(.textPrimary)
             case let .error(key):
@@ -243,7 +243,7 @@ struct ConfirmPasswordField: View {
                     .frame(height: 2)
                     .background(.green)
                 Spacer().frame(height: 4)
-                Text("account_correct_password")
+                Text("")
                     .font(.system(size: 14))
                     .foregroundStyle(.green)
             }

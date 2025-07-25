@@ -24,7 +24,7 @@ struct ResetPasswordStep2Route: View {
         let identity: String
     }
 
-    @StateObject private var otpVerification = OtpVerification()
+    @State private var otpVerification = OtpVerification()
     let accountType: AccountSelection
     let identity: String
 
@@ -39,7 +39,7 @@ struct ResetPasswordStep2View: View {
     @Environment(\.showToast) var showToast
     @Environment(\.navigator) var navigator
 
-    @ObservedObject var otpVerification: OtpVerification
+    @Bindable var otpVerification: OtpVerification
     @State private var errorKey: LocalizedStringKey?
     @State private var dialogType: DialogType?
     let selectMethod: AccountSelection

@@ -8,12 +8,13 @@ enum MaintananceStatus {
     case available
 }
 
-class NavigationViewModel: ComposeObservableObject<OtpLoginStep2.Event> {
-    @Injected(\.contextConfiguration) private var contextConfiguration
-    @Injected(\.playerAdapter) private var playerAdapter
-    @Injected(\.portalAdapter) private var portalAdapter
+@Observable
+class NavigationViewModel: EventPublisher<OtpLoginStep2.Event> {
+    @ObservationIgnored @Injected(\.contextConfiguration) private var contextConfiguration
+    @ObservationIgnored @Injected(\.playerAdapter) private var playerAdapter
+    @ObservationIgnored @Injected(\.portalAdapter) private var portalAdapter
 
-    @Published var state: State = .init()
+    var state: State = .init()
 
     struct State {
         var playerBalance: AccountCurrency = .zero

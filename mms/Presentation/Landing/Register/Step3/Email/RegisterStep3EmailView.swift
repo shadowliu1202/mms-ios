@@ -20,7 +20,7 @@ struct RegisterStep3EmailRoute: View {
         let password: String
     }
 
-    @StateObject private var viewModel = RegisterStep3Email()
+    @State private var viewModel = RegisterStep3Email()
 
     let identity: String
     let password: String
@@ -34,8 +34,8 @@ struct RegisterStep3EmailView: View {
     let identity: String
     let password: String
 
-    @ObservedObject var viewModel: RegisterStep3Email
-    @EnvironmentObject private var mmsViewModel: MmsViewModel
+    @Bindable var viewModel: RegisterStep3Email
+    @Environment(MmsViewModel.self) private var mmsViewModel
     @Environment(\.navigator) var navigator
     @Environment(\.showToast) var showToast
     @State private var dialogType: DialogType?

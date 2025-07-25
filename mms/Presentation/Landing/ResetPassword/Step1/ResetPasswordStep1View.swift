@@ -14,7 +14,7 @@ extension View {
 
 struct ResetPasswordStep1Route: View {
     struct Destination: Hashable {}
-    @StateObject private var viewModel = ResetPasswordStep1()
+    @State private var viewModel = ResetPasswordStep1()
 
     var body: some View {
         ResetPasswordStep1View(viewModel: viewModel)
@@ -28,7 +28,7 @@ struct ResetPasswordStep1View: View {
 
     @AppStorage("lockUntil") private(set) var lockUntil: Date = .distantPast
     @AppStorage("retryCount") private(set) var retryCount: Int = 0
-    @ObservedObject var viewModel: ResetPasswordStep1
+    @Bindable var viewModel: ResetPasswordStep1
 
     @State private var isExceedLimitDialogType: AccountSelection? = nil
     @State var mobileErrorMessageKey: LocalizedStringKey? = nil

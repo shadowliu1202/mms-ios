@@ -16,7 +16,7 @@ struct AccountInputFormPage: View {
         self.lockSeconds = lockSeconds
     }
 
-    @StateObject private var account: AccountVerification
+    @State private var account: AccountVerification
     let lockSeconds: Duration
     @Binding var errorMsg: LocalizedStringKey?
     let submit: (AccountSelection, String) -> Void
@@ -100,7 +100,8 @@ struct AccountInputFormPage: View {
     .preferredColorScheme(.dark)
 }
 
-final class AccountVerification: ObservableObject {
+@Observable
+final class AccountVerification {
     enum VerificationState {
         case empty
         case invalidFormat
@@ -110,39 +111,31 @@ final class AccountVerification: ObservableObject {
     init(locale: SupportLocale, accountType: AccountSelection) {
         self.locale = locale
         self.accountType = accountType
-
-        $identity.map { [unowned self] value in
-            switch accountType {
-            case .mobile:
-                isMobileValid(mobile: value)
-            case .email:
-                isEmailValid(email: value)
-            }
-        }
-        .removeDuplicates()
-        .assign(to: &$identityResult)
-
-        $identity.map { [unowned self] value in
-            if accountType == .mobile { value?.deletingPrefix(areaCode) } else { value }
-        }
-        .removeDuplicates()
-        .assign(to: &$nonPrefixedIdentity)
     }
 
     let accountType: AccountSelection
     private let locale: SupportLocale
-    lazy var areaCode: String = "+\(Account.Phone.companion.areaCode(locale: locale)) "
+    var areaCode: String {
+        "+\(Account.Phone.companion.areaCode(locale: locale)) "
+    }
 
-    @Published var identity: String? {
+    var identity: String? {
         didSet {
             if accountType == .mobile, let identity, !identity.hasPrefix(areaCode) {
                 self.identity = areaCode
             }
+            nonPrefixedIdentity = if accountType == .mobile { identity?.deletingPrefix(areaCode) } else { identity }
+            identityResult = switch accountType {
+            case .mobile:
+                isMobileValid(mobile: identity)
+            case .email:
+                isEmailValid(email: identity)
+            }
         }
     }
 
-    @Published private(set) var nonPrefixedIdentity: String? = nil
-    @Published private(set) var identityResult: LocalizedStringKey? = nil
+    private(set) var nonPrefixedIdentity: String?
+    private(set) var identityResult: LocalizedStringKey?
 
     private func isEmailValid(email: String?) -> LocalizedStringKey? {
         guard let email else { return nil }

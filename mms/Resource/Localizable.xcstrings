@@ -35,18 +35,6 @@
     "|" : {
 
     },
-    "account_confirm_password_placeholder" : {
-
-    },
-    "account_correct_password" : {
-
-    },
-    "account_new_password_placeholder" : {
-
-    },
-    "account_password_hint" : {
-
-    },
     "activity_0" : {
       "extractionState" : "stale",
       "localizations" : {

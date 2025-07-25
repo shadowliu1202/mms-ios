@@ -4,7 +4,8 @@ import shared
 import SwiftUI
 
 @MainActor
-class MmsViewModel: ComposeObservableObject<MmsViewModel.Event> {
+@Observable
+class MmsViewModel: EventPublisher<MmsViewModel.Event> {
     enum Event {
         case restrictedArea, maintenance(Duration), cdnError, normal
     }
@@ -14,11 +15,11 @@ class MmsViewModel: ComposeObservableObject<MmsViewModel.Event> {
     @ObservationIgnored @Injected(\.loginStateAdapter) private var loginStateAdapter
     @ObservationIgnored @Injected(\.portalAdapter) private var portalAdapter
     @ObservationIgnored @Injected(\.asyncImageCookieManager) private var asyncImageCookieManager
-    
-    @Published var isLoggedIn = false
-    @Published var isLoginReady = false
 
-    @AppStorage("forceChinese") private(set) var isForceChinese: Bool = false
+    var isLoggedIn = false
+    var isLoginReady = false
+
+    @ObservationIgnored @AppStorage("forceChinese") private(set) var isForceChinese: Bool = false
     private var cancellables = Set<AnyCancellable>()
 
     override init() {
@@ -27,7 +28,6 @@ class MmsViewModel: ComposeObservableObject<MmsViewModel.Event> {
             isLoginReady = try await loginStateAdapter.isLogin()
         }
         loginStateAdapter.observeLogin()
-            .receive(on: DispatchQueue.main)
             .sink { [weak self] isLoggedIn in
                 self?.isLoggedIn = isLoggedIn
             }

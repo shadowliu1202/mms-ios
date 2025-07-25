@@ -3,7 +3,7 @@ import shared
 import SwiftUI
 
 struct RestrictedAreaScreen: View {
-    @EnvironmentObject var servce: OutOfService
+    @Environment(OutOfService.self) var servce
 
     var body: some View {
         RestrictedViewContent()

@@ -7,7 +7,7 @@ import Theming
 struct MmsApp: App {
     private static let SimplifiedChinese = "zh_Hans"
     private static let English = "en_US"
-    @StateObject var mmsViewModel = MmsViewModel()
+    @State var mmsViewModel = MmsViewModel()
     @State private var isWelcomed = false
     @State var myThemeManager: ThemeManager = .init(initialTheme: .default)
     @AppStorage(UserDefaults.playerLocale) private var localeString: String = SupportLocaleCompanion().list().first!.cultureCode
@@ -32,7 +32,7 @@ struct MmsApp: App {
             }
         }
         .withThemeManager(themeManager: myThemeManager)
-        .environmentObject(mmsViewModel)
+        .environment(mmsViewModel)
         .environment(\.locale, Locale(identifier: displayLocale()))
         .environment(\.font, .system(size: 16))
         .defaultAppStorage(userDefaults)

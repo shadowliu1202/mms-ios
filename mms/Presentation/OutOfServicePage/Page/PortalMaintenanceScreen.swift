@@ -6,9 +6,9 @@ import SwiftUI
 
 struct PortalMaintenanceScreen: View {
     let maintainSecond: Int
+    @State private var maintenance: PortalMaintenance = .init()
     @Environment(\.handleError) var handleError
-    @StateObject private var maintenance: PortalMaintenance = .init()
-    @EnvironmentObject var servce: OutOfService
+    @Environment(OutOfService.self) var servce
 
     var body: some View {
         PortalMaintenanceView(
@@ -145,7 +145,8 @@ private struct TimerView: View {
     .preferredColorScheme(.dark)
 }
 
-final class PortalMaintenance: ComposeObservableObject<PortalMaintenance.Event> {
+@Observable
+final class PortalMaintenance: EventPublisher<PortalMaintenance.Event> {
     enum Event {
         case isMaintenanceOver
     }
@@ -154,8 +155,8 @@ final class PortalMaintenance: ComposeObservableObject<PortalMaintenance.Event> 
 
     private static var networkDelayGap = 10
 
-    @Published var supportEmail: String = ""
-    @Published var remainSeconds: Int? = nil
+    var supportEmail: String = ""
+    var remainSeconds: Int? = nil
 
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     private var cancellables = Set<AnyCancellable>()
