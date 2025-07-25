@@ -1,7 +1,6 @@
 import Foundation
 import SwiftUI
 
-
 extension View {
     func termsDestination() -> some View {
         navigationDestination(for: TermsView.Destination.self, destination: { _ in TermsView() })
@@ -11,7 +10,6 @@ extension View {
 struct TermsView: View {
     struct Destination: Hashable {}
     @Environment(\.navigator) var navigator
-    @EnvironmentObject private var mmsViewModel: MmsViewModel
 
     var body: some View {
         Button("pop to root") {

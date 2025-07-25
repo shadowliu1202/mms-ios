@@ -1,6 +1,6 @@
 import shared
-import Theming
 import SwiftUI
+import Theming
 
 extension View {
     func registerDestination() -> some View {
@@ -15,7 +15,7 @@ extension View {
 
 struct RegisterStep1View: View {
     struct Destination: Hashable {}
-    
+
     @AppStorage(UserDefaults.playerLocale) private var localeString: String = SupportLocaleCompanion().list().first!.cultureCode
     @Environment(\.navigator) private var navigator
 
@@ -70,9 +70,17 @@ private struct RegisterStep1Content: View {
 
                 Spacer().frame(height: 40)
 
-                Button("common_next") {
-                    onNavToStep2()
-                }
+                Button(
+                    action: onNavToStep2,
+                    label: {
+                        HStack(spacing: 0) {
+                            Text("common_next")
+                        }
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 48)
+                    }
+                )
+                .buttonStyle(.fill)
 
                 Spacer().frame(height: 24)
 

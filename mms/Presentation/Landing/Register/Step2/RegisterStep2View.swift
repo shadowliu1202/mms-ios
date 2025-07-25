@@ -11,14 +11,14 @@ extension View {
 struct RegisterStep2Route: View {
     struct Destination: Hashable {}
 
-    @StateObject private var viewModel = RegisterStep2()
+    @State private var viewModel = RegisterStep2()
     var body: some View {
         RegisterStep2View(viewModel: viewModel)
     }
 }
 
 struct RegisterStep2View: View {
-    @ObservedObject var viewModel: RegisterStep2
+    @State var viewModel: RegisterStep2
     @Environment(\.dismiss) var dismiss
     @Environment(\.showToast) var showToast
     @Environment(\.navigator) var navigator

@@ -18,7 +18,7 @@ enum VideoPlayError: Error {
 struct VideoPlayerView: View {
     let onFinished: () -> Void
     let url: URL
-    @StateObject private var playerViewModel = VideoPlayerViewModel()
+    @State private var playerViewModel = VideoPlayerViewModel()
     
     var body: some View {
         VideoPlayer(player: playerViewModel.player)
@@ -34,9 +34,10 @@ struct VideoPlayerView: View {
 }
 
 @MainActor
-class VideoPlayerViewModel: ObservableObject {
-    @Published var player: AVPlayer?
-    private var observer: NSKeyValueObservation?
+@Observable
+class VideoPlayerViewModel {
+    var player: AVPlayer?
+    @ObservationIgnored private var observer: NSKeyValueObservation?
     
     deinit {
         observer?.invalidate()
@@ -47,7 +48,7 @@ class VideoPlayerViewModel: ObservableObject {
         let asset = try await loadPlayerAsset(with: url)
         let item = AVPlayerItem(asset: asset)
         player = AVPlayer(playerItem: item)
-        
+
         let statusStream = AsyncStream { continuation in
             observer = item.observe(\.status, options: [.old, .new]) { item, _ in
                 continuation.yield(item.status)

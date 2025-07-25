@@ -20,7 +20,7 @@ struct RegisterStep3MobileRoute: View {
         let identity: String
     }
 
-    @StateObject private var viewModel = RegisterStep3Mobile()
+    @State private var viewModel = RegisterStep3Mobile()
     let identity: String
 
     var body: some View {
@@ -30,11 +30,11 @@ struct RegisterStep3MobileRoute: View {
 
 struct RegisterStep3MobileView: View {
     @AppStorage(UserDefaults.playerLocale) private var localeString: String = SupportLocaleCompanion().list().first!.cultureCode
-    @EnvironmentObject var vm: MmsViewModel
+    @Environment(MmsViewModel.self) var vm: MmsViewModel
     @Environment(\.showToast) var showToast
     @Environment(\.navigator) var navigator
 
-    @ObservedObject var viewModel: RegisterStep3Mobile
+    @Bindable var viewModel: RegisterStep3Mobile
     @State private var dialogType: DialogType? = nil
 
     let errorDestination = ErrorPage.Destination(
@@ -118,10 +118,14 @@ private struct Content: View {
 
                 Spacer(minLength: 40)
 
-                Button(
-                    "common_verify",
-                    action: { onClickVerified(otpCode) }
-                )
+                Button {
+                    onClickVerified(otpCode)
+                } label: {
+                    Text("common_verify")
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 48)
+                }
+                .buttonStyle(.fill)
                 .disabled(!isOtpValid || isProcessing)
 
                 Spacer(minLength: 24)
@@ -240,7 +244,7 @@ private extension View {
         moveToError: {},
         popToRoot: {}
     )
-    .environmentObject(MmsViewModel())
+    .environment(MmsViewModel())
     .environment(\.theme, .default)
     .preferredColorScheme(.dark)
 }

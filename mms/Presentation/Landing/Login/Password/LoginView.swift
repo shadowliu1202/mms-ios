@@ -3,7 +3,7 @@ import shared
 import SwiftUI
 
 struct LoginView: View {
-    @Binding var state: LoginViewModel.State
+    @Binding var state: UiState
     @State var captchaToken: Bool = .init(false)
     var onLoginClicked: () -> Void = {}
     var onResetPasswordClicked: () -> Void = {}
@@ -41,7 +41,7 @@ struct LoginView: View {
 
 #Preview {
     LoginView(state: .constant(.init(loginError: .Failed1to5Exception(isLocked: false))))
-        .environmentObject(MmsViewModel())
+        .environment(MmsViewModel())
         .environment(\.theme, .default)
         .preferredColorScheme(.dark)
 }
@@ -212,11 +212,11 @@ private struct LoginInputTextField: View {
                 error: accountText?.emptyError()
             )
             .keyboardType(.emailAddress)
-            .onReceive(accountText.publisher.collect()) {
-                if let data = $0.last, !data.isEmpty {
-                    accountText = String(data.prefix(Int(Account.Email.companion.MAX_LENGTH)))
-                }
-            }
+//            .onReceive(accountText.publisher.collect()) {
+//                if let data = $0.last, !data.isEmpty, data.count > Int(Account.Email.companion.MAX_LENGTH) {
+//                    accountText = String(data.prefix(Int(Account.Email.companion.MAX_LENGTH)))
+//                }
+//            }
             MmsTextField(
                 value: $passwordText ?? "",
                 label: "common_password",

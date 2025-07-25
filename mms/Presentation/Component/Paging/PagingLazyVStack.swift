@@ -12,6 +12,7 @@ struct PagingLazyVStack<T: Identifiable, Content: View>: View {
             if pagingState.hasMore {
                 ProgressView()
                     .onAppear { onLoadMore() }
+                    .id(pagingState.nextPage)
             }
         }
     }

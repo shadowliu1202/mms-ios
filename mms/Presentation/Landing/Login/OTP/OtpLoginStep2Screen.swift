@@ -18,11 +18,11 @@ struct OtpLoginStep2Screen: View {
     let selectAccount: String
     let selectMethod: AccountSelection
 
-    @StateObject private var viewModel: OtpLoginStep2 = .init()
+    @State private var viewModel: OtpLoginStep2 = .init()
     @Environment(\.handleError) private var handleError
     @Environment(\.showToast) private var showToast
     @Environment(\.navigator) var navigator
-    @EnvironmentObject var vm: MmsViewModel
+    @Environment(MmsViewModel.self) var vm
     @State private var alertConfirmLeaving: Bool = false
     @State private var otpCode = ""
 

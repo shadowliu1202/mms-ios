@@ -15,7 +15,7 @@ extension RegisterStep2View {
             self.submit = submit
         }
 
-        @StateObject private var account: RegisterStep2.AccountInfo
+        @State private var account: RegisterStep2.AccountInfo
         @Binding var warningMessage: RegisterStep2.Warning?
 
         let submit: (AccountSelection, String, String, String) -> Void
@@ -58,7 +58,7 @@ extension RegisterStep2View {
                     ConfirmPasswordField(
                         password: $account.password ?? "",
                         confirmPassword: $account.passwordConfirm ?? "",
-                        hintState: .error(account.passwordResult ?? "")
+                        hintState: account.passwordResult == nil ? .general : .error(account.passwordResult ?? "")
                     )
                     Spacer().frame(height: 12)
                     Text("common_password_tips_1")
@@ -76,6 +76,7 @@ extension RegisterStep2View {
                             .frame(maxWidth: .infinity)
                             .frame(height: 48)
                     }
+                    .buttonStyle(.fill)
                     .disabled(!account.isSubmitValid)
                     Spacer().frame(height: 96)
                 }

@@ -4,73 +4,68 @@ import shared
 import SwiftUICore
 
 extension RegisterStep2 {
-    class AccountInfo: ObservableObject {
+    @Observable
+    class AccountInfo {
         init(locale: SupportLocale, accountType: AccountSelection) {
             self.locale = locale
             self.accountType = accountType
-
-            $identity.map { [unowned self] value in
-                switch accountType {
-                case .mobile:
-                    isMobileValid(mobile: value)
-                case .email:
-                    isEmailValid(email: value)
-                }
-            }
-            .removeDuplicates()
-            .assign(to: &$identityResult)
-
-            $identity.map { [unowned self] value in
-                if accountType == .mobile { value?.deletingPrefix(areaCode) } else { value }
-            }
-            .removeDuplicates()
-            .assign(to: &$nonPrefixedIdentity)
-
-            $name.map { [unowned self] value in verifyName(by: value) }
-                .removeDuplicates()
-                .assign(to: &$nameResult)
-
-            $password.combineLatest($passwordConfirm).map { [unowned self] password, confirmPassword in
-                verifyPasswords(by: password, matches: confirmPassword)
-            }
-            .removeDuplicates()
-            .assign(to: &$passwordResult)
-
-            let identityValid = $identity.combineLatest($identityResult).map { $0 != nil && $1 == nil }
-            let nameValid = $name.combineLatest($nameResult).map { $0 != nil && $1 == nil }
-            let passwordValid = $password.combineLatest($passwordConfirm, $passwordResult).map { $0 != nil && $1 != nil && $2 == nil }
-
-            Publishers.CombineLatest3(identityValid, nameValid, passwordValid)
-                .map { $0 && $1 && $2 }
-                .removeDuplicates()
-                .assign(to: &$isSubmitValid)
         }
 
         let accountType: AccountSelection
         private let locale: SupportLocale
 
-        lazy var areaCode: String = "+" + Account.PhoneCompanion().areaCode(locale: locale) + " "
+        var areaCode: String {
+            "+" + Account.PhoneCompanion().areaCode(locale: locale) + " "
+        }
 
-        @Published var identity: String? = nil {
+        var identity: String? {
             didSet {
-                if accountType == .mobile,
-                   identity != nil,
-                   !identity!.hasPrefix(areaCode)
-                { identity = areaCode }
+                if accountType == .mobile, identity != nil, !identity!.hasPrefix(areaCode) { identity = areaCode }
             }
         }
 
-        @Published private(set) var nonPrefixedIdentity: String? = nil
-        @Published private(set) var identityResult: LocalizedStringKey? = nil
+        var nonPrefixedIdentity: String? {
+            if accountType == .mobile { identity?.deletingPrefix(areaCode) } else { identity }
+        }
 
-        @Published var name: String? = nil
-        @Published private(set) var nameResult: LocalizedStringKey? = nil
+        var identityResult: LocalizedStringKey? {
+            switch accountType {
+            case .mobile:
+                isMobileValid(mobile: identity)
+            case .email:
+                isEmailValid(email: identity)
+            }
+        }
 
-        @Published var password: String? = nil
-        @Published var passwordConfirm: String? = nil
-        @Published private(set) var passwordResult: LocalizedStringKey? = nil
+        var name: String? {
+            didSet {
+                nameResult = verifyName(by: name)
+            }
+        }
 
-        @Published private(set) var isSubmitValid: Bool = false
+        private(set) var nameResult: LocalizedStringKey?
+
+        var password: String?
+        var passwordConfirm: String?
+        var passwordResult: LocalizedStringKey? {
+            verifyPasswords(by: password, matches: passwordConfirm)
+        }
+
+        private var identityValid: Bool {
+            identity != nil && identityResult == nil
+        }
+
+        private var nameValid: Bool {
+            name != nil && nameResult == nil
+        }
+
+        private var passwordValid: Bool {
+            password != nil && passwordConfirm != nil && passwordResult == nil
+        }
+
+        var isSubmitValid: Bool {
+            identityValid && nameValid && passwordValid
+        }
 
         private func isEmailValid(email: String?) -> LocalizedStringKey? {
             guard let email else { return nil }

@@ -45,7 +45,7 @@ struct DrawerView: View {
     let onNavigate: (any Hashable) -> Void
     let onLogout: () -> Void
 
-    @StateObject private var viewModel: NavigationViewModel = .init()
+    @State private var viewModel: NavigationViewModel = .init()
 
     var body: some View {
         DrawerContent(

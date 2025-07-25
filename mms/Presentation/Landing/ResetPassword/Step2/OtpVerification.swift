@@ -3,41 +3,47 @@ import Factory
 import Foundation
 import shared
 
-class OtpVerification: ComposeObservableObject<OtpVerification.Event> {
+@Observable
+class OtpVerification: EventPublisher<OtpVerification.Event> {
     enum Event {
         case verified, exceedResendLimit, fatalError, resendSuccess, otpCheckError
     }
 
-    @Injected(\.asyncScheduler) private var asyncScheduler
-    @Injected(\.resetPasswordAdapter) private var resetPasswordAdapter
-    @Injected(\.brandConfiguration) private var brandConfiguration
+    @ObservationIgnored @Injected(\.asyncScheduler) private var asyncScheduler
+    @ObservationIgnored @Injected(\.resetPasswordAdapter) private var resetPasswordAdapter
+    @ObservationIgnored @Injected(\.brandConfiguration) private var brandConfiguration
 
-    lazy var locale: SupportLocale = brandConfiguration.defaultLocale
+    var locale: SupportLocale {
+        brandConfiguration.defaultLocale
+    }
+
+    private var cancellables = Set<AnyCancellable>()
     private var timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
-    @Published private var nextAvailableSendTime: Date =
-        .init().addingTimeInterval(BrandConfiguration.OTP_RESENT_INTERVAL_SECONDS)
-    {
+    private var nextAvailableSendTime: Date = .init().addingTimeInterval(BrandConfiguration.OTP_RESENT_INTERVAL_SECONDS) {
         didSet {
             resendDuration = calculateDuration(until: nextAvailableSendTime)
         }
     }
 
-    @Published private(set) var isProcessing: Bool = false
-    @Published var otpCode: String = "" {
+    private(set) var isProcessing: Bool = false
+    var otpCode: String = "" {
         didSet {
             isOtpValid = Account.PhoneCompanion().otp(supportLocale: locale).verify(digit: otpCode)
         }
     }
 
-    @Published var resendDuration: Duration =
+    var resendDuration: Duration =
         .seconds(BrandConfiguration.OTP_RESENT_INTERVAL_SECONDS)
-    @Published var isOtpValid: Bool = false
+    var isOtpValid: Bool = false
 
     override init() {
         super.init()
         timer.map { [unowned self] _ in calculateDuration(until: nextAvailableSendTime) }
-            .assign(to: &$resendDuration)
+            .sink(receiveValue: { [unowned self] duration in
+                _resendDuration = duration
+            })
+            .store(in: &cancellables)
     }
 
     func verifyResetOtp(otpCode: String) {

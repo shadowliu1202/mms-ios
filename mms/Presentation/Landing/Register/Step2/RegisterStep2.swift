@@ -4,7 +4,8 @@ import Foundation
 import shared
 import SwiftUI
 
-class RegisterStep2: ComposeObservableObject<RegisterStep2.Event> {
+@Observable
+class RegisterStep2: EventPublisher<RegisterStep2.Event> {
     enum Warning {
         case overLimit, accountExist
     }
@@ -15,16 +16,16 @@ class RegisterStep2: ComposeObservableObject<RegisterStep2.Event> {
              notifyErrorMessage(AccountSelection, RegisterStep2.Warning)
     }
 
-    @Injected(\.asyncScheduler) private var asyncScheduler
-    @Injected(\.registerAdapter) private var registerAdapter
-    @Injected(\.portalAdapter) private var portalAdapter
-    @Injected(\.brandConfiguration) private var brandConfiguration
+    @Injected(\.asyncScheduler) @ObservationIgnored private var asyncScheduler
+    @Injected(\.registerAdapter) @ObservationIgnored private var registerAdapter
+    @Injected(\.portalAdapter) @ObservationIgnored private var portalAdapter
+    @Injected(\.brandConfiguration) @ObservationIgnored private var brandConfiguration
 
-    lazy var locale: SupportLocale = brandConfiguration.defaultLocale
+    @ObservationIgnored lazy var locale: SupportLocale = brandConfiguration.defaultLocale
 
-    @Published var accountType: AccountSelection = .mobile
-    @Published private(set) var isProcessing: Bool = false
-    @Published private(set) var otpStatus: Portal.OtpStatus = .init(isMailActive: true, isSmsActive: true)
+    var accountType: AccountSelection = .mobile
+    private(set) var isProcessing: Bool = false
+    private(set) var otpStatus: Portal.OtpStatus = .init(isMailActive: true, isSmsActive: true)
 
     func initialize() async {
         do {

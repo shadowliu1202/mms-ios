@@ -12,7 +12,7 @@ extension View {
 
 struct OtpLoginScreen: View {
     struct Destination: Hashable {}
-    @StateObject private var viewModel = OtpLoginObject()
+    @State private var viewModel = OtpLoginObject()
     @State private var alertExceedResendLimit: Bool = false
     @Environment(\.handleError) var handleError
     @Environment(\.showToast) var showToast

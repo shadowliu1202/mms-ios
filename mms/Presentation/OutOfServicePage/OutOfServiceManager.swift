@@ -10,7 +10,7 @@ extension View {
 }
 
 private struct OutOfServiceManager: ViewModifier {
-    @StateObject var service: OutOfService = .init()
+    @State var service: OutOfService = .init()
     @Environment(\.scenePhase) var scenePhase
 
     func body(content: Content) -> some View {
@@ -28,12 +28,13 @@ private struct OutOfServiceManager: ViewModifier {
                     PortalMaintenanceScreen(maintainSecond: Int(duration.components.seconds))
                 }
             }
-            .environmentObject(service)
+            .environment(service)
     }
 }
 
 @MainActor
-class OutOfService: ComposeObservableObject<AnyObject> {
+@Observable
+class OutOfService: EventPublisher<AnyObject> {
     enum Error: Identifiable {
         case restrictedArea, maintenance(Duration)
         var id: String {
@@ -48,7 +49,7 @@ class OutOfService: ComposeObservableObject<AnyObject> {
 
     @ObservationIgnored @Injected(\.portalAdapter) private var portalAdapter
 
-    @Published var serviceError: Error? = nil
+    var serviceError: Error? = nil
 
     func checkPortal() {
         Task {
