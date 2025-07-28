@@ -46,6 +46,8 @@
 		656FE48B2DDD721100621DDA /* SimpleToast in Frameworks */ = {isa = PBXBuildFile; productRef = 656FE48A2DDD721100621DDA /* SimpleToast */; };
 		65F207782DE46A08007669A8 /* Cuckoo in Frameworks */ = {isa = PBXBuildFile; productRef = 65F207772DE46A08007669A8 /* Cuckoo */; };
 		65F207902DE46C9F007669A8 /* ViewInspector in Frameworks */ = {isa = PBXBuildFile; productRef = 65F2078F2DE46C9F007669A8 /* ViewInspector */; };
+		65F880222E376B5C00743358 /* DeviceKit in Frameworks */ = {isa = PBXBuildFile; productRef = 65F880212E376B5C00743358 /* DeviceKit */; };
+		65F880252E376B7200743358 /* DeviceKit in Frameworks */ = {isa = PBXBuildFile; productRef = 65F880242E376B7200743358 /* DeviceKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -115,6 +117,7 @@
 				2807A5322E14D298002A0B2B /* KMPNativeCoroutinesCombine in Frameworks */,
 				2807A5332E14D298002A0B2B /* Theming in Frameworks */,
 				2807A5342E14D298002A0B2B /* Factory in Frameworks */,
+				65F880252E376B7200743358 /* DeviceKit in Frameworks */,
 				288A6A422E2A351500753B13 /* CocoaLumberjackSwift in Frameworks */,
 				2807A5352E14D298002A0B2B /* SimpleToast in Frameworks */,
 				288A682E2E2885F500753B13 /* Shared in Frameworks */,
@@ -132,6 +135,7 @@
 				283BD5E62DCC7CF100E9D65A /* KMPNativeCoroutinesCombine in Frameworks */,
 				286C781C2DE8399E00B37D77 /* Theming in Frameworks */,
 				28CFD99E2DCC553700C2329A /* Factory in Frameworks */,
+				65F880222E376B5C00743358 /* DeviceKit in Frameworks */,
 				288A6A3D2E2A34FE00753B13 /* CocoaLumberjackSwift in Frameworks */,
 				656FE48B2DDD721100621DDA /* SimpleToast in Frameworks */,
 				288A68382E288DFF00753B13 /* Shared in Frameworks */,
@@ -227,6 +231,7 @@
 				288A682D2E2885F500753B13 /* Shared */,
 				288A6A3F2E2A351500753B13 /* CocoaLumberjack */,
 				288A6A412E2A351500753B13 /* CocoaLumberjackSwift */,
+				65F880242E376B7200743358 /* DeviceKit */,
 			);
 			productName = mms;
 			productReference = 2807A5402E14D298002A0B2B /* mms-spplus.app */;
@@ -259,6 +264,7 @@
 				288A68372E288DFF00753B13 /* Shared */,
 				288A6A3A2E2A34FE00753B13 /* CocoaLumberjack */,
 				288A6A3C2E2A34FE00753B13 /* CocoaLumberjackSwift */,
+				65F880212E376B5C00743358 /* DeviceKit */,
 			);
 			productName = mms;
 			productReference = 28865B9B2CD9B1A50016445A /* mms.app */;
@@ -354,6 +360,7 @@
 				28D349032E1D166200B6A0BC /* XCRemoteSwiftPackageReference "lottie-spm" */,
 				288A682A2E2885D400753B13 /* XCRemoteSwiftPackageReference "brand-foundation" */,
 				288A6A392E2A34FE00753B13 /* XCRemoteSwiftPackageReference "CocoaLumberjack" */,
+				65F880202E376B5C00743358 /* XCRemoteSwiftPackageReference "DeviceKit" */,
 			);
 			productRefGroup = 28865B9C2CD9B1A50016445A /* Products */;
 			projectDirPath = "";
@@ -1908,6 +1915,14 @@
 				minimumVersion = 0.10.1;
 			};
 		};
+		65F880202E376B5C00743358 /* XCRemoteSwiftPackageReference "DeviceKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/devicekit/DeviceKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.6.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -2030,6 +2045,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 65F2078E2DE46C9F007669A8 /* XCRemoteSwiftPackageReference "ViewInspector" */;
 			productName = ViewInspector;
+		};
+		65F880212E376B5C00743358 /* DeviceKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 65F880202E376B5C00743358 /* XCRemoteSwiftPackageReference "DeviceKit" */;
+			productName = DeviceKit;
+		};
+		65F880242E376B7200743358 /* DeviceKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 65F880202E376B5C00743358 /* XCRemoteSwiftPackageReference "DeviceKit" */;
+			productName = DeviceKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -72,6 +72,10 @@ struct DrawerContent: View {
     let onBalanceRefreshClicked: () -> Void
     let state: NavigationViewModel.State
 
+    @AppStorage("displayId") var displayId = ""
+    @AppStorage("gameId") var gameId = ""
+    @AppStorage("gameLevel") var gameLevel = ""
+
     @State private var isBalanceHidden: Bool = true
 
     var body: some View {
@@ -159,6 +163,11 @@ struct DrawerContent: View {
                     }
                 }
         )
+        .onChange(of: state.playerInfo) { _, info in
+            displayId = info?.displayId ?? ""
+            gameId = info?.gameId ?? ""
+            gameLevel = String(info?.level ?? 0)
+        }
     }
 }
 
@@ -207,13 +216,13 @@ extension DrawerContent {
             Image("Profile")
             Spacer().width(10)
             VStack(alignment: .leading) {
-                Text(state.playerInfo?.displayId ?? "")
-                Text(state.playerInfo?.gameId ?? "")
+                Text(displayId)
+                Text(gameId)
             }
             Spacer()
             VStack(spacing: 1) {
                 Image("Crown")
-                Text("common_level_2 \(String(state.playerInfo?.level ?? 0))")
+                Text("common_level_2 \(gameLevel)")
                     .font(.custom("PingFang SC", size: 16))
                     .foregroundColor(.complementaryDefault)
             }
