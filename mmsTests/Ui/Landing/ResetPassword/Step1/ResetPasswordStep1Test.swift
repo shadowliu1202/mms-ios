@@ -18,9 +18,10 @@ class ResetPasswordStep1Test {
         defaultLocale: Vietnam(),
         apiHosts: [],
         downloadHosts: [],
-        webHosts: []
+        webHosts: [],
+        userAgent: ""
     )
-    
+
     init() {
         Container.shared.asyncScheduler.register { self.asyncSchedulerFactorySpy }
         Container.shared.brandConfiguration.register { self.brandConfiguration }

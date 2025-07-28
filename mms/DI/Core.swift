@@ -49,6 +49,15 @@ extension Container {
         ) }
     }
 
+    var httpCookieUtils: Factory<HttpCookiesUtils> {
+        self {
+            HttpCookiesUtils(
+                networkConfig: self.networkConfig(),
+                ktorClient: self.brandModule().httpClient()
+            )
+        }.singleton
+    }
+
     var asyncImageCookieManager: Factory<AsyncImageCookieManager> {
         self {
             AsyncImageCookieManager(

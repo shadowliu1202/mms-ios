@@ -18,7 +18,8 @@ class ResetPasswordStep1ViewTest {
         defaultLocale: Vietnam(),
         apiHosts: [],
         downloadHosts: [],
-        webHosts: []
+        webHosts: [],
+        userAgent: ""
     )
 
     let resetPasswordAdapter = MockResetPasswordAdapter()

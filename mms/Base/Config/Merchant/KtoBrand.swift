@@ -1,5 +1,7 @@
 import Foundation
 import shared
+import UIKit
+import DeviceKit
 
 extension BrandConfiguration {
     static func create(_ baseConfiguration: BaseConfiguration) -> BrandConfiguration {
@@ -13,13 +15,15 @@ extension BrandConfiguration {
         case .production:
             ["https://ktovn.app/", "https://appktovn.com/"]
         }
+        let userAgent = "kto-app-ios/\(UIDevice.current.systemVersion) APPv\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "") (\(Device.current))"
 
         return .init(
             buildEnvironment: baseConfiguration.environment,
             defaultLocale: Vietnam(),
             apiHosts: apiHosts,
             downloadHosts: downloadHosts,
-            webHosts: webHosts
+            webHosts: webHosts,
+            userAgent: userAgent
         )
     }
 }

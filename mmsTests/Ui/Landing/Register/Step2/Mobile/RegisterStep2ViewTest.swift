@@ -18,7 +18,8 @@ class RegisterStep2ViewTest {
         defaultLocale: Vietnam(),
         apiHosts: [],
         downloadHosts: [],
-        webHosts: []
+        webHosts: [],
+        userAgent: ""
     )
 
     let registerAdapter = MockRegisterAdapter()

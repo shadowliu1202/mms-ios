@@ -18,7 +18,8 @@ class RegisterStep2Test {
         defaultLocale: Vietnam(),
         apiHosts: [],
         downloadHosts: [],
-        webHosts: []
+        webHosts: [],
+        userAgent: ""
     )
 
     init() {

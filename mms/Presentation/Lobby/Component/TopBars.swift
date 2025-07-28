@@ -45,19 +45,22 @@ extension View {
     ) -> some View {
         navigationBarHidden(true)
             .safeAreaInset(edge: .top) {
-                HStack {
-                    leadingView()
+                VStack {
+                    Spacer().height(12)
+                    HStack {
+                        leadingView()
 
-                    Spacer()
+                        Spacer()
 
-                    trailingView()
+                        trailingView()
+                    }
+                    .padding(.horizontal, 30)
+                    Spacer().height(12)
                 }
+                .background(.greyScaleDefault.opacity(0.9))
                 .overlay { if let title { Text(title) } }
-                .padding(.horizontal, 30)
-                .padding(.vertical, 12)
                 .foregroundStyle(.greyScaleIcon)
                 .font(.system(size: 16, weight: .semibold))
-                .background(.greyScaleDefault.opacity(0.9))
             }
     }
 }
