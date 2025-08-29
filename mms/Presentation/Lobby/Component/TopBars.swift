@@ -8,6 +8,7 @@ extension View {
     @ViewBuilder
     func menuTopBar(
         title: LocalizedStringKey? = nil,
+        titleAlignment: HorizontalAlignment = .center,
         isDrawerOpen: Binding<Bool>,
         trailingView: () -> some View = { EmptyView() },
     ) -> some View {
@@ -23,6 +24,7 @@ extension View {
         )
         .topBar(
             title: title,
+            titleAlignment: titleAlignment,
             leadingView: {
                 Button {
                     isDrawerOpen.wrappedValue = true
@@ -40,25 +42,44 @@ extension View {
     @ViewBuilder
     func topBar(
         title: LocalizedStringKey? = nil,
+        titleAlignment: HorizontalAlignment = .leading,
         leadingView: () -> some View = { EmptyView() },
         trailingView: () -> some View = { EmptyView() },
     ) -> some View {
         navigationBarHidden(true)
             .safeAreaInset(edge: .top) {
                 VStack {
-                    Spacer().height(12)
                     HStack {
-                        leadingView()
-
-                        Spacer()
-
-                        trailingView()
+                        if let title, titleAlignment == .center {
+                            ZStack {
+                                HStack {
+                                    leadingView()
+                                    Spacer()
+                                    trailingView()
+                                }
+                                Text(title).frame(maxWidth: .infinity, alignment: .center)
+                            }
+                        } else {
+                            leadingView()
+                            if let title {
+                                switch titleAlignment {
+                                case .leading:
+                                    Spacer().width(16)
+                                    Text(title)
+                                    Spacer()
+                                default:
+                                    Spacer()
+                                }
+                            } else {
+                                Spacer()
+                            }
+                            trailingView()
+                        }
                     }
                     .padding(.horizontal, 30)
-                    Spacer().height(12)
+                    .padding(.vertical, 12)
                 }
                 .background(.greyScaleDefault.opacity(0.9))
-                .overlay { if let title { Text(title) } }
                 .foregroundStyle(.greyScaleIcon)
                 .font(.system(size: 16, weight: .semibold))
             }

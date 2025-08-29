@@ -7,6 +7,16 @@
     " " : {
 
     },
+    "( %@ ~%@ ) " : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "( %1$@ ~%2$@ ) "
+          }
+        }
+      }
+    },
     "(%@)" : {
 
     },
@@ -30,6 +40,9 @@
       }
     },
     "%@ •••••••" : {
+
+    },
+    "%d条纪录" : {
 
     },
     "|" : {
@@ -4089,7 +4102,7 @@
         }
       }
     },
-    "CasinoScreen" : {
+    "CasinoBetDetailScreen" : {
 
     },
     "common_about_kto" : {
@@ -4254,7 +4267,6 @@
       }
     },
     "common_all" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8077,7 +8089,6 @@
       }
     },
     "common_new" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8145,7 +8156,6 @@
       }
     },
     "common_no_games_found" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -9646,6 +9656,9 @@
           }
         }
       }
+    },
+    "common_recommand" : {
+
     },
     "common_recommend" : {
       "extractionState" : "stale",
@@ -20481,6 +20494,9 @@
         }
       }
     },
+    "Loading" : {
+
+    },
     "login_account_identity" : {
       "localizations" : {
         "en-US" : {
@@ -21374,6 +21390,9 @@
           }
         }
       }
+    },
+    "No result" : {
+
     },
     "notification_delete_button" : {
       "extractionState" : "stale",
@@ -23067,7 +23086,6 @@
       }
     },
     "product_casino_ag" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -23090,7 +23108,6 @@
       }
     },
     "product_casino_n2live" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -23113,7 +23130,6 @@
       }
     },
     "product_casino_pgsoft" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -23320,7 +23336,6 @@
       }
     },
     "product_enter_search_keyword" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -23366,7 +23381,6 @@
       }
     },
     "product_favorite" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -23734,7 +23748,6 @@
       }
     },
     "product_my_bet" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -24263,7 +24276,6 @@
       }
     },
     "product_search_condition_not_match" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -24861,7 +24873,6 @@
       }
     },
     "product_top_search" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -30644,6 +30655,22 @@
       }
     },
     "切換中文" : {
+
+    },
+    "总投注额 %@    " : {
+
+    },
+    "投注额  %@   预扣 %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "投注额  %1$@   预扣 %2$@"
+          }
+        }
+      }
+    },
+    "赢 %@" : {
 
     }
   },

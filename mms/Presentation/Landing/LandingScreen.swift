@@ -22,7 +22,8 @@ struct LandingScreen: View {
         }
         .onNavigator(
             { path.append($0) },
-            { path.removeLast(path.count) }
+            { path.removeLast(path.count) },
+            { path.removeLast() }
         )
     }
 }

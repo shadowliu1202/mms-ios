@@ -12,7 +12,7 @@ class CsEditHistoryModel: EventPublisher<CsEditHistoryModel.Event> {
     enum Event { case deleted }
 
     @ObservationIgnored @Injected(\.csHistoryAdapter) private var csHistoryAdapter
-    @ObservationIgnored lazy var chatHistorySource: PagingSource<CustomerServiceDTO.ChatHistoriesHistory> = PagingSource { nextPage in
+    @ObservationIgnored lazy var chatHistorySource: PagingSource<CustomerServiceDTO.ChatHistoriesHistory> = PagingSource(initialKey: 1) { nextPage in
         do {
             let result = try await self.csHistoryAdapter.getHistories(page: nextPage, pageSize: CsMainModel.pageSize)
             return .success(.init(

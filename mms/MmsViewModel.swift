@@ -5,7 +5,7 @@ import SwiftUI
 
 @MainActor
 @Observable
-class MmsViewModel: EventPublisher<MmsViewModel.Event> {
+final class MmsViewModel: EventPublisher<MmsViewModel.Event> {
     enum Event {
         case restrictedArea, maintenance(Duration), cdnError, normal
     }
@@ -15,6 +15,7 @@ class MmsViewModel: EventPublisher<MmsViewModel.Event> {
     @ObservationIgnored @Injected(\.loginStateAdapter) private var loginStateAdapter
     @ObservationIgnored @Injected(\.portalAdapter) private var portalAdapter
     @ObservationIgnored @Injected(\.asyncImageCookieManager) private var asyncImageCookieManager
+    @ObservationIgnored @Injected(\.contextConfiguration) var contextConfiguration
 
     var isLoggedIn = false
     var isLoginReady = false

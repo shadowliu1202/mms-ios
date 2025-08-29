@@ -1,5 +1,10 @@
 import SwiftUI
 
+struct PageData<T> {
+    let data: [T]
+    let total: Int
+}
+
 struct PagingState<T>: Equatable {
     static func == (_: PagingState<T>, _: PagingState<T>) -> Bool {
         false
@@ -26,13 +31,15 @@ class PagingSource<T> {
 
     private let loadMore: (Int) async throws -> Result<PageResult, Error>
     var state = PagingState<T>()
-
-    init(loadMore: @escaping (Int) async throws -> Result<PageResult, Error>) {
+    private let initialKey: Int
+    init(initialKey: Int, loadMore: @escaping (Int) async throws -> Result<PageResult, Error>) {
+        self.initialKey = initialKey
         self.loadMore = loadMore
+        self.state = PagingState<T>(nextPage: initialKey)
     }
 
     func reset() {
-        state = PagingState<T>()
+        state = PagingState<T>(nextPage: initialKey)
     }
 
     func loadNextPage() {

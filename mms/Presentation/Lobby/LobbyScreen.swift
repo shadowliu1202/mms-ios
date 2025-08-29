@@ -95,6 +95,7 @@ struct LobbyDrawer<Content: View>: View {
             print("logged in changed \(isLoggedIn) \(previoudValue)")
             if !isLoggedIn { vm.logout() }
         }
-        .onNavigator({ path.append($0) }, { path.removeLast(path.count) })
+        .onNavigator({ path.append($0) }, { path.removeLast(path.count) }, { path.removeLast() })
+        .onConfig(config: vm.contextConfiguration)
     }
 }

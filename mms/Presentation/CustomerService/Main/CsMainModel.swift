@@ -22,7 +22,7 @@ class CsMainModel {
     }
 
     private func createSource() -> PagingSource<CustomerServiceDTO.ChatHistoriesHistory> {
-        PagingSource { nextPage in
+        PagingSource(initialKey: 1) { nextPage in
             do {
                 let result = try await self.csHistoryAdapter.getHistories(page: nextPage, pageSize: CsMainModel.pageSize)
                 return .success(.init(
