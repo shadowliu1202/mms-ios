@@ -14,7 +14,7 @@ struct MmsApp: App {
     @AppStorage("forceChinese") private var isForceChinese: Bool = false
     @Injected(\.userDefaults) var userDefaults
     @Injected(\.asyncImageCookieManager) var asyncImageCookieManager
-
+    
     var body: some Scene {
         WindowGroup {
             if isWelcomed {

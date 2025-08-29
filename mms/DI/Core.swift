@@ -15,6 +15,14 @@ extension Container {
         self { BrandConfiguration.create(self.baseConfiguration()) }.singleton
     }
 
+    var userDefaults: Factory<UserDefaults> {
+        self { UserDefaults.standard }.singleton
+    }
+
+    var configurationService: Factory<ConfigurationService> {
+        self { ConfigurationService(userDefault: self.userDefaults(), brandConfig: self.brandConfiguration()) }.singleton
+    }
+
     var networkConfig: Factory<NetworkConfig> {
         self {
             let candidate = NetworkConfigUtil(
@@ -30,20 +38,13 @@ extension Container {
         }.singleton
     }
 
-    var userDefaults: Factory<UserDefaults> {
-        self { UserDefaults.standard }.singleton
-    }
-
     var uiConfiguration: Factory<UiConfiguration> {
         self { UiConfiguration(baseConfiguration: self.baseConfiguration()) }.singleton
     }
 
     var contextConfiguration: Factory<ContextConfiguration> {
-        let userDefaults = userDefaults()
-        let brandConfiguration = brandConfiguration()
-        let cachedLocale = userDefaults.string(forKey: UserDefaults.playerLocale) ?? brandConfiguration.defaultLocale.cultureCode
         return self { ContextConfiguration(
-            userLocale: SupportLocaleCompanion.shared.create(language: cachedLocale),
+            configrationService: self.configurationService(),
             networkConfig: self.networkConfig(),
             baseConfig: self.baseConfiguration()
         ) }

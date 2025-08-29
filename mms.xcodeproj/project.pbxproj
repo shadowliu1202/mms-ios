@@ -29,16 +29,18 @@
 		2807A5342E14D298002A0B2B /* Factory in Frameworks */ = {isa = PBXBuildFile; productRef = 2807A5222E14D298002A0B2B /* Factory */; };
 		2807A5352E14D298002A0B2B /* SimpleToast in Frameworks */ = {isa = PBXBuildFile; productRef = 2807A52A2E14D298002A0B2B /* SimpleToast */; };
 		2807A5362E14D298002A0B2B /* KMPNativeCoroutinesAsync in Frameworks */ = {isa = PBXBuildFile; productRef = 2807A5242E14D298002A0B2B /* KMPNativeCoroutinesAsync */; };
+		28301E052E544DB7008DC068 /* WrappingHStack in Frameworks */ = {isa = PBXBuildFile; productRef = 28301E042E544DB7008DC068 /* WrappingHStack */; };
+		28301E082E544DC8008DC068 /* WrappingHStack in Frameworks */ = {isa = PBXBuildFile; productRef = 28301E072E544DC8008DC068 /* WrappingHStack */; };
 		283BD5E42DCC7CF100E9D65A /* KMPNativeCoroutinesAsync in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E32DCC7CF100E9D65A /* KMPNativeCoroutinesAsync */; };
 		283BD5E62DCC7CF100E9D65A /* KMPNativeCoroutinesCombine in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E52DCC7CF100E9D65A /* KMPNativeCoroutinesCombine */; };
 		283BD5E82DCC7CF100E9D65A /* KMPNativeCoroutinesCore in Frameworks */ = {isa = PBXBuildFile; productRef = 283BD5E72DCC7CF100E9D65A /* KMPNativeCoroutinesCore */; };
 		286C781C2DE8399E00B37D77 /* Theming in Frameworks */ = {isa = PBXBuildFile; productRef = 286C781B2DE8399E00B37D77 /* Theming */; };
-		288A682E2E2885F500753B13 /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 288A682D2E2885F500753B13 /* Shared */; };
-		288A68382E288DFF00753B13 /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 288A68372E288DFF00753B13 /* Shared */; };
 		288A6A3B2E2A34FE00753B13 /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = 288A6A3A2E2A34FE00753B13 /* CocoaLumberjack */; };
 		288A6A3D2E2A34FE00753B13 /* CocoaLumberjackSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 288A6A3C2E2A34FE00753B13 /* CocoaLumberjackSwift */; };
 		288A6A402E2A351500753B13 /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = 288A6A3F2E2A351500753B13 /* CocoaLumberjack */; };
 		288A6A422E2A351500753B13 /* CocoaLumberjackSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 288A6A412E2A351500753B13 /* CocoaLumberjackSwift */; };
+		2899EC762E619F8000061707 /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 2899EC752E619F8000061707 /* Shared */; };
+		2899EC782E619F9C00061707 /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 2899EC772E619F9C00061707 /* Shared */; };
 		28CFD99E2DCC553700C2329A /* Factory in Frameworks */ = {isa = PBXBuildFile; productRef = 28CFD99D2DCC553700C2329A /* Factory */; };
 		28D349052E1D166200B6A0BC /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 28D349042E1D166200B6A0BC /* Lottie */; };
 		28D349082E1D166B00B6A0BC /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 28D349072E1D166B00B6A0BC /* Lottie */; };
@@ -69,11 +71,10 @@
 
 /* Begin PBXFileReference section */
 		2807A5402E14D298002A0B2B /* mms-spplus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "mms-spplus.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		2807A5462E14D2F5002A0B2B /* shared.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = shared.xcframework; path = ../../brandfoundation/shared/build/XCFrameworks/release/shared.xcframework; sourceTree = "<group>"; };
+		28301DFB2E542A49008DC068 /* shared.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = shared.xcframework; path = ../../brandfoundation/shared/build/XCFrameworks/release/shared.xcframework; sourceTree = "<group>"; };
 		28865B9B2CD9B1A50016445A /* mms.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = mms.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		28865BAB2CD9B1A70016445A /* mmsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = mmsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		28865BB52CD9B1A70016445A /* mmsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = mmsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		288A64172E27824400753B13 /* shared.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = shared.xcframework; path = ../../brandfoundation/shared/build/XCFrameworks/debug/shared.xcframework; sourceTree = "<group>"; };
 		28F14D892DCB6A2800486405 /* base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = base.xcconfig; sourceTree = "<group>"; };
 		28F14D8A2DCB6A2800486405 /* production.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = production.xcconfig; sourceTree = "<group>"; };
 		28F14D8B2DCB6A2800486405 /* qat.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = qat.xcconfig; sourceTree = "<group>"; };
@@ -118,9 +119,10 @@
 				2807A5332E14D298002A0B2B /* Theming in Frameworks */,
 				2807A5342E14D298002A0B2B /* Factory in Frameworks */,
 				65F880252E376B7200743358 /* DeviceKit in Frameworks */,
+				2899EC782E619F9C00061707 /* Shared in Frameworks */,
+				28301E082E544DC8008DC068 /* WrappingHStack in Frameworks */,
 				288A6A422E2A351500753B13 /* CocoaLumberjackSwift in Frameworks */,
 				2807A5352E14D298002A0B2B /* SimpleToast in Frameworks */,
-				288A682E2E2885F500753B13 /* Shared in Frameworks */,
 				288A6A402E2A351500753B13 /* CocoaLumberjack in Frameworks */,
 				2807A5362E14D298002A0B2B /* KMPNativeCoroutinesAsync in Frameworks */,
 				28D349082E1D166B00B6A0BC /* Lottie in Frameworks */,
@@ -134,11 +136,12 @@
 				283BD5E82DCC7CF100E9D65A /* KMPNativeCoroutinesCore in Frameworks */,
 				283BD5E62DCC7CF100E9D65A /* KMPNativeCoroutinesCombine in Frameworks */,
 				286C781C2DE8399E00B37D77 /* Theming in Frameworks */,
+				28301E052E544DB7008DC068 /* WrappingHStack in Frameworks */,
 				28CFD99E2DCC553700C2329A /* Factory in Frameworks */,
+				2899EC762E619F8000061707 /* Shared in Frameworks */,
 				65F880222E376B5C00743358 /* DeviceKit in Frameworks */,
 				288A6A3D2E2A34FE00753B13 /* CocoaLumberjackSwift in Frameworks */,
 				656FE48B2DDD721100621DDA /* SimpleToast in Frameworks */,
-				288A68382E288DFF00753B13 /* Shared in Frameworks */,
 				288A6A3B2E2A34FE00753B13 /* CocoaLumberjack in Frameworks */,
 				283BD5E42DCC7CF100E9D65A /* KMPNativeCoroutinesAsync in Frameworks */,
 				28D349052E1D166200B6A0BC /* Lottie in Frameworks */,
@@ -195,8 +198,7 @@
 		28F5BCE52DCC88CC00CA113D /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				288A64172E27824400753B13 /* shared.xcframework */,
-				2807A5462E14D2F5002A0B2B /* shared.xcframework */,
+				28301DFB2E542A49008DC068 /* shared.xcframework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -228,10 +230,11 @@
 				2807A52A2E14D298002A0B2B /* SimpleToast */,
 				2807A52C2E14D298002A0B2B /* Theming */,
 				28D349072E1D166B00B6A0BC /* Lottie */,
-				288A682D2E2885F500753B13 /* Shared */,
 				288A6A3F2E2A351500753B13 /* CocoaLumberjack */,
 				288A6A412E2A351500753B13 /* CocoaLumberjackSwift */,
 				65F880242E376B7200743358 /* DeviceKit */,
+				28301E072E544DC8008DC068 /* WrappingHStack */,
+				2899EC772E619F9C00061707 /* Shared */,
 			);
 			productName = mms;
 			productReference = 2807A5402E14D298002A0B2B /* mms-spplus.app */;
@@ -261,10 +264,11 @@
 				656FE48A2DDD721100621DDA /* SimpleToast */,
 				286C781B2DE8399E00B37D77 /* Theming */,
 				28D349042E1D166200B6A0BC /* Lottie */,
-				288A68372E288DFF00753B13 /* Shared */,
 				288A6A3A2E2A34FE00753B13 /* CocoaLumberjack */,
 				288A6A3C2E2A34FE00753B13 /* CocoaLumberjackSwift */,
 				65F880212E376B5C00743358 /* DeviceKit */,
+				28301E042E544DB7008DC068 /* WrappingHStack */,
+				2899EC752E619F8000061707 /* Shared */,
 			);
 			productName = mms;
 			productReference = 28865B9B2CD9B1A50016445A /* mms.app */;
@@ -358,9 +362,10 @@
 				65F2078E2DE46C9F007669A8 /* XCRemoteSwiftPackageReference "ViewInspector" */,
 				286C781A2DE8399E00B37D77 /* XCRemoteSwiftPackageReference "swiftui-theming" */,
 				28D349032E1D166200B6A0BC /* XCRemoteSwiftPackageReference "lottie-spm" */,
-				288A682A2E2885D400753B13 /* XCRemoteSwiftPackageReference "brand-foundation" */,
 				288A6A392E2A34FE00753B13 /* XCRemoteSwiftPackageReference "CocoaLumberjack" */,
 				65F880202E376B5C00743358 /* XCRemoteSwiftPackageReference "DeviceKit" */,
+				28301E032E544DB7008DC068 /* XCRemoteSwiftPackageReference "WrappingHStack" */,
+				2899EC742E619F8000061707 /* XCRemoteSwiftPackageReference "brand-foundation" */,
 			);
 			productRefGroup = 28865B9C2CD9B1A50016445A /* Products */;
 			projectDirPath = "";
@@ -1843,6 +1848,14 @@
 				minimumVersion = 0.1.0;
 			};
 		};
+		28301E032E544DB7008DC068 /* XCRemoteSwiftPackageReference "WrappingHStack" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ksemianov/WrappingHStack";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.2.0;
+			};
+		};
 		283BD5E22DCC7CF100E9D65A /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/rickclephas/KMP-NativeCoroutines.git";
@@ -1859,20 +1872,20 @@
 				minimumVersion = 0.1.0;
 			};
 		};
-		288A682A2E2885D400753B13 /* XCRemoteSwiftPackageReference "brand-foundation" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.0.27;
-			};
-		};
 		288A6A392E2A34FE00753B13 /* XCRemoteSwiftPackageReference "CocoaLumberjack" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/CocoaLumberjack/CocoaLumberjack.git";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 3.8.5;
+			};
+		};
+		2899EC742E619F8000061707 /* XCRemoteSwiftPackageReference "brand-foundation" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.0.29;
 			};
 		};
 		28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */ = {
@@ -1956,6 +1969,16 @@
 			package = 2807A52D2E14D298002A0B2B /* XCRemoteSwiftPackageReference "swiftui-theming" */;
 			productName = Theming;
 		};
+		28301E042E544DB7008DC068 /* WrappingHStack */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 28301E032E544DB7008DC068 /* XCRemoteSwiftPackageReference "WrappingHStack" */;
+			productName = WrappingHStack;
+		};
+		28301E072E544DC8008DC068 /* WrappingHStack */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 28301E032E544DB7008DC068 /* XCRemoteSwiftPackageReference "WrappingHStack" */;
+			productName = WrappingHStack;
+		};
 		283BD5E32DCC7CF100E9D65A /* KMPNativeCoroutinesAsync */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 283BD5E22DCC7CF100E9D65A /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */;
@@ -1976,16 +1999,6 @@
 			package = 286C781A2DE8399E00B37D77 /* XCRemoteSwiftPackageReference "swiftui-theming" */;
 			productName = Theming;
 		};
-		288A682D2E2885F500753B13 /* Shared */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 288A682A2E2885D400753B13 /* XCRemoteSwiftPackageReference "brand-foundation" */;
-			productName = Shared;
-		};
-		288A68372E288DFF00753B13 /* Shared */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 288A682A2E2885D400753B13 /* XCRemoteSwiftPackageReference "brand-foundation" */;
-			productName = Shared;
-		};
 		288A6A3A2E2A34FE00753B13 /* CocoaLumberjack */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 288A6A392E2A34FE00753B13 /* XCRemoteSwiftPackageReference "CocoaLumberjack" */;
@@ -2005,6 +2018,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 288A6A392E2A34FE00753B13 /* XCRemoteSwiftPackageReference "CocoaLumberjack" */;
 			productName = CocoaLumberjackSwift;
+		};
+		2899EC752E619F8000061707 /* Shared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2899EC742E619F8000061707 /* XCRemoteSwiftPackageReference "brand-foundation" */;
+			productName = Shared;
+		};
+		2899EC772E619F9C00061707 /* Shared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2899EC742E619F8000061707 /* XCRemoteSwiftPackageReference "brand-foundation" */;
+			productName = Shared;
 		};
 		28CFD99D2DCC553700C2329A /* Factory */ = {
 			isa = XCSwiftPackageProductDependency;

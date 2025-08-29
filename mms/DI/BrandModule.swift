@@ -4,7 +4,7 @@ import shared
 extension Container {
     var brandModule: Factory<BrandModule> {
         self {
-            doInitKoin(networkConfig: self.networkConfig())
+            doInitKoin(networkConfig: self.networkConfig(), baseConfig: self.configurationService())
             return BrandModule.shared
         }.singleton
     }
@@ -44,4 +44,9 @@ extension Container {
     var csHistoryAdapter: Factory<CsHistoryAdapter> {
         self { CsHistoryAdapter(appService: self.brandModule().csHistory()) }
     }
+
+    var casinoAdapter: Factory<CasinoAdapter> {
+        self { CasinoAdapter(appService: self.brandModule().casino()) }.singleton
+    }
+    
 }

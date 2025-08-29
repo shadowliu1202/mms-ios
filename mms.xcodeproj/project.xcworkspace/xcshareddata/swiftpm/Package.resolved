@@ -1,5 +1,5 @@
 {
-  "originHash" : "e2a65a6209c336f51ea73d7b0e2cd455c083a17f59715b19624f9e3e1c5beb3d",
+  "originHash" : "5abd3b1c00df73ba2cea54cba539fed991f7ab12213ad446f5fc239dd9ea9212",
   "pins" : [
     {
       "identity" : "aexml",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation",
       "state" : {
-        "revision" : "a85664e3cbf84801f9e4280f0732cca309667e87",
-        "version" : "0.0.27"
+        "revision" : "1af21df07f3b5e52e7fede322e741d8f6b056f26",
+        "version" : "0.0.29"
       }
     },
     {
@@ -188,6 +188,15 @@
       "state" : {
         "revision" : "788e7879d38a839c4e348ab0762dcc0364e646a2",
         "version" : "0.10.1"
+      }
+    },
+    {
+      "identity" : "wrappinghstack",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ksemianov/WrappingHStack",
+      "state" : {
+        "revision" : "3300f68b6bf5f8a75ee7ca8a40f136a558053d10",
+        "version" : "0.2.0"
       }
     },
     {

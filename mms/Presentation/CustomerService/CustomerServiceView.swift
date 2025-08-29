@@ -85,7 +85,8 @@ struct CustomerServiceView: View {
         .onCloseCs { dismiss() }
         .onNavigator(
             { path.append($0) },
-            { path.removeLast(path.count) }
+            { path.removeLast(path.count) },
+            { path.removeLast() }
         )
     }
 

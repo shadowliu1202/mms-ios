@@ -15,6 +15,26 @@ extension KInstant {
         let timeInterval = Double(epochSeconds) + Double(nanosecondsOfSecond) / 1_000_000_000
         return Date(timeIntervalSince1970: timeInterval)
     }
+
+    func toHourMinuteString() -> String {
+        return toDate().toHourMinuteString()
+    }
+}
+
+extension KLocalDate {
+    func atStartOf(timeZone: TimeZone) -> Date {
+        let calendar = Calendar.current
+        var components = DateComponents(
+            timeZone: timeZone,
+            year: Int(year),
+            month: Int(monthNumber),
+            day: Int(dayOfMonth),
+            hour: 0,
+            minute: 0,
+            second: 0
+        )
+        return calendar.date(from: components)!
+    }
 }
 
 extension Date {
@@ -37,10 +57,22 @@ extension Date {
         formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
         return formatter.string(for: self)!
     }
-    
+
+    func toDateString() -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy/MM/dd"
+        return formatter.string(for: self)!
+    }
+
     func toTimeString() -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm:ss"
+        return formatter.string(for: self)!
+    }
+
+    func toHourMinuteString() -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
         return formatter.string(for: self)!
     }
 }
