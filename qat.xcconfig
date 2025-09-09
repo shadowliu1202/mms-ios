@@ -2,3 +2,4 @@
 
 ENV = QAT
 APP_NAME = MMS(QAT)
+PACKAGE_SUFFIX = .qat
