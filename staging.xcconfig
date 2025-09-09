@@ -2,3 +2,4 @@
 
 ENV = STG
 APP_NAME = MMS(STG)
+PACKAGE_SUFFIX = .stg
