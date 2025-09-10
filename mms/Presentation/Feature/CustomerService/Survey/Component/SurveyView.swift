@@ -74,7 +74,7 @@ struct SurveyView: View {
             }
             .padding(.horizontal, 30)
             .padding(.vertical, 12)
-            .background(.themeColor(for: .barBackground))
+            .background(.themeColor(for: .topBarBackground))
         }
     }
 

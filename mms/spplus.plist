@@ -12,6 +12,11 @@
 	<string>$(HOST)</string>
 	<key>PortalHostBackup</key>
 	<string>$(BACKUP_HOST)</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Roboto-VariableFont_wdth,wght.ttf</string>
+		<string>Roboto-Italic-VariableFont_wdth,wght.ttf</string>
+	</array>
 	<key>WebHost</key>
 	<string>$(WEB_HOST)</string>
 </dict>

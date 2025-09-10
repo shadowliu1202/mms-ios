@@ -88,6 +88,8 @@
 			membershipExceptions = (
 				Base/Config/Merchant/KtoBrand.swift,
 				Info.plist,
+				Presentation/Theme/KtoTheme.swift,
+				Resource/Color/KtoColor.xcassets,
 				spplus.plist,
 			);
 			target = 2807A5212E14D298002A0B2B /* mms-spplus */;
@@ -97,6 +99,10 @@
 			membershipExceptions = (
 				Base/Config/Merchant/SPPlusBrand.swift,
 				Info.plist,
+				Presentation/Theme/SpPlusTheme.swift,
+				Resource/Color/SpColor.xcassets,
+				"Resource/Font/SpPlus/Roboto-Italic-VariableFont_wdth,wght.ttf",
+				"Resource/Font/SpPlus/Roboto-VariableFont_wdth,wght.ttf",
 				spplus.plist,
 			);
 			target = 28865B9A2CD9B1A50016445A /* mms */;
