@@ -10,12 +10,12 @@ extension View {
         title: LocalizedStringKey? = nil,
         titleAlignment: HorizontalAlignment = .center,
         isDrawerOpen: Binding<Bool>,
-        trailingView: () -> some View = { EmptyView() },
+        leadingView: () -> some View = { EmptyView() },
     ) -> some View {
         gesture(
             DragGesture()
                 .onEnded { value in
-                    if value.translation.width > 50 {
+                    if value.translation.width < -50 {
                         withAnimation {
                             isDrawerOpen.wrappedValue = true
                         }
@@ -25,7 +25,8 @@ extension View {
         .topBar(
             title: title,
             titleAlignment: titleAlignment,
-            leadingView: {
+            leadingView: leadingView,
+            trailingView: {
                 Button {
                     isDrawerOpen.wrappedValue = true
                 } label: {
@@ -34,8 +35,7 @@ extension View {
                         .scaledToFit()
                 }
                 .frame(width: 24, height: 24)
-            },
-            trailingView: trailingView
+            }
         )
     }
 

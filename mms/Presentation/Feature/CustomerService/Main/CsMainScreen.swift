@@ -33,7 +33,7 @@ struct CsMainScreen: View {
         .menuTopBar(
             title: "customerservice_online",
             isDrawerOpen: isDrawerOpen,
-            trailingView: { Button { navigator.append(CsEditHistoryScreen.Destination()) } label: { Text("common_edit") } }
+            leadingView: { Button { navigator.append(CsEditHistoryScreen.Destination()) } label: { Text("common_edit") } }
         )
         .onChange(of: model.chatHistorySource.state) {
             if let error = model.chatHistorySource.state.error {

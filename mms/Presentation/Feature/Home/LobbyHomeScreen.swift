@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct HomeScreen: View {
+struct LobbyHomeScreen: View {
     @Binding var isDrawerOpen: Bool
     @Environment(\.navigator) var navigator
 
@@ -14,7 +14,7 @@ struct HomeScreen: View {
                 .foregroundColor(.green)
 
             Button {
-                navigator.append(Home2Screen.Destination())
+                navigator.append(LobbyHome2Screen.Destination())
             } label: {
                 Text("Home2Route")
                     .padding(.horizontal, 8)
@@ -30,13 +30,13 @@ struct HomeScreen: View {
 
 extension View {
     func registerHome2Destination() -> some View {
-        navigationDestination(for: Home2Screen.Destination.self) { _ in
-            Home2Screen()
+        navigationDestination(for: LobbyHome2Screen.Destination.self) { _ in
+            LobbyHome2Screen()
         }
     }
 }
 
-struct Home2Screen: View {
+struct LobbyHome2Screen: View {
     struct Destination: Hashable {}
     @Environment(\.dismiss) var dismiss
     var body: some View {

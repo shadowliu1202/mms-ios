@@ -8,7 +8,7 @@ struct NavigationMenu: View {
     let onNavigate: (any Hashable) -> Void
     let onLogout: () -> Void
 
-    var edgeTransition: AnyTransition = .move(edge: .leading)
+    var edgeTransition: AnyTransition = .move(edge: .trailing)
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -23,7 +23,7 @@ struct NavigationMenu: View {
                 .transition(edgeTransition)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+        .frame(maxWidth: 256, maxHeight: .infinity, alignment: .bottom)
         .animation(.easeInOut(duration: 0.2), value: isShowing)
     }
 }

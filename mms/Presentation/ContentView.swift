@@ -4,20 +4,22 @@ import SwiftUI
 
 struct ContentView: View {
     @Environment(MmsViewModel.self) var mmsViewModel
-    @Environment(\.scenePhase) var scenePhase
-    @Environment(\.navigator) var navigator
     @State private var toastItem: ToastItem?
+    @State private var isDrawerOpen = false
+    @State var path = NavigationPath()
+    @State private var selectedNavigationItem: RootDestination = .home
 
     var body: some View {
-        ZStack {
-            if mmsViewModel.isLoggedIn && mmsViewModel.isLoginReady {
-                LobbyScreen().id("Lobby")
-                    .transition(.move(edge: .trailing))
-            } else {
-                LandingScreen().id("Landing")
-                    .transition(.move(edge: .leading))
-            }
-        }
+        MmsNavigationStack(
+            isDrawerOpen: $isDrawerOpen,
+            selectedNavigationItem: $selectedNavigationItem,
+            path: $path
+        )
+        .attachSideDrawer(
+            isDrawerOpen: $isDrawerOpen,
+            selectedNavigationItem: $selectedNavigationItem,
+            path: $path
+        )
         .bindCustomerServiceManager()
         .bindOutOfServiceManager()
         .onShowToast { toastItem = $0 }

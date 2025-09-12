@@ -1,0 +1,55 @@
+import SwiftUI
+
+struct MmsNavigationStack: View {
+    @Binding var isDrawerOpen: Bool
+    @Binding var selectedNavigationItem: RootDestination
+    @Binding var path: NavigationPath
+    @Environment(MmsViewModel.self) var vm
+    @Environment(\.showToast) var showToast
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            Group {
+                switch selectedNavigationItem {
+                case .home:
+                    if vm.isLoggedIn, vm.isLoginReady {
+                        LobbyHomeScreen(isDrawerOpen: $isDrawerOpen)
+                            .registerHome2Destination()
+                    } else {
+                        LandingHomeScreen(isDrawerOpen: $isDrawerOpen)
+                            .registerDestination()
+                            .resetPasswordDestination()
+                            .registerOtpLogin()
+                            .errorDestination()
+                            .termsDestination()
+                    }
+                case .sbk: SbkScreen(isDrawerOpen: $isDrawerOpen)
+                case .casino:
+                    CasinoScreen(isDrawerOpen: $isDrawerOpen)
+                case .slot:
+                    SlotScreen(isDrawerOpen: $isDrawerOpen)
+                case .numbergame:
+                    NumberGameScreen(isDrawerOpen: $isDrawerOpen)
+                case .arcade:
+                    ArcadeScreen(isDrawerOpen: $isDrawerOpen)
+                        .registerArcadeGraph()
+                case .p2p:
+                    P2pScreen(isDrawerOpen: $isDrawerOpen)
+                }
+            }
+            .registerCsDestinations(isDrawerOpen: $isDrawerOpen)
+        }
+        .onHandleError { error in
+            showToast(.init(
+                text: "\(error.localizedDescription)",
+                type: .error
+            ))
+        }
+        .onChange(of: vm.isLoggedIn, initial: true) { previoudValue, isLoggedIn in
+            print("logged in changed \(isLoggedIn) \(previoudValue)")
+            if !isLoggedIn { vm.logout() }
+        }
+        .onNavigator({ path.append($0) }, { path.removeLast(path.count) }, { path.removeLast() })
+        .onConfig(config: vm.contextConfiguration)
+    }
+}
