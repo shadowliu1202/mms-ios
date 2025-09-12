@@ -79,8 +79,8 @@ extension View {
                     .padding(.horizontal, 30)
                     .padding(.vertical, 12)
                 }
-                .background(.greyScaleDefault.opacity(0.9))
-                .foregroundStyle(.greyScaleIcon)
+                .background(.themeColor(for: .topBarBackground))
+                .foregroundStyle(.themeColor(for: .textPrimary))
                 .font(.system(size: 16, weight: .semibold))
             }
     }

@@ -14,27 +14,26 @@ struct MmsApp: App {
     @AppStorage("forceChinese") private var isForceChinese: Bool = false
     @Injected(\.userDefaults) var userDefaults
     @Injected(\.asyncImageCookieManager) var asyncImageCookieManager
-    
+
     var body: some Scene {
         WindowGroup {
-            if isWelcomed {
-                ContentView()
-                    .task { try? await asyncImageCookieManager.syncCookies() }
-                    .preferredColorScheme(.dark)
-                    .foregroundStyle(.textPrimary)
-                    .tint(.primaryDefault)
-
-            } else {
-                WelcomeScreen {
-                    isWelcomed = true
+            Group {
+                if isWelcomed {
+                    ContentView()
+                        .task { try? await asyncImageCookieManager.syncCookies() }
+                } else {
+                    WelcomeScreen {
+                        isWelcomed = true
+                    }
                 }
-                .preferredColorScheme(.dark)
             }
+            .foregroundStyle(.themeColor(for: .textPrimary))
+            .themeFont(.body)
+            .tint(.primaryDefault)
         }
         .withThemeManager(themeManager: myThemeManager)
         .environment(mmsViewModel)
         .environment(\.locale, Locale(identifier: displayLocale()))
-        .environment(\.font, .system(size: 16))
         .defaultAppStorage(userDefaults)
     }
 
