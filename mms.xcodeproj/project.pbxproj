@@ -89,6 +89,7 @@
 				Base/Config/Merchant/KtoBrand.swift,
 				Info.plist,
 				Presentation/Theme/KtoTheme.swift,
+				Resource/Assets/KtoAssets.xcassets,
 				Resource/Color/KtoColor.xcassets,
 				spplus.plist,
 			);
@@ -100,6 +101,7 @@
 				Base/Config/Merchant/SPPlusBrand.swift,
 				Info.plist,
 				Presentation/Theme/SpPlusTheme.swift,
+				Resource/Assets/SpAssets.xcassets,
 				Resource/Color/SpColor.xcassets,
 				"Resource/Font/SpPlus/Roboto-Italic-VariableFont_wdth,wght.ttf",
 				"Resource/Font/SpPlus/Roboto-VariableFont_wdth,wght.ttf",

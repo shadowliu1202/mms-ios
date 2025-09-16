@@ -16,12 +16,14 @@ struct MmsNavigationStack: View {
                         LobbyHomeScreen(isDrawerOpen: $isDrawerOpen)
                             .registerHome2Destination()
                     } else {
-                        LandingHomeScreen(isDrawerOpen: $isDrawerOpen)
-                            .registerDestination()
-                            .resetPasswordDestination()
-                            .registerOtpLogin()
-                            .errorDestination()
-                            .termsDestination()
+                        LandingHomeScreen(
+                            isDrawerOpen: $isDrawerOpen,
+                            onRootDestinationChange: { destination in
+                                withAnimation {
+                                    selectedNavigationItem = destination
+                                }
+                            }
+                        )
                     }
                 case .sbk: SbkScreen(isDrawerOpen: $isDrawerOpen)
                 case .casino:
@@ -37,13 +39,17 @@ struct MmsNavigationStack: View {
                     P2pScreen(isDrawerOpen: $isDrawerOpen)
                 }
             }
+            .responsibleGamingDestination()
+            .privacyPolicyDestination()
+            .termsOfUseDestination()
+            .registerDestination()
+            .resetPasswordDestination()
+            .registerOtpLogin()
+            .errorDestination()
             .registerCsDestinations(isDrawerOpen: $isDrawerOpen)
         }
         .onHandleError { error in
-            showToast(.init(
-                text: "\(error.localizedDescription)",
-                type: .error
-            ))
+            showToast(.init(text: "\(error.localizedDescription)", type: .error))
         }
         .onChange(of: vm.isLoggedIn, initial: true) { previoudValue, isLoggedIn in
             print("logged in changed \(isLoggedIn) \(previoudValue)")

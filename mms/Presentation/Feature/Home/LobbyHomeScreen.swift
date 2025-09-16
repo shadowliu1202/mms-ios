@@ -24,7 +24,7 @@ struct LobbyHomeScreen: View {
 
             Spacer()
         }
-        .menuTopBar(title: "home", isDrawerOpen: $isDrawerOpen)
+        .menuTopBar(onTapLogo: {}, isDrawerOpen: $isDrawerOpen)
     }
 }
 

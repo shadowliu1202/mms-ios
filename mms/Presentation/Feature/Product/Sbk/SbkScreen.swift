@@ -6,18 +6,16 @@ struct SbkScreen: View {
     @Injected(\.networkConfig) var networkConfig
     @Binding var isDrawerOpen: Bool
     @Environment(\.navigator) var navigator
+    @Environment(\.backToHome) var backToHome
 
-
-    
     var body: some View {
-
         VStack {
             WebView(url: URL(string: "\(networkConfig.host)sbk")!)
-                .menuTopBar(
-                    title: nil,
-                    isDrawerOpen: $isDrawerOpen
-                )
         }
+        .menuTopBar(
+            onTapLogo: { backToHome() },
+            isDrawerOpen: $isDrawerOpen
+        )
     }
 }
 
@@ -25,11 +23,11 @@ struct WebView: UIViewRepresentable {
     @Injected(\.httpCookieUtils) var httpCookieUtils
     @Injected(\.brandConfiguration) var brandConfiguration
     var url: URL
-    func makeUIView(context: Context) -> WKWebView {
-        return setupWebView(webView: WKWebView())
+    func makeUIView(context _: Context) -> WKWebView {
+        setupWebView(webView: WKWebView())
     }
 
-    func updateUIView(_ webView: WKWebView, context: Context) {
+    func updateUIView(_ webView: WKWebView, context _: Context) {
         let request = URLRequest(url: url)
         webView.load(request)
     }

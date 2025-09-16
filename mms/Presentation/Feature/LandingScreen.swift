@@ -12,7 +12,6 @@ struct LandingScreen: View {
                 .resetPasswordDestination()
                 .registerOtpLogin()
                 .errorDestination()
-                .termsDestination()
                 .onHandleError { error in
                     showToast(.init(
                         text: "\(error.localizedDescription)",

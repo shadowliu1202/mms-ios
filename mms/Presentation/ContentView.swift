@@ -15,6 +15,7 @@ struct ContentView: View {
             selectedNavigationItem: $selectedNavigationItem,
             path: $path
         )
+        .agreementCover()
         .attachSideDrawer(
             isDrawerOpen: $isDrawerOpen,
             selectedNavigationItem: $selectedNavigationItem,
@@ -23,6 +24,12 @@ struct ContentView: View {
         .bindCustomerServiceManager()
         .bindOutOfServiceManager()
         .onShowToast { toastItem = $0 }
+        .onBackToHome {
+            withAnimation {
+                selectedNavigationItem = .home
+                path.removeLast(path.count)
+            }
+        }
         .simpleToast(
             item: $toastItem,
             options: .init(

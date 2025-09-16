@@ -25,7 +25,7 @@ struct RegisterStep1View: View {
             currentLocale: SupportLocaleCompanion().create(language: localeString),
             onNavToStep2: { navigator.append(RegisterStep2Route.Destination()) },
             onLocaleSelect: { locale in localeString = locale.cultureCode },
-            moveToTerms: { navigator.append(TermsView.Destination()) }
+            moveToTerms: { navigator.append(TermsOfUseScreen.Destination()) }
         )
     }
 }
