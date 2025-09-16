@@ -9,13 +9,10 @@ extension View {
 struct ArcadeScreen: View {
     @Binding var isDrawerOpen: Bool
     @Environment(\.navigator) var navigator
+    @Environment(\.backToHome) var backToHome
 
     var body: some View {
         VStack {
-            ToolbarView(title: "ArcadeScreen", iconAction: {
-                isDrawerOpen.toggle()
-            })
-
             Spacer()
             Button {
                 navigator.append(ArcadeScreen2.Destination())
@@ -29,6 +26,10 @@ struct ArcadeScreen: View {
             Spacer()
         }
         .padding(.horizontal, 24)
+        .menuTopBar(
+            onTapLogo: { backToHome() },
+            isDrawerOpen: $isDrawerOpen
+        )
     }
 }
 

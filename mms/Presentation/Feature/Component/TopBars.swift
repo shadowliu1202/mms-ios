@@ -7,10 +7,10 @@ extension View {
 
     @ViewBuilder
     func menuTopBar(
-        title: LocalizedStringKey? = nil,
-        titleAlignment: HorizontalAlignment = .center,
+        displayLogo: Bool = true,
+        onTapLogo: (() -> Void)? = nil,
         isDrawerOpen: Binding<Bool>,
-        leadingView: () -> some View = { EmptyView() },
+        trailingView: () -> some View = { EmptyView() },
     ) -> some View {
         gesture(
             DragGesture()
@@ -23,18 +23,26 @@ extension View {
                 }
         )
         .topBar(
-            title: title,
-            titleAlignment: titleAlignment,
-            leadingView: leadingView,
-            trailingView: {
-                Button {
-                    isDrawerOpen.wrappedValue = true
-                } label: {
-                    Image(systemName: "line.horizontal.3")
-                        .resizable()
-                        .scaledToFit()
+            leadingView: {
+                Group {
+                    if displayLogo {
+                        Image(.logoMini)
+                            .onTapGesture { onTapLogo?() }
+                    }
                 }
-                .frame(width: 24, height: 24)
+            },
+            trailingView: {
+                Group {
+                    trailingView()
+                    Button {
+                        isDrawerOpen.wrappedValue = true
+                    } label: {
+                        Image(systemName: "line.horizontal.3")
+                            .resizable()
+                            .scaledToFit()
+                    }
+                    .frame(width: 24, height: 24)
+                }
             }
         )
     }
@@ -52,7 +60,7 @@ extension View {
                     HStack {
                         if let title, titleAlignment == .center {
                             ZStack {
-                                HStack {
+                                HStack(spacing: 0) {
                                     leadingView()
                                     Spacer()
                                     trailingView()

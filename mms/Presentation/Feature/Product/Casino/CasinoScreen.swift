@@ -17,6 +17,7 @@ struct CasinoScreen: View {
     @State var model: CasinoMainModel = .init()
     let gameModel: CasinoGameModel = .init()
     @Environment(\.navigator) var navigator
+    @Environment(\.backToHome) var backToHome
 
     var body: some View {
         CasinoScreenContent(
@@ -26,14 +27,13 @@ struct CasinoScreen: View {
             onSelectAllTag: { model.udpateAllTag() },
             onSelectCustomTags: { model.udpateTags($0) },
             onToggleFavorite: gameModel.toogleFavorite,
-            onSelectLobby: { type in navigator.navigateToCasinoLobby(lobbyType: type)
-            }
+            onSelectLobby: { type in navigator.navigateToCasinoLobby(lobbyType: type) }
         )
         .task {
             await model.initialize()
         }
         .menuTopBar(
-            titleAlignment: .leading,
+            onTapLogo: { backToHome() },
             isDrawerOpen: isDrawerOpen
         ) {
             HStack(spacing: 15) {
@@ -96,14 +96,50 @@ private struct CasinoScreenContent: View {
 
 #Preview {
     let lobbies: [Lobby] = [.init(name: "platinum", type: .platinum, gameCount: 10, isMaintenance: false)]
-    let game = CasinoGame(identity: "identity", name: "name", isFavorite: true, thumbnail: nil, gameStatus: .active, requireNoBonusLock: true)
-    let game2 = CasinoGame(identity: "identity2", name: "name", isFavorite: true, thumbnail: nil, gameStatus: .active, requireNoBonusLock: true)
-    let game3 = CasinoGame(identity: "identity3", name: "name", isFavorite: true, thumbnail: nil, gameStatus: .active, requireNoBonusLock: true)
-    let game4 = CasinoGame(identity: "identity3", name: "name", isFavorite: true, thumbnail: nil, gameStatus: .active, requireNoBonusLock: true)
+    let game = CasinoGame(
+        identity: "identity",
+        name: "name",
+        isFavorite: true,
+        thumbnail: nil,
+        gameStatus: .active,
+        requireNoBonusLock: true
+    )
+    let game2 = CasinoGame(
+        identity: "identity2",
+        name: "name",
+        isFavorite: true,
+        thumbnail: nil,
+        gameStatus: .active,
+        requireNoBonusLock: true
+    )
+    let game3 = CasinoGame(
+        identity: "identity3",
+        name: "name",
+        isFavorite: true,
+        thumbnail: nil,
+        gameStatus: .active,
+        requireNoBonusLock: true
+    )
+    let game4 = CasinoGame(
+        identity: "identity3",
+        name: "name",
+        isFavorite: true,
+        thumbnail: nil,
+        gameStatus: .active,
+        requireNoBonusLock: true
+    )
     let games = [game, game2, game3, game4]
-    CasinoScreenContent(lobbies: lobbies, customtags: [], games: games, onSelectAllTag: {}, onSelectCustomTags: { _ in }, onToggleFavorite: { _ in }, onSelectLobby: { _ in })
-        .environment(\.theme, .default)
-        .preferredColorScheme(.dark)
+    CasinoScreenContent(
+        lobbies: lobbies,
+        customtags: [],
+        games: games,
+        onSelectAllTag: {},
+        onSelectCustomTags: { _ in },
+        onToggleFavorite: { _ in },
+        onSelectLobby: { _ in }
+    )
+    .environment(\.theme, .default)
+    .preferredColorScheme(.dark)
 }
 
 private extension CasinoScreenContent {

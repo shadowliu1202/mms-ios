@@ -3,13 +3,10 @@ import SwiftUI
 struct P2pScreen: View {
     @Binding var isDrawerOpen: Bool
     @Environment(\.navigator) var navigator
+    @Environment(\.backToHome) var backToHome
 
     var body: some View {
         VStack {
-            ToolbarView(title: "P2pScreen", iconAction: {
-                isDrawerOpen.toggle()
-            })
-
             Spacer()
             Text("P2pScreen")
                 .padding(.horizontal, 8)
@@ -18,5 +15,9 @@ struct P2pScreen: View {
             Spacer()
         }
         .padding(.horizontal, 24)
+        .menuTopBar(
+            onTapLogo: { backToHome() },
+            isDrawerOpen: $isDrawerOpen
+        )
     }
 }

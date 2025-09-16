@@ -3,13 +3,10 @@ import SwiftUI
 struct SlotScreen: View {
     @Binding var isDrawerOpen: Bool
     @Environment(\.navigator) var navigator
+    @Environment(\.backToHome) var backToHome
 
     var body: some View {
         VStack {
-            ToolbarView(title: "SlotScreen", iconAction: {
-                isDrawerOpen.toggle()
-            })
-
             Spacer()
             Text("SlotScreen")
                 .padding(.horizontal, 8)
@@ -18,5 +15,9 @@ struct SlotScreen: View {
             Spacer()
         }
         .padding(.horizontal, 24)
+        .menuTopBar(
+            onTapLogo: { backToHome() },
+            isDrawerOpen: $isDrawerOpen
+        )
     }
 }

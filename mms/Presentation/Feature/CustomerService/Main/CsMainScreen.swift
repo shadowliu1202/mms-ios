@@ -31,9 +31,9 @@ struct CsMainScreen: View {
             onLoadMore: { model.chatHistorySource.loadNextPage() }
         )
         .menuTopBar(
-            title: "customerservice_online",
+            onTapLogo:{},
             isDrawerOpen: isDrawerOpen,
-            leadingView: { Button { navigator.append(CsEditHistoryScreen.Destination()) } label: { Text("common_edit") } }
+//            leadingView: { Button { navigator.append(CsEditHistoryScreen.Destination()) } label: { Text("common_edit") } }
         )
         .onChange(of: model.chatHistorySource.state) {
             if let error = model.chatHistorySource.state.error {

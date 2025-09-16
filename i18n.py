@@ -62,7 +62,7 @@ for sheet_name in excel.sheet_names:
     if is_ignored_sheet(sheet_name, ignoredSheetTag):
         continue
 
-    sheet = pd.read_excel(excel, sheet_name=sheet_name)
+    sheet = pd.read_excel(excel, sheet_name=sheet_name, dtype={"Key": str})
 
     for _, row in sheet.iterrows():
         original_key = get_key(sheet_name, row)

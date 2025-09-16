@@ -3,13 +3,10 @@ import SwiftUI
 struct NumberGameScreen: View {
     @Binding var isDrawerOpen: Bool
     @Environment(\.navigator) var navigator
+    @Environment(\.backToHome) var backToHome
 
     var body: some View {
         VStack {
-            ToolbarView(title: "NumberGameScreen", iconAction: {
-                isDrawerOpen.toggle()
-            })
-
             Spacer()
             Text("NumberGameScreen")
                 .padding(.horizontal, 8)
@@ -18,5 +15,9 @@ struct NumberGameScreen: View {
             Spacer()
         }
         .padding(.horizontal, 24)
+        .menuTopBar(
+            onTapLogo: { backToHome() },
+            isDrawerOpen: $isDrawerOpen
+        )
     }
 }
