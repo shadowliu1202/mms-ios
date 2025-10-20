@@ -15,7 +15,7 @@ struct LandingHomeScreen: View {
     var body: some View {
         LandingHomeContent(
             isDrawerOpen: $isDrawerOpen,
-            onRegister: { navigator.append(RegisterStep1View.Destination()) },
+            onRegister: { navigator.append(RegisterFormView.Destination()) },
             onLogin: { withAnimation { isLoginPresented = true } },
             onRootDestinationChange: { onRootDestinationChange($0) },
             onNavigateToResponsibleGaming: { navigator.append(ResponsibleGamingScreen.Destination()) },

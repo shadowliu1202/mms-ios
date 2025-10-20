@@ -116,7 +116,7 @@ final class AccountVerification {
     let accountType: AccountSelection
     private let locale: SupportLocale
     var areaCode: String {
-        "+\(Account.Phone.companion.areaCode(locale: locale)) "
+        "+\(MobileNumberFormatCompanion().create(locale: Philippines()).areaCode()) "
     }
 
     var identity: String? {

@@ -29,9 +29,6 @@
     "(%lld)" : {
 
     },
-    "(QAT) Auto verify" : {
-
-    },
     "%@" : {
 
     },
@@ -60,7 +57,16 @@
     "ArcadeScreen3" : {
 
     },
+    "Both Password entries are not the same." : {
+
+    },
     "Cancel" : {
+
+    },
+    "Cannot contain full-width English, full/half-width blanks, numbers and symbols" : {
+
+    },
+    "Cannot contain the following symbols: #, $, %" : {
 
     },
     "CasinoBetDetailScreen" : {
@@ -2008,6 +2014,7 @@
       }
     },
     "common_determine" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4649,6 +4656,7 @@
       }
     },
     "common_otp_mail_send_success" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -5489,6 +5497,7 @@
       }
     },
     "common_realname" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6837,6 +6846,7 @@
       }
     },
     "common_tip_content_bind" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6881,6 +6891,7 @@
       }
     },
     "common_tip_title_unfinished" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -7912,6 +7923,12 @@
     "Confirm leaving?" : {
 
     },
+    "Confirm Password" : {
+
+    },
+    "Confirm Your Phone" : {
+
+    },
     "Continue" : {
 
     },
@@ -7970,6 +7987,21 @@
 
     },
     "customerservice_stop_call_title" : {
+
+    },
+    "Done" : {
+
+    },
+    "e.g., 9876543210" : {
+
+    },
+    "Exclude +63 or 0 (e.g., 9876543210)" : {
+
+    },
+    "Exclude +63 or 0 (e.g., 9876543210), this field is required." : {
+
+    },
+    "First name" : {
 
     },
     "Fund or credits in the account of player who is found ineligible to play shall mean forfeiture of said fund/credits in favor of the Government.\nYou are prohibited to play in open and public places." : {
@@ -8126,6 +8158,9 @@
         }
       }
     },
+    "Last name" : {
+
+    },
     "Leave" : {
 
     },
@@ -8210,16 +8245,31 @@
     "login_tips_1_highlight_link" : {
 
     },
+    "Must be 6–12 characters long, using a combination of letters and numbers." : {
+
+    },
     "No result" : {
 
     },
     "NumberGameScreen" : {
 
     },
+    "OK" : {
+
+    },
     "OTP" : {
 
     },
     "P2pScreen" : {
+
+    },
+    "Password" : {
+
+    },
+    "Password Requirements" : {
+
+    },
+    "Phone Number" : {
 
     },
     "Please read and agree the information below" : {
@@ -8252,85 +8302,10 @@
     "product_top_search" : {
 
     },
-    "register_language_option_chinese" : {
-
-    },
-    "register_language_option_vietnam" : {
-
-    },
-    "register_name_format_error_blank_before_and_after" : {
-
-    },
-    "register_name_format_error_conjunctive_blank" : {
-
-    },
-    "register_name_format_error_length_limitation %@" : {
-
-    },
-    "register_name_format_error_no_number_symbol" : {
-
-    },
-    "register_name_format_error_only_vn_eng" : {
-
-    },
-    "register_step1_tips_1" : {
-
-    },
-    "register_step1_tips_1_highlight" : {
-
-    },
-    "register_step1_title_1" : {
-
-    },
-    "register_step1_title_2" : {
-
-    },
-    "register_step2_email_inactive" : {
-
-    },
-    "register_step2_name_format_error" : {
-
-    },
     "register_step2_password_not_match" : {
 
     },
-    "register_step2_sms_inactive" : {
-
-    },
-    "register_step2_title_1" : {
-
-    },
-    "register_step2_title_2" : {
-
-    },
-    "register_step2_unusual_activity" : {
-
-    },
-    "register_step3_content_email %@" : {
-
-    },
     "register_step3_incorrect_otp" : {
-
-    },
-    "register_step3_mail_varify_hint" : {
-
-    },
-    "register_step3_mail_varify_hint_highlight_link" : {
-
-    },
-    "register_step3_open_mail" : {
-
-    },
-    "register_step3_title_1" : {
-
-    },
-    "register_step3_verification_pending" : {
-
-    },
-    "register_step3_verify_by_email_title" : {
-
-    },
-    "register_step3_verify_by_phone_title" : {
 
     },
     "root" : {
@@ -8339,7 +8314,13 @@
     "ScrollToBottom" : {
 
     },
+    "Sign Up" : {
+
+    },
     "SlotScreen" : {
+
+    },
+    "Sorry, this Registration Method is temporarily unavailable." : {
 
     },
     "term_privacy_policy_1" : {
@@ -8414,10 +8395,31 @@
     "The Philippines’ First Choice for Sports!" : {
 
     },
+    "The verification code is incorrect!" : {
+
+    },
+    "This field is required." : {
+
+    },
+    "This Mobile has been registered." : {
+
+    },
     "update_title" : {
 
     },
+    "Verification Code" : {
+
+    },
+    "Verification Code Sent" : {
+
+    },
+    "Verify" : {
+
+    },
     "We deeply regret that KTO has restricted the access and not accepting any customers from your area." : {
+
+    },
+    "You will lose current page." : {
 
     },
     "You will lose current page. Please read and agree to our Terms of Use and acknowledge on how to game responsibly." : {

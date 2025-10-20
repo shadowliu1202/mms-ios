@@ -68,6 +68,11 @@ extension Container {
             )
         }.singleton
     }
+    
+    @MainActor
+    var toastManager: Factory<ToastManager> {
+        self { @MainActor in .shared }.singleton
+    }
 }
 
 private final class NetworkConfigImpl: NetworkConfig {

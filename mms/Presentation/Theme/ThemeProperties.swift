@@ -13,9 +13,17 @@ extension ThemeColorStyle {
     static let onButtonSecondary: Self = .init(name: "onButtonSecondary")
     static let textPrimary: Self = .init(name: "textPrimary")
     static let textSecondary: Self = .init(name: "textSecondary")
+    static let textTertiary: Self = .init(name: "textTertiary")
     static let background: Self = .init(name: "background")
     static let topBarBackground: Self = .init(name: "topBarBackground")
     static let border: Self = .init(name: "border")
+    static let statusFailed: Self = .init(name: "statusFailed")
+    static let onStatusFailed: Self = .init(name: "onStatusFailed")
+    static let statusWarning: Self = .init(name: "statusWarning")
+    static let onStatusWarning: Self = .init(name: "onStatusWarning")
+    static let statusSuccess: Self = .init(name: "statusSuccess")
+    static let onStatusSuccess: Self = .init(name: "onStatusSuccess")
+    static let hintBackground: Self = .init(name: "hintBackground")
     
 }
 

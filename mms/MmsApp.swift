@@ -27,6 +27,7 @@ struct MmsApp: App {
                     }
                 }
             }
+            .attachToastWindow()
             .foregroundStyle(.themeColor(for: .textPrimary))
             .themeFont(.body)
             .tint(.primaryDefault)

@@ -42,7 +42,7 @@ struct MmsNavigationStack: View {
             .responsibleGamingDestination()
             .privacyPolicyDestination()
             .termsOfUseDestination()
-            .registerDestination()
+            .registerDestination(isDrawerOpen: $isDrawerOpen)
             .resetPasswordDestination()
             .registerOtpLogin()
             .errorDestination()

@@ -8,6 +8,7 @@ struct ContentView: View {
     @State private var isDrawerOpen = false
     @State var path = NavigationPath()
     @State private var selectedNavigationItem: RootDestination = .home
+    @Injected(\.toastManager) var toastManager
 
     var body: some View {
         MmsNavigationStack(
@@ -23,21 +24,26 @@ struct ContentView: View {
         )
         .bindCustomerServiceManager()
         .bindOutOfServiceManager()
-        .onShowToast { toastItem = $0 }
+        .onShowToast { item in
+            toastManager.show(
+                position: .top(adaptForDynamicIsland: false),
+                backgroundColor: .black,
+                duration: .long,
+                closeOnGesture: true
+            ) {
+                HStack {
+                    Image(.SBK)
+                    Text(item.text)
+                }
+                .foregroundStyle(.white)
+                .padding(16)
+            }
+        }
         .onBackToHome {
             withAnimation {
                 selectedNavigationItem = .home
                 path.removeLast(path.count)
             }
         }
-        .simpleToast(
-            item: $toastItem,
-            options: .init(
-                alignment: .bottom,
-                hideAfter: 2,
-                modifierType: .slide
-            ),
-            content: { ToastView(item: $0) }
-        )
     }
 }
