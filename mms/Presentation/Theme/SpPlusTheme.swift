@@ -18,9 +18,17 @@ extension Theme {
             .onButtonSecondary: ThemeColor(lightColor: .textPrimary, darkColor: .textPrimary),
             .textPrimary: ThemeColor(lightColor: .textPrimary, darkColor: .textPrimary),
             .textSecondary: ThemeColor(lightColor: .textPrimary, darkColor: .textPrimary),
+            .textTertiary: ThemeColor(lightColor: .textTertiary, darkColor: .textTertiary),
             .background: ThemeColor(lightColor: .white, darkColor: .white),
             .topBarBackground: ThemeColor(lightColor: .white.opacity(0.9), darkColor: .white.opacity(0.9)),
-            .border: ThemeColor(lightColor: .border, darkColor: .border)
+            .border: ThemeColor(lightColor: .border, darkColor: .border),
+            .statusFailed: ThemeColor(lightColor: .statusFailed, darkColor: .statusFailed),
+            .onStatusFailed: ThemeColor(lightColor: .onStatusFailed, darkColor: .onStatusFailed),
+            .statusWarning: ThemeColor(lightColor: .statusWarning, darkColor:.statusWarning),
+            .onStatusWarning: ThemeColor(lightColor: .onStatusWarning, darkColor: .onStatusWarning),
+            .statusSuccess: ThemeColor(lightColor: .statusSuccess, darkColor:.statusSuccess),
+            .onStatusSuccess: ThemeColor(lightColor: .onStatusSuccess, darkColor: .onStatusSuccess),
+            .hintBackground: ThemeColor(lightColor: .hintBackground, darkColor: .hintBackground)
         ]
         let fonts: Theme.FontMap = [
             .largeTitle: .custom(FONT_NAME, size: 32, relativeTo: .largeTitle),

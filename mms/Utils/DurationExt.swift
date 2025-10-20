@@ -75,4 +75,14 @@ extension Date {
         formatter.dateFormat = "HH:mm"
         return formatter.string(for: self)!
     }
+    
+    func remainingMinutesSeconds(to targetDate: Date) -> String {
+         if self < targetDate {
+            let components = Calendar.current.dateComponents([.minute, .second], from: self, to: targetDate)
+            if let minutes = components.minute, let seconds = components.second {
+                return String(format: "%02d:%02d", minutes, seconds)
+            }
+        }
+        return "00:00"
+    }
 }

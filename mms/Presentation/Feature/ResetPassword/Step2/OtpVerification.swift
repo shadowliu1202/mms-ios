@@ -29,7 +29,7 @@ class OtpVerification: EventPublisher<OtpVerification.Event> {
     private(set) var isProcessing: Bool = false
     var otpCode: String = "" {
         didSet {
-            isOtpValid = Account.PhoneCompanion().otp(supportLocale: locale).verify(digit: otpCode)
+//            isOtpValid = Account.PhoneCompanion().otp(supportLocale: locale).verify(digit: otpCode)
         }
     }
 

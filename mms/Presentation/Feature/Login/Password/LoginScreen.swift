@@ -58,7 +58,7 @@ struct LoginScreen: View {
     }
 
     private func register() -> ItemViews {
-        .custom(NavigationItem<AnyView>("common_register", action: { navigator.append(RegisterStep1View.Destination()) }))
+        .custom(NavigationItem<AnyView>("common_register", action: { navigator.append(RegisterFormView.Destination()) }))
     }
 }
 

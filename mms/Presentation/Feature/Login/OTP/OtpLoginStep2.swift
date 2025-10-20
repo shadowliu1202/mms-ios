@@ -28,12 +28,13 @@ class OtpLoginStep2: EventPublisher<OtpLoginStep2.Event> {
     }
 
     func validOtpLength(account: AccountSelection) -> Int {
-        return switch account {
-        case .mobile:
-            Int(Account.PhoneCompanion.shared.otp(supportLocale: contextConfiguration.userLocale).validLength())
-        case .email:
-            Int(Account.EmailCompanion.shared.otp(supportLocale: contextConfiguration.userLocale).validLength())
-        }
+        return 0
+//        return switch account {
+//        case .mobile:
+//            Int(Account.PhoneCompanion.shared.otp(supportLocale: contextConfiguration.userLocale).validLength())
+//        case .email:
+//            Int(Account.EmailCompanion.shared.otp(supportLocale: contextConfiguration.userLocale).validLength())
+//        }
     }
 
     func verifyOtpLogin(otpCode: String) {

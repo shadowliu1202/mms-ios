@@ -8,7 +8,6 @@ struct LandingScreen: View {
     var body: some View {
         NavigationStack(path: $path) {
             LoginScreen()
-                .registerDestination()
                 .resetPasswordDestination()
                 .registerOtpLogin()
                 .errorDestination()

@@ -24,7 +24,7 @@ struct VideoPlayerView: View {
         VideoPlayer(player: playerViewModel.player)
             .task {
                 do {
-                    try await playerViewModel.play(with: url)
+//                    try await playerViewModel.play(with: url)
                     onFinished()
                 } catch {
                     print("Video playback error: \(error)")
