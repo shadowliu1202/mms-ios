@@ -9,7 +9,8 @@ enum MaintananceStatus {
 }
 
 @Observable
-class NavigationViewModel: EventPublisher<OtpLoginStep2.Event> {
+class NavigationViewModel: EventPublisher<NavigationViewModel.Event> {
+    enum Event {}
     @ObservationIgnored @Injected(\.contextConfiguration) private var contextConfiguration
     @ObservationIgnored @Injected(\.playerAdapter) private var playerAdapter
     @ObservationIgnored @Injected(\.portalAdapter) private var portalAdapter

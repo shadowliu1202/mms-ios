@@ -22,7 +22,7 @@ extension Container {
     }
 
     var resetPasswordAdapter: Factory<ResetPasswordAdapter> {
-        self { ResetPasswordAdapterImpl(brandModule: self.brandModule()) }
+        self { ResetPasswordAdapter(brandModule: self.brandModule()) }
     }
 
     var loginAdapter: Factory<LoginAdapter> {
@@ -48,5 +48,4 @@ extension Container {
     var casinoAdapter: Factory<CasinoAdapter> {
         self { CasinoAdapter(appService: self.brandModule().casino()) }.singleton
     }
-    
 }

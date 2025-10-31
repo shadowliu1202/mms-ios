@@ -134,7 +134,7 @@ private struct AgreementScreen: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
                     }
-                    .buttonStyle(.gradient)
+                    .buttonStyle(.gradient())
                     .disabled(!isAdult || !isAgreedToTerms)
                 }
                 .padding(.horizontal, 32)

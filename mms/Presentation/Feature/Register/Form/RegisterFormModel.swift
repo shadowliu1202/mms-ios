@@ -5,7 +5,7 @@ import shared
 @Observable
 class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
     enum Event {
-        case proceedOtpVerification, accountHasBeenCreated
+        case proceedOtpVerification, accountHasBeenCreated, underMaintenance, overDailyLimit, frequentRequest
     }
 
     enum NameVerification {
@@ -24,10 +24,16 @@ class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
         case empty, formatError, valid
     }
 
+    @ObservationIgnored @Injected(\.asyncScheduler) private var asyncScheduler
     @ObservationIgnored @Injected(\.registerAdapter) private var registerAdapter
     @ObservationIgnored @Injected(\.brandConfiguration) private var brandConfiguration
 
-    let otpStatus: OtpStatus? = .init(isSmsActive: true, isMailActive: true)
+    private(set) var otpStatus: OtpStatus? = nil
+    
+    func initalize() {
+        otpStatus = .init(isSmsActive: true, isMailActive: true) //TODO: Fetch Api
+    }
+    
     var firstName: String?
     var firstNameVerification: NameVerification? {
         guard let firstName else { return nil }
@@ -106,7 +112,7 @@ class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
     }
 
     func submit(firstName: String, lastName: String, password: String, mobile: String) {
-        Task { @MainActor in
+        asyncScheduler.create { [unowned self] in
             do {
                 let status = try await registerAdapter.register(
                     account: .init(
@@ -123,10 +129,14 @@ class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
                 case .playerAlreadyExist:
                     publisher = .event(.accountHasBeenCreated)
 
-                case .otpUnderMaintenance,
-                     .overOtpDailyLimit,
-                     .playerRegisterBlock:
-                    break
+                case .otpUnderMaintenance:
+                    publisher = .event(.underMaintenance)
+
+                case .overOtpDailyLimit:
+                    publisher = .event(.overDailyLimit)
+
+                case .playerRegisterBlock:
+                    publisher = .event(.frequentRequest)
                 }
             } catch {
                 publisher = .error(error)

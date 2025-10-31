@@ -7,7 +7,7 @@ private let candidateA = "https://www.baidu.com/"
 private let candidateB = "https://www.google.com/"
 private let candidateC = "https://www.instagram.com/"
 
-@Suite(.container)
+//@Suite(.container)
 struct NetworkConfigUtilTest {
     private let hosts: [String] = [candidateA, candidateB, candidateC]
 
