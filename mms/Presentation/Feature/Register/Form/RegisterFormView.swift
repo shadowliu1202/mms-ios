@@ -21,6 +21,9 @@ struct RegisterFormView: View {
 
     @State private var model = RegisterFormModel()
     @State private var showAccountTakenHint: Bool = false
+    @State private var showUnusualActivityAlert: Bool = false
+    @State private var showServiceUnavailableAlert: Bool = false
+    @State private var showLimitReached: Bool = false
     @State private var isVerifyingMobile: Bool = false
 
     var body: some View {
@@ -51,9 +54,9 @@ struct RegisterFormView: View {
             onNavigateToTermsOfUse: { navigator.append(TermsOfUseScreen.Destination()) },
             onNavigateToPrivacyPolicy: { navigator.append(PrivacyPolicyScreen.Destination()) }
         )
-        .sheet(isPresented: $isVerifyingMobile) {
+        .adaptiveSheet(isPresented: $isVerifyingMobile) {
             VerifyOtpView(
-                mobile: model.mobile!,
+                mobile: model.mobile ?? "",
                 onClose: { isVerifyingMobile = false },
                 onVerified: {
                     isVerifyingMobile = false
@@ -76,9 +79,23 @@ struct RegisterFormView: View {
                     )
                 }
             )
-            .presentationDetents([.medium])
             .presentationCornerRadius(24)
             .interactiveDismissDisabled()
+        }
+        .alert("Service Unavailable", isPresented: $showServiceUnavailableAlert) {
+            Button("Confirm") { dismiss() }
+        } message: {
+            Text("The service is currently unavailable. Please try again later.")
+        }
+        .alert("Notice", isPresented: $showUnusualActivityAlert) {
+            Button("Confirm") { dismiss() }
+        } message: {
+            Text("We have detected unusual activity. Please try again later.")
+        }
+        .alert("Notice", isPresented: $showLimitReached) {
+            Button("OK") {}
+        } message: {
+            Text("This Mobile Number has reached the Sending Limit. Please try again at 08:00 the next day.")
         }
         .onConsume(model, handleError) { event in
             switch event {
@@ -87,6 +104,12 @@ struct RegisterFormView: View {
             case .proceedOtpVerification:
                 showToast(.init(text: "Verification Code Sent"))
                 isVerifyingMobile = true
+            case .underMaintenance:
+                showServiceUnavailableAlert = true
+            case .overDailyLimit:
+                showLimitReached = true
+            case .frequentRequest:
+                showUnusualActivityAlert = true
             }
         }
     }
@@ -185,7 +208,7 @@ private struct RegisterFormContent: View {
                     .padding(12)
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.gradient)
+            .buttonStyle(.gradient())
             .disabled(!isSubmitEnabled)
         }
     }
@@ -206,7 +229,7 @@ private struct RegisterFormContent: View {
                         hasError: firstNameVerification != nil && firstNameVerification != .valid
                     )
                 )
-                .textFieldHint(
+                .textFieldPopover(
                     shouldDisplayHint: firstNameVerification != .valid,
                     textContent: firstName,
                     backgroundColor: .themeColor(for: .statusFailed),
@@ -226,7 +249,7 @@ private struct RegisterFormContent: View {
                         hasError: lastNameVerification != nil && lastNameVerification != .valid
                     )
                 )
-                .textFieldHint(
+                .textFieldPopover(
                     shouldDisplayHint: lastNameVerification != .valid,
                     textContent: lastName,
                     backgroundColor: .themeColor(for: .statusFailed),
@@ -260,7 +283,7 @@ private struct RegisterFormContent: View {
                     }
                 )
             )
-            .textFieldHint(
+            .textFieldPopover(
                 shouldDisplayHint: true,
                 textContent: password,
                 backgroundColor: .themeColor(for: .hintBackground),
@@ -294,7 +317,7 @@ private struct RegisterFormContent: View {
                     }
                 )
             )
-            .textFieldHint(
+            .textFieldPopover(
                 shouldDisplayHint: confirmPasswordVerification != .valid,
                 textContent: confirmPassword,
                 backgroundColor: .themeColor(for: .statusFailed),
@@ -340,7 +363,7 @@ private struct RegisterFormContent: View {
                         hasError: mobileVerification != nil && mobileVerification != .valid
                     )
                 )
-                .textFieldHint(
+                .textFieldPopover(
                     shouldDisplayHint: mobileVerification != .valid,
                     textContent: mobile,
                     backgroundColor: .themeColor(for: .statusFailed),
@@ -360,11 +383,8 @@ private struct RegisterFormContent: View {
                         .foregroundStyle(.themeColor(for: .onStatusFailed))
                     }
                 )
-                .popover(isPresented: $showAccountTakenHint) {
+                .mmsPopover(isPresented: $showAccountTakenHint) {
                     Group { Text("This Mobile has been registered.") }
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 12)
-                        .presentationCompactAdaptation(.popover)
                         .presentationBackground(.themeColor(for: .statusWarning))
                         .foregroundStyle(.themeColor(for: .onStatusWarning))
                 }

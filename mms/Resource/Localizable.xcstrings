@@ -690,6 +690,7 @@
       }
     },
     "common_cancel" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -895,6 +896,7 @@
       }
     },
     "common_close" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -940,6 +942,7 @@
       }
     },
     "common_cn_down_confirm" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -961,10 +964,8 @@
         }
       }
     },
-    "common_cn_service_down" : {
-
-    },
     "common_confirm" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -987,6 +988,7 @@
       }
     },
     "common_confirm_cancel_operation" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -1032,6 +1034,7 @@
       }
     },
     "common_confirm_leaving_title" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -2127,6 +2130,7 @@
       }
     },
     "common_email_otp_exeed_send_limit" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -2149,6 +2153,7 @@
       }
     },
     "common_email_spam_check" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -2239,6 +2244,7 @@
       }
     },
     "common_error_email_verify" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -2283,6 +2289,7 @@
       }
     },
     "common_error_phone_verify" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -2305,6 +2312,7 @@
       }
     },
     "common_error_try_later" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -2419,6 +2427,7 @@
       }
     },
     "common_field_format_incorrect" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -3171,6 +3180,7 @@
       }
     },
     "common_kick_out_suspend" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4018,6 +4028,7 @@
       }
     },
     "common_next" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4371,13 +4382,7 @@
         },
         "vi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : ""
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : ""
           }
         }
@@ -4476,6 +4481,7 @@
       }
     },
     "common_or" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4521,6 +4527,7 @@
       }
     },
     "common_otp_content_error" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4566,6 +4573,7 @@
       }
     },
     "common_otp_hint_email" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4611,6 +4619,7 @@
       }
     },
     "common_otp_hint_mobile" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4679,6 +4688,7 @@
       }
     },
     "common_otp_resend_tips %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4724,6 +4734,7 @@
       }
     },
     "common_otp_send_success" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4746,6 +4757,7 @@
       }
     },
     "common_otp_sent_content_email" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4791,6 +4803,7 @@
       }
     },
     "common_otp_sent_content_mobile" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4971,6 +4984,7 @@
       }
     },
     "common_password_not_filled" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -5039,6 +5053,7 @@
       }
     },
     "common_password_tips_1" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -5798,6 +5813,7 @@
       }
     },
     "common_resendotp_link" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -5935,6 +5951,7 @@
       }
     },
     "common_security_error" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6367,6 +6384,7 @@
       }
     },
     "common_sms_otp_exeed_send_limit" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6824,6 +6842,7 @@
       }
     },
     "common_tip_cn_down_title_warm" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6869,6 +6888,7 @@
       }
     },
     "common_tip_content_unfinished" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6914,6 +6934,7 @@
       }
     },
     "common_tip_title_warm" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -7533,6 +7554,7 @@
       }
     },
     "common_verify" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -7716,6 +7738,7 @@
       }
     },
     "common_warning_rapid_operation" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -7920,6 +7943,9 @@
         }
       }
     },
+    "Confirm" : {
+
+    },
     "Confirm leaving?" : {
 
     },
@@ -7995,6 +8021,9 @@
     "e.g., 9876543210" : {
 
     },
+    "Enter the verification code sent to **%@**" : {
+
+    },
     "Exclude +63 or 0 (e.g., 9876543210)" : {
 
     },
@@ -8002,6 +8031,12 @@
 
     },
     "First name" : {
+
+    },
+    "For security reasons, your account has been frozen. Please contact Customer Service for assistance." : {
+
+    },
+    "Forget Password" : {
 
     },
     "Fund or credits in the account of player who is found ineligible to play shall mean forfeiture of said fund/credits in favor of the Government.\nYou are prohibited to play in open and public places." : {
@@ -8023,6 +8058,9 @@
 
     },
     "I agree to all the above." : {
+
+    },
+    "Incorrect Username or Password." : {
 
     },
     "landing_001" : {
@@ -8167,82 +8205,16 @@
     "Loading" : {
 
     },
-    "login_account_identity" : {
+    "Login" : {
 
     },
-    "login_account_remember_me" : {
+    "Login (%lld)" : {
 
     },
-    "login_by_otp" : {
+    "Mobile number exclude +63 or 0 (e.g., 9876543210), this field is required." : {
 
     },
-    "login_by_otp_step_1_description" : {
-
-    },
-    "login_by_otp_step_1_title" : {
-
-    },
-    "login_by_otp_step_2_email_description" : {
-
-    },
-    "login_by_otp_step_2_mobile_description" : {
-
-    },
-    "login_by_otp_step_2_title" : {
-
-    },
-    "login_captcha" : {
-
-    },
-    "login_captcha_new" : {
-
-    },
-    "login_enter_captcha_to_prceed" : {
-
-    },
-    "login_invalid_username_password_captcha" : {
-
-    },
-    "login_resetpassword_cancel_content" : {
-
-    },
-    "login_resetpassword_step1_email_inactive" : {
-
-    },
-    "login_resetpassword_step1_sms_inactive" : {
-
-    },
-    "login_resetpassword_step1_title_1" : {
-
-    },
-    "login_resetpassword_step1_title_2" : {
-
-    },
-    "login_resetpassword_step2_title_1" : {
-
-    },
-    "login_resetpassword_step2_verify_by_email_title" : {
-
-    },
-    "login_resetpassword_step2_verify_by_phone_title" : {
-
-    },
-    "login_resetpassword_step3_title" : {
-
-    },
-    "login_resetpassword_step3_title_2" : {
-
-    },
-    "login_resetpassword_success" : {
-
-    },
-    "login_servce_unaviable" : {
-
-    },
-    "login_tips_1" : {
-
-    },
-    "login_tips_1_highlight_link" : {
+    "Mobile number exclude +63 or 0 (e.g., 9876543210)." : {
 
     },
     "Must be 6–12 characters long, using a combination of letters and numbers." : {
@@ -8251,13 +8223,16 @@
     "No result" : {
 
     },
+    "Notice" : {
+
+    },
     "NumberGameScreen" : {
 
     },
     "OK" : {
 
     },
-    "OTP" : {
+    "OTP Login" : {
 
     },
     "P2pScreen" : {
@@ -8270,6 +8245,9 @@
 
     },
     "Phone Number" : {
+
+    },
+    "Phone or Email" : {
 
     },
     "Please read and agree the information below" : {
@@ -8302,16 +8280,25 @@
     "product_top_search" : {
 
     },
-    "register_step2_password_not_match" : {
-
-    },
-    "register_step3_incorrect_otp" : {
-
-    },
     "root" : {
 
     },
     "ScrollToBottom" : {
+
+    },
+    "Security Verification" : {
+
+    },
+    "Security Verification Failed" : {
+
+    },
+    "Service Unavailable" : {
+
+    },
+    "Set Up" : {
+
+    },
+    "Set Up New Password" : {
 
     },
     "Sign Up" : {
@@ -8395,6 +8382,9 @@
     "The Philippines’ First Choice for Sports!" : {
 
     },
+    "The service is currently unavailable. Please try again later." : {
+
+    },
     "The verification code is incorrect!" : {
 
     },
@@ -8404,7 +8394,10 @@
     "This Mobile has been registered." : {
 
     },
-    "update_title" : {
+    "This Mobile Number has reached the Sending Limit. Please try again at 08:00 the next day." : {
+
+    },
+    "Unable to read the code? Request New Verification Code" : {
 
     },
     "Verification Code" : {
@@ -8419,13 +8412,22 @@
     "We deeply regret that KTO has restricted the access and not accepting any customers from your area." : {
 
     },
+    "We have detected unusual activity. Please try again later." : {
+
+    },
+    "You have entered the incorrect password multiple times. For security reasons you may log in into your account after a couple of minutes. Please try again later." : {
+
+    },
+    "You have entered the incorrect Password multiple times. You now need to enter the Verification Code to log in." : {
+
+    },
     "You will lose current page." : {
 
     },
     "You will lose current page. Please read and agree to our Terms of Use and acknowledge on how to game responsibly." : {
 
     },
-    "切換中文" : {
+    "Your attempt frequency is too much and you have not entered the correct information." : {
 
     },
     "总投注额 %@    " : {

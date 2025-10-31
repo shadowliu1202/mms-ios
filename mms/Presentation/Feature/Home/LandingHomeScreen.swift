@@ -8,7 +8,7 @@ struct LandingHomeScreen: View {
     @Binding var isDrawerOpen: Bool
     @Environment(MmsViewModel.self) var vm
     @Environment(\.navigator) var navigator
-    @State var isLoginPresented: Bool = false
+    @Environment(\.startLogin) var startLogin
 
     let onRootDestinationChange: (RootDestination) -> Void
 
@@ -16,7 +16,7 @@ struct LandingHomeScreen: View {
         LandingHomeContent(
             isDrawerOpen: $isDrawerOpen,
             onRegister: { navigator.append(RegisterFormView.Destination()) },
-            onLogin: { withAnimation { isLoginPresented = true } },
+            onLogin: { startLogin() },
             onRootDestinationChange: { onRootDestinationChange($0) },
             onNavigateToResponsibleGaming: { navigator.append(ResponsibleGamingScreen.Destination()) },
             onNavigateToPrivacyPolicy: { navigator.append(PrivacyPolicyScreen.Destination()) },
@@ -97,7 +97,7 @@ private struct LandingHomeContent: View {
                         .bold()
                         .padding(12)
                 }
-                .buttonStyle(.gradient)
+                .buttonStyle(.gradient())
                 .disabled(isCollapsed)
                 .opacity(isCollapsed ? 0 : 1)
                 .overlay {

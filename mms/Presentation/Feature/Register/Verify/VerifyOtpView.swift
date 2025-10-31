@@ -101,17 +101,14 @@ private struct VerifyOtpContent: View {
                                     .padding(8)
                             }
                         )
-                        .buttonStyle(OtpVerifyButton())
+                        .buttonStyle(.gradient(cornerRadius: 8))
                         .disabled(!otpVerification)
                     )
                 )
                 .themeFont(.headline)
                 .bold()
-                .popover(isPresented: $showIncorrectOtpHint) {
+                .mmsPopover(isPresented: $showIncorrectOtpHint) {
                     Group { Text("The verification code is incorrect!") }
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 12)
-                        .presentationCompactAdaptation(.popover)
                         .presentationBackground(.themeColor(for: .statusWarning))
                         .foregroundStyle(.themeColor(for: .onStatusWarning))
                 }
@@ -120,7 +117,6 @@ private struct VerifyOtpContent: View {
 
                 Text(resendClickableString())
                     .themeFont(.body)
-                Spacer().height(32)
             }
             .frame(maxHeight: .infinity, alignment: .top)
             .padding(32)
@@ -160,60 +156,7 @@ private struct VerifyOtpContent: View {
     }
 }
 
-private struct OtpVerifyButton: ButtonStyle {
-    @Environment(\.isEnabled) var isEnabled: Bool
 
-    func makeBody(configuration: Self.Configuration) -> some View {
-        configuration.label
-            .foregroundStyle(.themeColor(for: .onGradientButton))
-            .background(
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(
-                        LinearGradient(
-                            gradient: Gradient(colors: [.buttonGradientStart, .buttonGradientEnd]),
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                    )
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 8)
-                            .stroke(.themeColor(for: .border), lineWidth: 1)
-                    }
-                    .opacity(isEnabled ? 1.0 : 0.5)
-                    .shadow(color: .black.opacity(0.25), radius: 1.5, x: 0, y: 1)
-            )
-            .opacity(configuration.isPressed ? 0.8 : 1.0)
-    }
-}
-
-private struct OtpTextFieldStyle<C: View>: TextFieldStyle {
-    let trailingView: C
-
-    func _body(configuration: TextField<Self._Label>) -> some View {
-        HStack {
-            configuration
-                .padding(.horizontal, 8)
-            trailingView
-        }
-        .frame(height: 48)
-        .padding(.horizontal, 8)
-        .overlay {
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(.themeColor(for: .border), lineWidth: 2)
-        }
-        .background(
-            LinearGradient(
-                stops: [
-                    Gradient.Stop(color: .black.opacity(0.05), location: 0.00),
-                    Gradient.Stop(color: .black.opacity(0), location: 0.25),
-                ],
-                startPoint: UnitPoint(x: 0.5, y: 0),
-                endPoint: UnitPoint(x: 0.5, y: 1)
-            )
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 16))
-    }
-}
 
 #Preview {
     VerifyOtpView(mobile: "123456789", onClose: {}, onVerified: {},onFailed: {})

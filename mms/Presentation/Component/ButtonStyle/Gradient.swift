@@ -4,11 +4,13 @@ import Theming
 struct GradientButton: ButtonStyle {
     @Environment(\.isEnabled) var isEnabled: Bool
 
+    var cornerRadius: CGFloat = 16
+
     func makeBody(configuration: Self.Configuration) -> some View {
         configuration.label
             .foregroundStyle(.themeColor(for: .onGradientButton))
             .background(
-                RoundedRectangle(cornerRadius: 16)
+                RoundedRectangle(cornerRadius: cornerRadius)
                     .fill(
                         LinearGradient(
                             gradient: Gradient(colors: [.buttonGradientStart, .buttonGradientEnd]),
@@ -17,7 +19,7 @@ struct GradientButton: ButtonStyle {
                         )
                     )
                     .overlay {
-                        RoundedRectangle(cornerRadius: 16)
+                        RoundedRectangle(cornerRadius: cornerRadius)
                             .stroke(.themeColor(for: .border), lineWidth: 1)
                     }
                     .opacity(isEnabled ? 1.0 : 0.5)
@@ -35,7 +37,7 @@ struct GradientButton: ButtonStyle {
                 Text("Press Me").padding(10)
             }
         )
-        .buttonStyle(.gradient)
+        .buttonStyle(.gradient(cornerRadius:16))
         .frame(width: 150)
 
         Button(
@@ -44,7 +46,7 @@ struct GradientButton: ButtonStyle {
                 Text("Press Me").padding(10)
             }
         )
-        .buttonStyle(.gradient)
+        .buttonStyle(.gradient(cornerRadius:8))
         .frame(width: 150)
         .disabled(true)
     }
@@ -52,5 +54,7 @@ struct GradientButton: ButtonStyle {
 }
 
 extension ButtonStyle where Self == GradientButton {
-    static var gradient: GradientButton { self.init() }
+    static func gradient(cornerRadius: CGFloat = 16) -> GradientButton {
+        self.init(cornerRadius: cornerRadius)
+    }
 }

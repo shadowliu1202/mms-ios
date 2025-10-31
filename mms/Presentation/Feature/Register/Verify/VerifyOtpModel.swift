@@ -7,6 +7,7 @@ class VerifyOtpModel: EventPublisher<VerifyOtpModel.Event> {
         case resent, verified, failed
     }
 
+    @ObservationIgnored @Injected(\.asyncScheduler) private var asyncScheduler
     @ObservationIgnored @Injected(\.registerAdapter) private var registerAdapter
 
     var otp: String?
@@ -18,7 +19,7 @@ class VerifyOtpModel: EventPublisher<VerifyOtpModel.Event> {
     private(set) var nextOtpAvailableTime: Date = .init().addingTimeInterval(BrandConfiguration.OTP_RESENT_INTERVAL_SECONDS)
 
     func resendOtp() {
-        Task {
+        asyncScheduler.create { [unowned self] in
             do {
                 switch try await registerAdapter.resendRegisterOtp() {
                 case .success:
@@ -37,7 +38,7 @@ class VerifyOtpModel: EventPublisher<VerifyOtpModel.Event> {
     }
 
     func verifyOtp(_ otp: String) {
-        Task {
+        asyncScheduler.create { [unowned self] in
             do {
                 switch try await registerAdapter.verifyRegistration(otp: otp) {
                 case .success:

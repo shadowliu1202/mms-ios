@@ -46,7 +46,7 @@ struct ResultView: View {
                         .frame(maxWidth: .infinity)
                         .padding(12)
                 }
-                .buttonStyle(.gradient)
+                .buttonStyle(.gradient())
             }
             .padding(.horizontal, 32)
             .frame(maxWidth: .infinity, alignment: .center)

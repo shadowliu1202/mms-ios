@@ -6,6 +6,7 @@ struct MmsNavigationStack: View {
     @Binding var path: NavigationPath
     @Environment(MmsViewModel.self) var vm
     @Environment(\.showToast) var showToast
+    @State private var isLoginShow = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -43,11 +44,11 @@ struct MmsNavigationStack: View {
             .privacyPolicyDestination()
             .termsOfUseDestination()
             .registerDestination(isDrawerOpen: $isDrawerOpen)
-            .resetPasswordDestination()
-            .registerOtpLogin()
+            .forgetPasswordDestination(isDrawerOpen: $isDrawerOpen)
             .errorDestination()
             .registerCsDestinations(isDrawerOpen: $isDrawerOpen)
         }
+        .loginSheet(isPresented: $isLoginShow)
         .onHandleError { error in
             showToast(.init(text: "\(error.localizedDescription)", type: .error))
         }
@@ -57,5 +58,6 @@ struct MmsNavigationStack: View {
         }
         .onNavigator({ path.append($0) }, { path.removeLast(path.count) }, { path.removeLast() })
         .onConfig(config: vm.contextConfiguration)
+        .onStartLogin { isLoginShow = true }
     }
 }
