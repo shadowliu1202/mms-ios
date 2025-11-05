@@ -52,7 +52,7 @@ private struct LoginFlow: View {
 
             case let .otpVerification(identity):
                 OtpLoginVerificationView(
-                    mobile: identity,
+                    identity: identity,
                     onBack: { withAnimation(.easeInOut) { currentScreen = .otpLogin }},
                     onClose: { onDismiss() },
                     onFailed: { currentScreen = .verificationFailed }

@@ -8030,6 +8030,9 @@
     "Exclude +63 or 0 (e.g., 9876543210), this field is required." : {
 
     },
+    "Failed to send Verification Code" : {
+
+    },
     "First name" : {
 
     },
@@ -8386,6 +8389,9 @@
 
     },
     "The verification code is incorrect!" : {
+
+    },
+    "This Email has reached the Sending Limit. Please try again at 08:00 the next day." : {
 
     },
     "This field is required." : {

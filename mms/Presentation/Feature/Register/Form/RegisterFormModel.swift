@@ -29,11 +29,11 @@ class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
     @ObservationIgnored @Injected(\.brandConfiguration) private var brandConfiguration
 
     private(set) var otpStatus: OtpStatus? = nil
-    
+
     func initalize() {
-        otpStatus = .init(isSmsActive: true, isMailActive: true) //TODO: Fetch Api
+        otpStatus = .init(isSmsActive: true, isMailActive: true) // TODO: Fetch Api
     }
-    
+
     var firstName: String?
     var firstNameVerification: NameVerification? {
         guard let firstName else { return nil }
@@ -114,29 +114,33 @@ class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
     func submit(firstName: String, lastName: String, password: String, mobile: String) {
         asyncScheduler.create { [unowned self] in
             do {
-                let status = try await registerAdapter.register(
+                try await registerAdapter.register(
                     account: .init(
                         username: .init(firstName: firstName, lastName: lastName),
                         type: .Phone(phone: mobile, locale: brandConfiguration.defaultLocale)
                     ),
                     password: .init(value: password)
                 )
-
-                switch status {
-                case .success:
-                    publisher = .event(.proceedOtpVerification)
-
-                case .playerAlreadyExist:
-                    publisher = .event(.accountHasBeenCreated)
-
-                case .otpUnderMaintenance:
-                    publisher = .event(.underMaintenance)
-
-                case .overOtpDailyLimit:
-                    publisher = .event(.overDailyLimit)
-
-                case .playerRegisterBlock:
-                    publisher = .event(.frequentRequest)
+            } catch let nsError as NSError {
+                switch nsError.kotlinException {
+                case let exception as RegistrationException:
+                    switch onEnum(of: exception) {
+                    case .duplicatedAccountException:
+                        publisher = .event(.accountHasBeenCreated)
+                    case .temporaryForbiddenException:
+                        publisher = .event(.frequentRequest)
+                    case .unsupportedAccountTypeException:
+                        break
+                    }
+                case let exception as OtpRequestException:
+                    switch onEnum(of: exception) {
+                    case .serviceUnavailableException:
+                        publisher = .event(.underMaintenance)
+                    case .exceedLimitException:
+                        publisher = .event(.overDailyLimit)
+                    }
+                default:
+                    publisher = .error(nsError)
                 }
             } catch {
                 publisher = .error(error)

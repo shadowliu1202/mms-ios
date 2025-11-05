@@ -5,24 +5,55 @@ struct ForgetPasswordVerificationView: View {
     @Environment(\.showToast) var showToast
     @Environment(\.handleError) var handleError
 
-    @State private var model = ForgetPasswordVerificationModel()
+    @State private var model: ForgetPasswordVerificationModel
     @State private var showIncorrectOtpHint = false
+    @State private var showEmailLimitReached: Bool = false
+    @State private var showMobileLimitReached: Bool = false
+    @State private var showServiceUnavailableAlert: Bool = false
     @State private var nextOtpAvailableTime: Date = .init().addingTimeInterval(BrandConfiguration.OTP_RESENT_INTERVAL_SECONDS)
-    
-    let mobile: String
+
+    let identity: String
     let onClose: () -> Void
     let onFailed: () -> Void
     let onVerified: () -> Void
 
+    init(
+        identity: String,
+        onClose: @escaping () -> Void,
+        onFailed: @escaping () -> Void,
+        onVerified: @escaping () -> Void
+    ) {
+        self.model = .init(identity: identity)
+        self.identity = identity
+        self.onClose = onClose
+        self.onFailed = onFailed
+        self.onVerified = onVerified
+    }
+
     var body: some View {
         ForgetPasswordVerificationContent(
             showIncorrectOtpHint: $showIncorrectOtpHint,
-            mobile: mobile,
+            mobile: identity,
             nextOtpAvailableTime: nextOtpAvailableTime,
             onClose: { onClose() },
             onResendOtp: { model.resendOtp() },
             onVerify: { model.verifyOtp($0) }
         )
+        .alert("Service Unavailable", isPresented: $showServiceUnavailableAlert) {
+            Button("Confirm") {}
+        } message: {
+            Text("The service is currently unavailable. Please try again later.")
+        }
+        .alert("Notice", isPresented: $showEmailLimitReached) {
+            Button("OK") {}
+        } message: {
+            Text("This Email has reached the Sending Limit. Please try again at 08:00 the next day.")
+        }
+        .alert("Notice", isPresented: $showMobileLimitReached) {
+            Button("OK") {}
+        } message: {
+            Text("This Mobile Number has reached the Sending Limit. Please try again at 08:00 the next day.")
+        }
         .onConsume(model, handleError) { event in
             switch event {
             case .resent:
@@ -33,6 +64,14 @@ struct ForgetPasswordVerificationView: View {
                 onFailed()
             case .incorrect:
                 showIncorrectOtpHint = true
+            case .resendLimitExceeded:
+                showToast(.init(text: "Failed to send Verification Code"))
+            case .emailDailyResendLimitExceeded:
+                showEmailLimitReached = true
+            case .mobileDailyResendLimitExceeded:
+                showMobileLimitReached = true
+            case .underMaintenance:
+                showServiceUnavailableAlert = true
             }
         }
     }
@@ -47,7 +86,7 @@ private struct ForgetPasswordVerificationContent: View {
         Date().remainingMinutesSeconds(to: Date().addingTimeInterval(BrandConfiguration.OTP_RESENT_INTERVAL_SECONDS))
 
     @State private var resendEnabled: Bool = false
-    
+
     @State private var otp: String? = nil
     @Binding var showIncorrectOtpHint: Bool
 
@@ -129,9 +168,9 @@ private struct ForgetPasswordVerificationContent: View {
             }
         })
     }
-    
+
     private var otpVerification: Bool { otp?.count == 6 && otp?.allSatisfy(\.isNumber) == true }
-    
+
     private func updateCountDown() {
         resendDisplayTime = Date().remainingMinutesSeconds(to: nextOtpAvailableTime)
         resendEnabled = Date() > nextOtpAvailableTime

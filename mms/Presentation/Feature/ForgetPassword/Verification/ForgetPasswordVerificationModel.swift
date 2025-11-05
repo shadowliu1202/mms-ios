@@ -1,28 +1,56 @@
 import Factory
 import Foundation
+import shared
 
 @Observable
 class ForgetPasswordVerificationModel: EventPublisher<ForgetPasswordVerificationModel.Event> {
     enum Event {
-        case resent, incorrect, verified, failed
+        case resent,
+             resendLimitExceeded,
+             emailDailyResendLimitExceeded,
+             mobileDailyResendLimitExceeded,
+             underMaintenance,
+             verified,
+             incorrect,
+             failed
     }
 
     @ObservationIgnored @Injected(\.asyncScheduler) private var asyncScheduler
     @ObservationIgnored @Injected(\.resetPasswordAdapter) private var resetPasswordAdapter
 
+    private let identity: String
+
+    init(identity: String) {
+        self.identity = identity
+    }
+    
     func resendOtp() {
         asyncScheduler.create { [unowned self] in
             do {
-                switch try await resetPasswordAdapter.resendOtp() {
-                case .success:
-                    publisher = .event(.resent)
-                case .overOtpDailyLimit:
+                try await resetPasswordAdapter.resendOtp()
+
+                publisher = .event(.resent)
+            } catch let nsError as NSError {
+                switch nsError.kotlinException {
+                case let exception as OtpResendException:
+                    switch onEnum(of: exception) {
+                    case .coolingDownException:
+                        break
+                    case .exceedSendLimitException:
+                        publisher = .event(.resendLimitExceeded)
+                    case .exceedDailyLimitException:
+                        publisher = .event(identity
+                            .allSatisfy(\.isNumber) ? .mobileDailyResendLimitExceeded : .emailDailyResendLimitExceeded)
+                    case .serviceUnavailableException:
+                        publisher = .event(.underMaintenance)
+                    }
+                case _ as FlowException:
                     publisher = .event(.failed)
-                case .generalError:
-                    publisher = .event(.failed)
+                default:
+                    publisher = .error(nsError)
                 }
             } catch {
-                publisher = .event(.failed)
+                publisher = .error(error)
             }
         }
     }
@@ -30,15 +58,24 @@ class ForgetPasswordVerificationModel: EventPublisher<ForgetPasswordVerification
     func verifyOtp(_ otp: String) {
         asyncScheduler.create { [unowned self] in
             do {
-                switch  try await resetPasswordAdapter.verifyResetOtp(otp: otp){
-                case .success:
-                    publisher = .event(.verified)
-                case .generalError:
+                try await resetPasswordAdapter.verifyResetOtp(otp: otp)
+
+                publisher = .event(.verified)
+            } catch let nsError as NSError {
+                switch nsError.kotlinException {
+                case let exception as OtpVerifyException:
+                    switch onEnum(of: exception) {
+                    case .invalidCodeException:
+                        publisher = .event(.incorrect)
+                    }
+
+                case _ as FlowException:
                     publisher = .event(.failed)
-                case .otpCheckError:
-                    publisher = .event(.incorrect)
+
+                default:
+                    publisher = .error(nsError)
                 }
-            }  catch {
+            } catch {
                 publisher = .error(error)
             }
         }

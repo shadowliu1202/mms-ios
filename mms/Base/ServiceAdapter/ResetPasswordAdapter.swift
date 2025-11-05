@@ -9,11 +9,11 @@ final class ResetPasswordAdapter {
         appService = brandModule.resetPassword()
     }
 
-    func forgetPassword(account: String) async throws -> ResetPasswordDto.ResetPasswordRequestStatus {
+    func forgetPassword(account: String) async throws {
         try await asyncFunction(for: appService.forgetPassword(account: account))
     }
 
-    func verifyResetOtp(otp: String) async throws -> ResetPasswordDto.VerifyStatus {
+    func verifyResetOtp(otp: String) async throws {
         try await asyncFunction(for: appService.verifyResetOtp(otp: otp))
     }
 
@@ -21,7 +21,7 @@ final class ResetPasswordAdapter {
         try await asyncFunction(for: appService.resetPassword(password: password))
     }
 
-    func resendOtp() async throws -> ResetPasswordDto.ResendStatus {
+    func resendOtp() async throws {
         try await asyncFunction(for: appService.resendOtp())
     }
 }

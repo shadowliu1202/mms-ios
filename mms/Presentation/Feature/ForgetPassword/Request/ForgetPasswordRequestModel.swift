@@ -1,29 +1,33 @@
-import Foundation
 import Factory
+import Foundation
+import shared
 
 @Observable
 class ForgetPasswordRequestModel: EventPublisher<ForgetPasswordRequestModel.Event> {
     enum Event {
-        case underMaintenance, reachedSendLimit, success(identity:String)
+        case underMaintenance, emailSendLimitExceeded, mobileSendLimitExceeded, success(identity: String)
     }
-    
+
     @ObservationIgnored @Injected(\.asyncScheduler) private var asyncScheduler
     @ObservationIgnored @Injected(\.resetPasswordAdapter) private var resetPasswordAdapter
-    
+
     func requestOtp(identity: String) {
         asyncScheduler.create { [unowned self] in
             do {
-                switch  try await resetPasswordAdapter.forgetPassword(account: identity){
-                    
-                case .success:
-                    publisher = .event(.success(identity: identity))
-                case .overOtpDailyLimit:
-                    publisher = .event(.reachedSendLimit)
-                case .otpMaintenance:
-                    publisher = .event(.underMaintenance)
-                case .verifyError:
-                    //TODO: REMOVE
-                    break
+                try await resetPasswordAdapter.forgetPassword(account: identity)
+
+                publisher = .event(.success(identity: identity))
+            } catch let nsError as NSError {
+                switch nsError.kotlinException {
+                case let exception as OtpRequestException:
+                    switch onEnum(of: exception) {
+                    case .serviceUnavailableException:
+                        publisher = .event(.underMaintenance)
+                    case .exceedLimitException:
+                        publisher = .event(identity.allSatisfy(\.isNumber) ? .mobileSendLimitExceeded : .emailSendLimitExceeded)
+                    }
+                default:
+                    publisher = .error(nsError)
                 }
             } catch {
                 publisher = .error(error)

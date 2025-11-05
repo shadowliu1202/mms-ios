@@ -7,6 +7,10 @@ struct VerifyOtpView: View {
     
     @State private var model = VerifyOtpModel()
     @State private var isConfirmLeavingShown: Bool = false
+    @State private var showLimitReached: Bool = false
+    @State private var showServiceUnavailableAlert: Bool = false
+    @State var showIncorrectOtpHint: Bool = false
+    @State var nextOtpAvailableTime: Date = .init().addingTimeInterval(BrandConfiguration.OTP_RESENT_INTERVAL_SECONDS)
 
     let mobile: String
     let onClose: () -> Void
@@ -17,9 +21,9 @@ struct VerifyOtpView: View {
         VerifyOtpContent(
             otp: $model.otp,
             otpVerification: model.otpVerification,
-            showIncorrectOtpHint: $model.showIncorrectOtpHint,
+            showIncorrectOtpHint: $showIncorrectOtpHint,
             mobile: mobile,
-            nextOtpAvailableTime: model.nextOtpAvailableTime,
+            nextOtpAvailableTime: nextOtpAvailableTime,
             onClose: { isConfirmLeavingShown = true },
             onResendOtp: { model.resendOtp() },
             onVerify: { model.verifyOtp($0) }
@@ -32,7 +36,25 @@ struct VerifyOtpView: View {
                 onVerified()
             case .failed:
                 onFailed()
+            case .resendLimitExceeded:
+                showToast(.init(text: "Failed to send Verification Code"))
+            case .dailyResendLimitExceeded:
+                showLimitReached = true
+            case .underMaintenance:
+                showServiceUnavailableAlert = true
+            case .incorrect:
+                showIncorrectOtpHint = true
             }
+        }
+        .alert("Service Unavailable", isPresented: $showServiceUnavailableAlert) {
+            Button("Confirm") {}
+        } message: {
+            Text("The service is currently unavailable. Please try again later.")
+        }
+        .alert("Notice", isPresented: $showLimitReached) {
+            Button("OK") {}
+        } message: {
+            Text("This Mobile Number has reached the Sending Limit. Please try again at 08:00 the next day.")
         }
         .confirmationDialog(
             "Confirm leaving?",

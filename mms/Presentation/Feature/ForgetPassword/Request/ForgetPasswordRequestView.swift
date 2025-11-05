@@ -18,7 +18,8 @@ struct ForgetPasswordRequestView: View {
     @Environment(\.navigator) var navigator
 
     @State private var model = ForgetPasswordRequestModel()
-    @State private var showLimitReached: Bool = false
+    @State private var showEmailLimitReached: Bool = false
+    @State private var showMobileLimitReached: Bool = false
     @State private var showServiceUnavailable: Bool = false
     @State private var verifyingIdentity: String? = nil
 
@@ -29,8 +30,10 @@ struct ForgetPasswordRequestView: View {
         )
         .onConsume(model, handleError) { event in
             switch event {
-            case .reachedSendLimit:
-                showLimitReached = true
+            case .emailSendLimitExceeded:
+                showEmailLimitReached = true
+            case .mobileSendLimitExceeded:
+                showMobileLimitReached = true
             case let .success(identity):
                 showToast(.init(text: "Verification Code Sent"))
                 verifyingIdentity = identity
@@ -40,7 +43,7 @@ struct ForgetPasswordRequestView: View {
         }
         .adaptiveSheet(isPresented: Binding(get: { verifyingIdentity != nil }, set: { _ in verifyingIdentity = nil })) {
             ForgetPasswordVerificationView(
-                mobile: verifyingIdentity!,
+                identity: verifyingIdentity!,
                 onClose: { verifyingIdentity = nil },
                 onFailed: {
                     navigator.append(
@@ -61,7 +64,12 @@ struct ForgetPasswordRequestView: View {
             .presentationDragIndicator(.hidden)
             .presentationCornerRadius(24)
         }
-        .alert("Notice", isPresented: $showLimitReached) {
+        .alert("Notice", isPresented: $showEmailLimitReached) {
+            Button("OK") {}
+        } message: {
+            Text("This Email has reached the Sending Limit. Please try again at 08:00 the next day.")
+        }
+        .alert("Notice", isPresented: $showMobileLimitReached) {
             Button("OK") {}
         } message: {
             Text("This Mobile Number has reached the Sending Limit. Please try again at 08:00 the next day.")

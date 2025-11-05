@@ -1,10 +1,17 @@
 import Factory
 import Foundation
+import shared
 
 @Observable
 class VerifyOtpModel: EventPublisher<VerifyOtpModel.Event> {
     enum Event {
-        case resent, verified, failed
+        case resent,
+             resendLimitExceeded,
+             dailyResendLimitExceeded,
+             underMaintenance,
+             verified,
+             incorrect,
+             failed
     }
 
     @ObservationIgnored @Injected(\.asyncScheduler) private var asyncScheduler
@@ -15,24 +22,34 @@ class VerifyOtpModel: EventPublisher<VerifyOtpModel.Event> {
         otp?.count == 6 && otp?.allSatisfy(\.isNumber) == true
     }
 
-    var showIncorrectOtpHint: Bool = false
-    private(set) var nextOtpAvailableTime: Date = .init().addingTimeInterval(BrandConfiguration.OTP_RESENT_INTERVAL_SECONDS)
-
     func resendOtp() {
         asyncScheduler.create { [unowned self] in
             do {
-                switch try await registerAdapter.resendRegisterOtp() {
-                case .success:
-                    nextOtpAvailableTime = .init().addingTimeInterval(BrandConfiguration.OTP_RESENT_INTERVAL_SECONDS)
-                    publisher = .event(.resent)
-                case .otpDailyLimit,
-                     .otpRetryLimit,
-                     .coolDownNotMeet,
-                     .generalError:
+                try await registerAdapter.resendRegisterOtp()
+
+                
+                publisher = .event(.resent)
+
+            } catch let nsError as NSError {
+                switch nsError.kotlinException {
+                case let exception as OtpResendException:
+                    switch onEnum(of: exception) {
+                    case .coolingDownException:
+                        break
+                    case .exceedSendLimitException:
+                        publisher = .event(.resendLimitExceeded)
+                    case .exceedDailyLimitException:
+                        publisher = .event(.dailyResendLimitExceeded)
+                    case .serviceUnavailableException:
+                        publisher = .event(.underMaintenance)
+                    }
+                case _ as FlowException:
                     publisher = .event(.failed)
+                default:
+                    publisher = .error(nsError)
                 }
             } catch {
-                publisher = .event(.failed)
+                publisher = .error(error)
             }
         }
     }
@@ -40,16 +57,23 @@ class VerifyOtpModel: EventPublisher<VerifyOtpModel.Event> {
     func verifyOtp(_ otp: String) {
         asyncScheduler.create { [unowned self] in
             do {
-                switch try await registerAdapter.verifyRegistration(otp: otp) {
-                case .success:
-                    publisher = .event(.verified)
-                case .checkError:
-                    showIncorrectOtpHint = true
-                case .retryLimit, .generalError:
+                try await registerAdapter.verifyRegistration(otp: otp)
+                publisher = .event(.verified)
+            } catch let nsError as NSError {
+                switch nsError.kotlinException {
+                case let exception as OtpVerifyException:
+                    switch onEnum(of: exception) {
+                    case .invalidCodeException:
+                        publisher = .event(.incorrect)
+                    }
+                case _ as FlowException:
                     publisher = .event(.failed)
+                    
+                default:
+                    publisher = .error(nsError)
                 }
             } catch {
-                publisher = .event(.failed)
+                publisher = .error(error)
             }
         }
     }

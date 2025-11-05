@@ -18,8 +18,19 @@ class PasswordLoginModel: EventPublisher<PasswordLoginModel.Event> {
     func login(identity: String, password: String, captcha: String?) {
         asyncScheduler.create { [unowned self] in
             do {
-                try await loginAdapter.login(account: identity, password: password, captcha: captcha)
-                publisher = .event(.success)
+                let result = try await loginAdapter.login(account: identity, password: password, captcha: captcha)
+
+                switch result {
+                case .success:
+                    publisher = .event(.success)
+                case .failure:
+                    publisher = .event(.invalidAccount)
+                case .suspended:
+                    publisher = .event(.accountForbidden)
+                case .tooManyAttempts:
+                    publisher = .event(.loginLocked)
+                }
+
             } catch {
                 publisher = .error(error)
             }

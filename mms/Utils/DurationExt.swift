@@ -24,7 +24,7 @@ extension KInstant {
 extension KLocalDate {
     func atStartOf(timeZone: TimeZone) -> Date {
         let calendar = Calendar.current
-        var components = DateComponents(
+        let components = DateComponents(
             timeZone: timeZone,
             year: Int(year),
             month: Int(monthNumber),
