@@ -158,7 +158,7 @@ private struct RegisterFormContent: View {
 
                 Spacer().height(12)
 
-                Text("Sign Up")
+                Text("common_register")
                     .themeFont(.title)
                     .bold()
 
@@ -183,7 +183,7 @@ private struct RegisterFormContent: View {
             isPresented: $isConfirmLeavingShown,
             titleVisibility: .visible
         ) {
-            Button("Leave", role: .destructive) { onPopBack() }
+            Button("common_leave", role: .destructive) { onPopBack() }
         } message: {
             Text("You will lose current page.")
         }
@@ -203,7 +203,7 @@ private struct RegisterFormContent: View {
                 onSubmit()
             }
             label: {
-                Text("Continue")
+                Text("common_continue")
                     .themeFont(.title3)
                     .bold()
                     .padding(12)
@@ -225,7 +225,7 @@ private struct RegisterFormContent: View {
                 .maxInputLength(text: $firstName, 30)
                 .textFieldStyle(
                     OutlinedTextFieldStyle(
-                        title: "First name",
+                        title: "common_first_name",
                         text: firstName,
                         hasError: firstNameVerification != nil && firstNameVerification != .valid
                     )
@@ -245,7 +245,7 @@ private struct RegisterFormContent: View {
                 .maxInputLength(text: $firstName, 30)
                 .textFieldStyle(
                     OutlinedTextFieldStyle(
-                        title: "Last name",
+                        title: "common_last_name",
                         text: lastName,
                         hasError: lastNameVerification != nil && lastNameVerification != .valid
                     )
@@ -270,7 +270,7 @@ private struct RegisterFormContent: View {
             .onSubmit { focusState = .confirmPassword }
             .textFieldStyle(
                 OutlinedTextFieldStyle(
-                    title: "Password",
+                    title: "common_password",
                     text: password ?? "",
                     hasError: passwordVerification != nil && passwordVerification != .valid,
                     trailingView: Button {
@@ -304,7 +304,7 @@ private struct RegisterFormContent: View {
             .onSubmit { focusState = .mobile }
             .textFieldStyle(
                 OutlinedTextFieldStyle(
-                    title: "Confirm Password",
+                    title: "common_password_2",
                     text: confirmPassword ?? "",
                     hasError: confirmPasswordVerification != nil && confirmPasswordVerification != .valid,
                     trailingView: Button {
@@ -326,9 +326,9 @@ private struct RegisterFormContent: View {
                     Group {
                         switch confirmPasswordVerification {
                         case .empty:
-                            Text("This field is required.")
+                            Text("common_field_must_fill")
                         case .notEqual:
-                            Text("Both Password entries are not the same.")
+                            Text("signup_password_confirm_error")
                         case .valid, nil:
                             EmptyView()
                         }
@@ -349,7 +349,7 @@ private struct RegisterFormContent: View {
                         ToolbarItemGroup(placement: .keyboard) {
                             Spacer()
 
-                            Button("Done") {
+                            Button("common_done") {
                                 focusState = nil
                             }
                         }
@@ -357,7 +357,7 @@ private struct RegisterFormContent: View {
                 }
                 .textFieldStyle(
                     OutlinedTextFieldStyle(
-                        title: "Phone Number",
+                        title: "common_phone_number",
                         placeholder: "e.g., 9876543210",
                         prefix: "+63",
                         text: mobile ?? "",
@@ -372,9 +372,9 @@ private struct RegisterFormContent: View {
                         Group {
                             switch mobileVerification {
                             case .empty:
-                                Text("Exclude +63 or 0 (e.g., 9876543210), this field is required.")
+                                Text("signup_mobile_hint_003")
                             case .formatError:
-                                Text("Exclude +63 or 0 (e.g., 9876543210)")
+                                Text("signup_mobile_hint_001")
                             case .valid, nil:
                                 EmptyView()
                             }
@@ -385,7 +385,7 @@ private struct RegisterFormContent: View {
                     }
                 )
                 .mmsPopover(isPresented: $showAccountTakenHint) {
-                    Group { Text("This Mobile has been registered.") }
+                    Group { Text("signup_signup_025") }
                         .presentationBackground(.themeColor(for: .statusWarning))
                         .foregroundStyle(.themeColor(for: .onStatusWarning))
                 }
@@ -397,9 +397,9 @@ private struct RegisterFormContent: View {
         Group {
             switch verification {
             case .empty:
-                Text("This field is required.")
+                Text("common_field_must_fill")
             case .formatError:
-                Text("Cannot contain full-width English, full/half-width blanks, numbers and symbols")
+                Text("signup_name_hint_001")
             case .valid, nil:
                 EmptyView()
             }
@@ -421,12 +421,12 @@ private struct RegisterFormContent: View {
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(alignment: .top) {
                         Text(verbatim: "\u{2022}")
-                        Text("Must be 6–12 characters long, using a combination of letters and numbers.")
+                        Text("signup_password_hint_001")
                             .lineLimit(2, reservesSpace: true)
                     }
                     HStack(alignment: .top) {
                         Text(verbatim: "\u{2022}")
-                        Text("Cannot contain the following symbols: #, $, %")
+                        Text("signup_password_hint_002")
                     }
                 }
                 .themeFont(.callout)
@@ -479,12 +479,9 @@ private struct RegisterFormContent: View {
     }
 
     private func termsOfUseClickableString() -> AttributedString {
-        var attributed =
-            try! AttributedString(
-                markdown: "I acknowledge that I am at least 21 years old, and have the right and ability to consent to the terms **Terms of Use** herein."
-            )
+        var attributed = AttributedString(localized: "signup_agreement_001")
 
-        if let range = attributed.range(of: "Terms of Use") {
+        if let range = attributed.range(of: String(localized: "signup_terms_001")) {
             attributed[range].foregroundColor = .primaryDefault
             attributed[range].link = URL(string: RegisterFormContent.termsOfUseURL)!
         }
@@ -493,9 +490,9 @@ private struct RegisterFormContent: View {
     }
 
     private func privacyPolicyClickableString() -> AttributedString {
-        var attributed = try! AttributedString(markdown: "I have read and agreed to the SportsPlus **Privacy Policy**.")
+        var attributed = AttributedString(localized: "signup_agreement_002")
 
-        if let range = attributed.range(of: "Privacy Policy") {
+        if let range = attributed.range(of: String(localized: "signup_terms_002")) {
             attributed[range].foregroundColor = .primaryDefault
             attributed[range].link = URL(string: RegisterFormContent.privacyPolicyURL)!
         }

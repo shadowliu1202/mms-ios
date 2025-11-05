@@ -117,3 +117,4 @@ Packages
 /xcuserdata/
 /xcuserdata/**/*
 **/xcuserdata/**/*
+/path/to/venv/**/*

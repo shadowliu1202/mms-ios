@@ -1723,8 +1723,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.0.29;
+				kind = exactVersion;
+				version = 0.0.37;
 			};
 		};
 		28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */ = {

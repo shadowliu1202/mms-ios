@@ -41,9 +41,9 @@ struct AgreementDeclinedScreen: View {
     }
 
     private func clickableString() -> AttributedString {
-        var attributed = AttributedString("Back to SportsPlus.")
+        var attributed = AttributedString(localized: "term_agreement_decline_1")
 
-        if let range = attributed.range(of: "SportsPlus") {
+        if let range = attributed.range(of: String(localized: "term_agreement_decline_1_highlight")) {
             attributed[range].foregroundColor = .primaryDefault
             attributed[range].font = .body.bold()
             attributed[range].link = URL(string: AgreementDeclinedScreen.agreementURL)!
