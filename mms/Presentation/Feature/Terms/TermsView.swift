@@ -43,7 +43,7 @@ struct TermsView: View {
 }
 
 private struct TitleView: View {
-    let title: String
+    let title: LocalizedStringKey
     var hasSpace: Bool = true
 
     var body: some View {
@@ -58,7 +58,7 @@ private struct TitleView: View {
 }
 
 private struct SubTitleView: View {
-    let subTitle: String
+    let subTitle: LocalizedStringKey
     var hasSpace: Bool = true
 
     var body: some View {
@@ -73,7 +73,7 @@ private struct SubTitleView: View {
 }
 
 private struct TextTermView: View {
-    let content: String
+    let content: LocalizedStringKey
     var hasSpace: Bool = true
 
     var body: some View {
@@ -88,7 +88,7 @@ private struct TextTermView: View {
 
 private struct ListTermView: View {
     let type: Term.ListType
-    let content: [String]
+    let content: [LocalizedStringKey]
     var hasSpace: Bool = true
 
     var body: some View {

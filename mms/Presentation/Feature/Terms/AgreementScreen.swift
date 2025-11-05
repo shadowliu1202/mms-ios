@@ -50,11 +50,11 @@ private struct AgreementScreen: View {
         Scaffold {
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Please read and agree the information below")
+                    Text("term_agreement_1")
                         .themeFont(.title3)
                         .bold()
                     Spacer().height(8)
-                    Text("Please read, understand and agree to abide by the terms & conditions.")
+                    Text("term_agreement_2")
                         .themeFont(.callout)
                     Spacer().height(16)
 
@@ -64,14 +64,7 @@ private struct AgreementScreen: View {
 
                     HStack(alignment: .top) {
                         Image(isAdult ? .checkBoxChecked : .checkBoxUnchecked)
-                        Text(
-                            """
-                            “I am over 21 years of age.
-                            I am not a government official, or employee connected directly with the operation of the Government or any of its agencies, member of the Armed Forces of the Philippines, including the Army, Navy, Air Force, or the Philippine National Police.
-                            I am not a Gaming Employment License (GEL) holder.
-                            I am not included in PAGCOR's National Database of Restricted Persons. (NDRP)”
-                            """
-                        ).themeFont(.callout)
+                        Text("term_agreement_3").themeFont(.callout)
                     }
                     .onTapGesture { isAdult = !isAdult }
 
@@ -101,10 +94,7 @@ private struct AgreementScreen: View {
                     .onTapGesture { isAgreedToTerms = !isAgreedToTerms }
 
                     Spacer().height(16)
-                    Text("""
-                    Fund or credits in the account of player who is found ineligible to play shall mean forfeiture of said fund/credits in favor of the Government.
-                    You are prohibited to play in open and public places.
-                    """)
+                    Text("term_agreement_5")
                     .themeFont(.callout)
                 }
                 .padding(.horizontal, 32)
@@ -118,7 +108,7 @@ private struct AgreementScreen: View {
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(alignment: .top) {
                         Image(isAdult && isAgreedToTerms ? .checkBoxChecked : .checkBoxUnchecked)
-                        Text("I agree to all the above.").themeFont(.callout)
+                        Text("term_agreement_6").themeFont(.callout)
                     }
                     .onTapGesture {
                         let value = !(isAdult && isAgreedToTerms)
@@ -128,7 +118,7 @@ private struct AgreementScreen: View {
 
                     Spacer().height(32)
                     Button { onAgree() } label: {
-                        Text("Continue")
+                        Text("common_continue")
                             .themeFont(.title3)
                             .bold()
                             .frame(maxWidth: .infinity)
@@ -146,24 +136,24 @@ private struct AgreementScreen: View {
                 NavigationButton(imageResource: .close) { showLeaveConfirm = true }
             }
         )
-        .confirmationDialog("Confirm leaving?", isPresented: $showLeaveConfirm, titleVisibility: .visible, actions: {
-            Button("Cancel", role: .cancel) {}
-            Button("Leave", role: .destructive) { onClose() }
+        .confirmationDialog("common_confirm_leaving_title", isPresented: $showLeaveConfirm, titleVisibility: .visible, actions: {
+            Button("common_cancel", role: .cancel) {}
+            Button("common_leave", role: .destructive) { onClose() }
         }, message: {
-            Text("You will lose current page. Please read and agree to our Terms of Use and acknowledge on how to game responsibly.")
+            Text("term_agreement_confirm_leaving_description")
         })
     }
 
     private func clickableString() -> AttributedString {
-        var attributed = AttributedString("I have read and understood the TERMS OF USE and RESPONSIBLE GAMING.")
+        var attributed = AttributedString(localized: "term_agreement_4")
 
-        if let range = attributed.range(of: "TERMS OF USE") {
+        if let range = attributed.range(of: String(localized: "term_agreement_4_terms") ) {
             attributed[range].foregroundColor = .primaryDefault
             attributed[range].font = .body.bold()
             attributed[range].link = URL(string: AgreementScreen.termsOfUseURL)!
         }
 
-        if let range = attributed.range(of: "RESPONSIBLE GAMING") {
+        if let range = attributed.range(of: String(localized: "term_agreement_4_responsible")) {
             attributed[range].foregroundColor = .primaryDefault
             attributed[range].font = .body.bold()
             attributed[range].link = URL(string: AgreementScreen.responsibleGamingURL)!
