@@ -43,6 +43,14 @@ class ForgetPasswordNewPasswordModel: EventPublisher<ForgetPasswordNewPasswordMo
                 try await resetPasswordAdapter.resetPassword(password: password)
             
                 publisher = .event(.success)
+            }  catch let nsError as NSError {
+                switch nsError.kotlinException {
+                case _ as FlowException:
+                    publisher = .event(.failure)
+
+                default:
+                    publisher = .error(nsError)
+                }
             } catch {
                 publisher = .error(error)
             }

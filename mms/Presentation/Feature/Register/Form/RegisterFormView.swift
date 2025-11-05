@@ -54,6 +54,7 @@ struct RegisterFormView: View {
             onNavigateToTermsOfUse: { navigator.append(TermsOfUseScreen.Destination()) },
             onNavigateToPrivacyPolicy: { navigator.append(PrivacyPolicyScreen.Destination()) }
         )
+        .task { model.initalize() }
         .adaptiveSheet(isPresented: $isVerifyingMobile) {
             VerifyOtpView(
                 mobile: model.mobile ?? "",
@@ -83,7 +84,7 @@ struct RegisterFormView: View {
             .interactiveDismissDisabled()
         }
         .alert("Service Unavailable", isPresented: $showServiceUnavailableAlert) {
-            Button("Confirm") { dismiss() }
+            Button("Confirm") {}
         } message: {
             Text("The service is currently unavailable. Please try again later.")
         }

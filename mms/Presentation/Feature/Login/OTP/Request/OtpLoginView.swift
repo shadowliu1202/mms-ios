@@ -5,7 +5,8 @@ struct OtpLoginView: View {
     @Environment(\.handleError) var handleError
 
     @State private var model = OtpLoginModel()
-    @State private var showLimitReached: Bool = false
+    @State private var showEmailLimitReached: Bool = false
+    @State private var showMobileLimitReached: Bool = false
     @State private var showServiceUnavailable: Bool = false
 
     let onBack: () -> Void
@@ -20,8 +21,10 @@ struct OtpLoginView: View {
         )
         .onConsume(model, handleError) { event in
             switch event {
-            case .reachedSendLimit:
-                showLimitReached = true
+            case .emailSendLimitExceeded:
+                showEmailLimitReached = true
+            case .mobileSendLimitExceeded:
+                showMobileLimitReached = true
             case let .success(identity):
                 showToast(.init(text: "Verification Code Sent"))
                 navToVerification(identity)
@@ -29,7 +32,12 @@ struct OtpLoginView: View {
                 showServiceUnavailable = true
             }
         }
-        .alert("Notice", isPresented: $showLimitReached) {
+        .alert("Notice", isPresented: $showEmailLimitReached) {
+            Button("OK") {}
+        } message: {
+            Text("This Email has reached the Sending Limit. Please try again at 08:00 the next day.")
+        }
+        .alert("Notice", isPresented: $showMobileLimitReached) {
             Button("OK") {}
         } message: {
             Text("This Mobile Number has reached the Sending Limit. Please try again at 08:00 the next day.")

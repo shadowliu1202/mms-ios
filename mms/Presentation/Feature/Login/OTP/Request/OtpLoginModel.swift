@@ -5,7 +5,7 @@ import shared
 @Observable
 class OtpLoginModel: EventPublisher<OtpLoginModel.Event> {
     enum Event {
-        case underMaintenance, reachedSendLimit, success(identity: String)
+        case underMaintenance, emailSendLimitExceeded, mobileSendLimitExceeded, success(identity: String)
     }
 
     @ObservationIgnored @Injected(\.brandConfiguration) private var brandConfiguration
@@ -14,21 +14,23 @@ class OtpLoginModel: EventPublisher<OtpLoginModel.Event> {
 
     func requestOtp(identity: String) {
         asyncScheduler.create { [unowned self] in
+            let account = identity.allSatisfy(\.isNumber) ?
+                Account.Phone(phone: identity, locale: brandConfiguration.defaultLocale) : Account.Email(email: identity)
             do {
-                let result = try await loginAdapter.requestOtp(
-                    account: identity.allSatisfy(\.isNumber) ?
-                        Account.Phone(phone: identity, locale: brandConfiguration.defaultLocale) : Account.Email(email: identity)
-                )
-                
-                switch result {
-                case .success:
-                    publisher = .event(.success(identity: identity))
-                case .underMaintenance:
-                    publisher = .event(.underMaintenance)
-                case .overLimit:
-                    publisher = .event(.reachedSendLimit)
-                case .playerNotAvailable, .playerSuspended:
-                    break //TODO remove: 不應發生
+                try await loginAdapter.requestOtp(account: account)
+
+                publisher = .event(.success(identity: identity))
+            } catch let nsError as NSError {
+                switch nsError.kotlinException {
+                case let exception as OtpRequestException:
+                    switch onEnum(of: exception) {
+                    case .serviceUnavailableException:
+                        publisher = .event(.underMaintenance)
+                    case .exceedLimitException:
+                        publisher = .event(account is Account.Phone ? .mobileSendLimitExceeded : .emailSendLimitExceeded)
+                    }
+                default:
+                    publisher = .error(nsError)
                 }
             } catch {
                 publisher = .error(error)

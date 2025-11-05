@@ -22,15 +22,15 @@ class LoginAdapter {
         return createPublisher(for: appService.observeLoginStatus()).eraseToAnyPublisher()
     }
 
-    func login(account: String, password: String, captcha: String?) async throws {
+    func login(account: String, password: String, captcha: String?) async throws -> LoginDto.Result {
         try await asyncFunction(for: appService.login(account: account, password: password, captcha: captcha))
     }
 
-    func requestOtp(account: Account) async throws -> LoginDto.OtpRequestStatus {
+    func requestOtp(account: Account) async throws {
         try await asyncFunction(for: otpService.requestOtp(account: account))
     }
     
-    func resendOtp() async throws -> LoginDto.OtpResendStatus {
+    func resendOtp() async throws {
         try await asyncFunction(for: otpService.resendOtp())
     }
 
