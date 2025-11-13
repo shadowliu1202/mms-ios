@@ -14,23 +14,33 @@ final class MmsViewModel: EventPublisher<MmsViewModel.Event> {
     @ObservationIgnored @Injected(\.userDefaults) private var userDefaults
     @ObservationIgnored @Injected(\.loginStateAdapter) private var loginStateAdapter
     @ObservationIgnored @Injected(\.portalAdapter) private var portalAdapter
+    @ObservationIgnored @Injected(\.playerAdapter) private var playerAdapter
     @ObservationIgnored @Injected(\.asyncImageCookieManager) private var asyncImageCookieManager
     @ObservationIgnored @Injected(\.contextConfiguration) var contextConfiguration
 
-    var isLoggedIn = false
-    var isLoginReady = false
+    var playerIdentity: PlayerIdentity = .Guest()
+    var isLoggedIn :Bool {
+        playerIdentity is PlayerIdentity.Member
+    }
+    var isAgreementAccepted = true
+    var balance: AccountCurrency? = nil
 
     @ObservationIgnored @AppStorage("forceChinese") private(set) var isForceChinese: Bool = false
     private var cancellables = Set<AnyCancellable>()
 
     override init() {
         super.init()
-        Task { @MainActor in
-            isLoginReady = try await loginStateAdapter.isLogin()
-        }
         loginStateAdapter.observeLogin()
-            .sink { [weak self] isLoggedIn in
-                self?.isLoggedIn = isLoggedIn
+            .sink { [unowned self] identity in
+                playerIdentity = identity
+                
+                switch onEnum(of: identity) {
+                case .guest:
+                    balance = nil
+                case let .member(it):
+                    isAgreementAccepted = it.session.isConfirmTerm
+                    updateBalance()
+                }
             }
             .store(in: &cancellables)
     }
@@ -38,10 +48,9 @@ final class MmsViewModel: EventPublisher<MmsViewModel.Event> {
     var isAutoUpdateEnabled: Bool {
         uiConfiguration.enableAutoUpdate
     }
-
-    func login(playerLocale: SupportLocale) {
-        userDefaults.set(playerLocale.cultureCode, forKey: UserDefaults.playerLocale)
-        isLoginReady = true
+    
+    func updateBalance() {
+        Task { balance = try await playerAdapter.getBalance().balance }
     }
 
     func logout() {
@@ -49,7 +58,6 @@ final class MmsViewModel: EventPublisher<MmsViewModel.Event> {
             do {
                 asyncImageCookieManager.clearCookies()
                 try await loginStateAdapter.logout()
-                isLoginReady = false // should put in Task to trigger animation
             } catch {
                 print("\(error)")
             }

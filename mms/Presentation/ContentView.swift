@@ -22,6 +22,7 @@ struct ContentView: View {
             selectedNavigationItem: $selectedNavigationItem,
             path: $path
         )
+        .environment(\.balance, mmsViewModel.balance)
         .bindCustomerServiceManager()
         .bindOutOfServiceManager()
         .onShowToast { item in

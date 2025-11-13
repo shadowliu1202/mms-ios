@@ -7,17 +7,20 @@ import shared
 class LoginStateAdapter {
     private let appService: LoginStateAppService
     init(brandModule: BrandModule) {
-        self.appService = brandModule.loginState()
+        appService = brandModule.loginState()
+    }
+
+    func confirmTerms() async throws {
+        try await asyncFunction(for: appService.confirmTerms())
     }
 
     func isLogin() async throws -> Bool {
-        return try await createPublisher(for: appService.isLogin()).firstOrThrow().boolValue
+        try await createPublisher(for: appService.isLogin()).firstOrThrow() is PlayerIdentity.Member
     }
 
-    func observeLogin() -> AnyPublisher<Bool, Never> {
-        return createPublisher(for: appService.isLogin())
+    func observeLogin() -> AnyPublisher<PlayerIdentity, Never> {
+        createPublisher(for: appService.isLogin())
             .assertNoFailure()
-            .map { data in data.boolValue }
             .eraseToAnyPublisher()
     }
 

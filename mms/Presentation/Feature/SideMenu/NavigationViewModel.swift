@@ -1,3 +1,4 @@
+import Combine
 import Factory
 import shared
 import SwiftUI
@@ -14,12 +15,13 @@ class NavigationViewModel: EventPublisher<NavigationViewModel.Event> {
     @ObservationIgnored @Injected(\.contextConfiguration) private var contextConfiguration
     @ObservationIgnored @Injected(\.playerAdapter) private var playerAdapter
     @ObservationIgnored @Injected(\.portalAdapter) private var portalAdapter
+    @ObservationIgnored @Injected(\.loginStateAdapter) private var loginStateAdapter
+    private var cancellables = Set<AnyCancellable>()
 
     var state: State = .init()
 
     struct State {
-        var playerBalance: AccountCurrency = .zero
-        var playerInfo: PlayerInfo? = nil
+        var playerInfo: MemberProfile? = nil
         var portalStatus: Portal.Maintenance? = nil
         var isProcessing: Bool = false
 
@@ -28,7 +30,7 @@ class NavigationViewModel: EventPublisher<NavigationViewModel.Event> {
             switch onEnum(of: status) {
             case .allPortal:
                 return .all
-            case .product(let status):
+            case let .product(status):
                 guard let maintainUntil = status.getMaintenanceTime(productType: type) else { return .available }
                 return .until(time: maintainUntil)
             }
@@ -38,24 +40,22 @@ class NavigationViewModel: EventPublisher<NavigationViewModel.Event> {
     override init() {
         super.init()
         refreshMenu()
+        loginStateAdapter.observeLogin()
+            .sink { [weak self] identity in
+                self?.state.playerInfo = if let identity = identity as? PlayerIdentity.Member { identity.profile } else { nil }
+            }
+            .store(in: &cancellables)
     }
 
     func refreshMenu() {
         Task { @MainActor in
             do {
                 async let playerBalance = playerAdapter.getBalance().balance
-                async let playerInfo = playerAdapter.getInformation()
                 async let portal = portalAdapter.getPortalStatus()
-                await state = try .init(playerBalance: playerBalance, playerInfo: playerInfo, portalStatus: portal)
+                await state = try .init(portalStatus: portal)
             } catch {
                 publisher = .error(error)
             }
-        }
-    }
-
-    func refreshPlayerBalance() {
-        Task {
-            state.playerBalance = try await playerAdapter.getBalance().balance
         }
     }
 }

@@ -51,6 +51,13 @@ private struct SideDrawerModifier: ViewModifier {
                         },
                         onLogout: {
                             vm.logout()
+
+                            selectedNavigationItem = .home
+                            var transaction = Transaction(animation: .none)
+                            transaction.disablesAnimations = true
+                            withTransaction(transaction) {
+                                path.removeLast(path.count)
+                            }
                         }
                     )
                 }

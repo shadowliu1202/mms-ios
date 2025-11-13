@@ -23,23 +23,16 @@
     "%@" : {
 
     },
-    "%@ %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$@"
-          }
-        }
-      }
-    },
-    "%@ •••••••" : {
-
-    },
     "%d条纪录" : {
 
     },
     "|" : {
+
+    },
+    "₱" : {
+
+    },
+    "Account" : {
 
     },
     "ArcadeScreen2" : {
@@ -1682,6 +1675,7 @@
       }
     },
     "common_customerservice" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -2819,6 +2813,7 @@
       }
     },
     "common_hide" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -3485,6 +3480,7 @@
       }
     },
     "common_level_2 %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -3529,6 +3525,7 @@
       }
     },
     "common_logout" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -4375,7 +4372,6 @@
       }
     },
     "common_notification" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -5543,7 +5539,6 @@
       }
     },
     "common_processing" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -5566,7 +5561,6 @@
       }
     },
     "common_promotion" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6395,6 +6389,7 @@
       }
     },
     "common_show" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8115,6 +8110,9 @@
     "customerservice_stop_call_title" : {
 
     },
+    "DepositView" : {
+
+    },
     "e.g., 9876543210" : {
 
     },
@@ -8127,23 +8125,10 @@
     "Forget Password" : {
 
     },
-    "home2" : {
-
-    },
-    "Home2Route" : {
-
-    },
-    "Home2Screen View" : {
-
-    },
-    "HomeView or Default Product or Product" : {
-
-    },
     "Incorrect Username or Password." : {
 
     },
     "kyc_action_required_content" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8166,7 +8151,6 @@
       }
     },
     "kyc_form_action_required" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8189,7 +8173,6 @@
       }
     },
     "kyc_form_identity_verification" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8212,7 +8195,6 @@
       }
     },
     "kyc_form_not_verified" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8235,7 +8217,6 @@
       }
     },
     "kyc_form_not_verified_content" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8258,7 +8239,6 @@
       }
     },
     "kyc_form_processing_content_1" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8281,7 +8261,6 @@
       }
     },
     "kyc_form_processing_content_2" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8327,7 +8306,6 @@
       }
     },
     "kyc_form_verified" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8350,7 +8328,6 @@
       }
     },
     "kyc_form_verified_content" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8745,6 +8722,12 @@
         }
       }
     },
+    "Logout" : {
+
+    },
+    "LV2" : {
+
+    },
     "Mobile number exclude +63 or 0 (e.g., 9876543210), this field is required." : {
 
     },
@@ -8758,6 +8741,9 @@
 
     },
     "Notice" : {
+
+    },
+    "NotificationView" : {
 
     },
     "NumberGameScreen" : {
@@ -8805,6 +8791,12 @@
     "product_top_search" : {
 
     },
+    "Promotion" : {
+
+    },
+    "PromotionView" : {
+
+    },
     "root" : {
 
     },
@@ -8815,6 +8807,9 @@
 
     },
     "Security Verification Failed" : {
+
+    },
+    "Service Center" : {
 
     },
     "Service Unavailable" : {
@@ -12732,6 +12727,15 @@
 
     },
     "This Mobile Number has reached the Sending Limit. Please try again at 08:00 the next day." : {
+
+    },
+    "TODO" : {
+
+    },
+    "TODO: Verified Content" : {
+
+    },
+    "Transaction" : {
 
     },
     "Unable to read the code? Request New Verification Code" : {

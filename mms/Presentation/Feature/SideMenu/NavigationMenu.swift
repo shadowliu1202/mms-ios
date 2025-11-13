@@ -23,6 +23,7 @@ struct NavigationMenu: View {
                 .transition(edgeTransition)
             }
         }
+
         .frame(maxWidth: 256, maxHeight: .infinity, alignment: .bottom)
         .animation(.easeInOut(duration: 0.2), value: isShowing)
     }
@@ -54,7 +55,6 @@ struct DrawerView: View {
             onRootChange: onRootChange,
             onNavigate: onNavigate,
             onLogout: onLogout,
-            onBalanceRefreshClicked: viewModel.refreshMenu,
             state: viewModel.state
         )
         .onChange(of: isDrawerOpen) { _, newValue in
@@ -69,121 +69,146 @@ struct DrawerContent: View {
     let onRootChange: (RootDestination) -> Void
     let onNavigate: (any Hashable) -> Void
     let onLogout: () -> Void
-    let onBalanceRefreshClicked: () -> Void
     let state: NavigationViewModel.State
 
-    @AppStorage("displayId") var displayId = ""
-    @AppStorage("gameId") var gameId = ""
-    @AppStorage("gameLevel") var gameLevel = ""
-
-    @State private var isBalanceHidden: Bool = true
-
     var body: some View {
-        VStack(alignment: .leading) {
-            HStack {
-                Image("NavigationIcon")
-                Spacer()
-                Image("Promotion")
-                Spacer().width(15)
-                Image("Notification-None")
-                Spacer().width(15)
-                Button {
-                    isDrawerOpen.toggle()
-                } label: {
-                    Image("Close")
-                }
-            }
-            .padding(.horizontal, 30)
+        ZStack(alignment: .topTrailing) {
+            ScrollView {
+                VStack(spacing: 0) {
+                    let destinations: [RootDestination] = [.sbk, .slot, .casino]
 
-            Spacer().height(29)
+                    ForEach(destinations, id: \.self) { item in
+                        menuItem(
+                            icon: item.imageResource,
+                            text: item.localizedTitle,
+                            onTap: { onRootChange(item) }
+                        )
+                    }
 
-            playerInfo().padding(.horizontal, 30)
+                    if state.playerInfo != nil {
+                        Divider()
+                            .frame(height: 1)
+                            .padding(.vertical, 8)
+                            .padding(.leading, 16)
 
-            Divider().frame(height: 2).background(.greyScaleChatWindow)
-
-            playerBalance().padding(.horizontal, 30)
-
-            Divider().frame(height: 2).background(.greyScaleChatWindow)
-
-            Grid(verticalSpacing: 12) {
-                let destinations: [RootDestination] = [.sbk, .casino, .slot, .numbergame, .p2p, .arcade]
-                let itemsPerRow = 4
-                let grouped = destinations.chunked(into: itemsPerRow)
-
-                ForEach(grouped, id: \.self) { row in
-                    GridRow {
-                        ForEach(row, id: \.self) { destination in
-                            ProductItem(
-                                isSelect: rootDestination == destination,
-                                maintainStatus: state.productStatus(type: destination.toProductType()),
-                                title: destination.localizedTitle,
-                                image: destination.imageResource
-                            ) {
-                                onRootChange(destination)
+                        menuItem(
+                            icon: .lobbyDeposit,
+                            text: "common_deposit",
+                            onTap: {
+                                onNavigate(DepositView.Destination())
                                 isDrawerOpen.toggle()
                             }
-                        }
+                        )
+
+                        menuItem(
+                            icon: .withdrawal,
+                            text: "common_withdrawal",
+                            onTap: {
+                                onNavigate(WithdrawalView.Destination())
+                                isDrawerOpen.toggle()
+                            }
+                        )
+
+                        menuItem(
+                            icon: .chatClose,
+                            text: "Transaction",
+                            onTap: {}
+                        )
+
+                        menuItem(
+                            icon: .chatClose,
+                            text: "Promotion",
+                            onTap: {
+                                onNavigate(PromotionView.Destination())
+                                isDrawerOpen.toggle()
+                            }
+                        )
+
+                        menuItem(
+                            icon: .chatClose,
+                            text: "common_notification",
+                            onTap: {
+                                onNavigate(NotificationView.Destination())
+                                isDrawerOpen.toggle()
+                            }
+                        )
+
+                        menuItem(
+                            icon: .chatClose,
+                            text: "Service Center",
+                            onTap: {
+                                onNavigate(CsMainScreen.Destination())
+                                isDrawerOpen.toggle()
+                            }
+                        )
+
+                        menuItem(
+                            icon: .chatClose,
+                            text: "Account",
+                            onTap: {}
+                        )
+
+                        Divider()
+                            .frame(height: 1)
+                            .padding(.vertical, 8)
+                            .padding(.leading, 16)
+
+                        menuItem(
+                            icon: .chatClose,
+                            text: "Logout",
+                            onTap: {
+                                onLogout()
+                                isDrawerOpen.toggle()
+                            }
+                        )
                     }
-                    .frame(maxWidth: .infinity)
                 }
             }
-            .padding(.top, 12)
-
-            Divider().frame(height: 2).background(.greyScaleChatWindow)
-
-            VStack(alignment: .leading, spacing: 20) {
-                Label("common_deposit", image: "Deposit").padding(.horizontal, 30)
-
-                Label("common_withdrawal", image: "Withdrawl").padding(.horizontal, 30)
-
-                Label("common_customerservice", image: .menuCustomerService)
-                    .padding(.horizontal, 30)
-                    .onTapGesture {
-                        onNavigate(CsMainScreen.Destination())
-                        isDrawerOpen.toggle()
-                    }
-                Button {
-                    onLogout()
-                } label: {
-                    Label("common_logout", image: "Logout").padding(.horizontal, 30)
-                }
-            }
-            .padding(.top, 12)
+            NavigationButton(imageResource: .close) { isDrawerOpen = false }
+                .padding(.vertical, 16)
+                .padding(.horizontal, 12)
         }
-        .padding(.top, 4)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(.greyScaleSidebar)
+        .background(.themeColor(for: .background))
         .gesture(
             DragGesture()
                 .onEnded { value in
-                    if value.translation.width < -50 {
+                    if value.translation.width > 50 {
                         withAnimation {
                             isDrawerOpen = false
                         }
                     }
                 }
         )
-        .onChange(of: state.playerInfo) { _, info in
-            displayId = info?.displayId ?? ""
-            gameId = info?.gameId ?? ""
-            gameLevel = String(info?.level ?? 0)
+    }
+
+    @ViewBuilder
+    func menuItem(
+        icon: ImageResource,
+        text: LocalizedStringKey,
+        onTap: (() -> Void)? = nil,
+        trailingView: () -> some View = { EmptyView() },
+    ) -> some View {
+        Button {
+            onTap?()
+        } label: {
+            Image(icon)
+                .resizable()
+                .renderingMode(.template)
+                .foregroundStyle(.themeColor(for: .primary))
+                .frame(width: 22, height: 22)
+            Text(text)
+                .themeFont(.headline)
+                .bold()
+                .foregroundStyle(.themeColor(for: .textPrimary))
+            Spacer()
         }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
     }
 }
 
 private extension RootDestination {
-    func toProductType() -> ProductType {
-        switch self {
-        case .home: fatalError()
-        case .sbk:.sbk
-        case .casino:.casino
-        case .slot:.slot
-        case .numbergame:.numberGame
-        case .arcade:.arcade
-        case .p2p:.p2P
-        }
-    }
-
     var localizedTitle: LocalizedStringKey {
         switch self {
         case .home: fatalError()
@@ -209,56 +234,6 @@ private extension RootDestination {
     }
 }
 
-extension DrawerContent {
-    @ViewBuilder
-    func playerInfo() -> some View {
-        HStack {
-            Image("Profile")
-            Spacer().width(10)
-            VStack(alignment: .leading) {
-                Text(displayId)
-                Text(gameId)
-            }
-            Spacer()
-            VStack(spacing: 1) {
-                Image("Crown")
-                Text("common_level_2 \(gameLevel)")
-                    .font(.custom("PingFang SC", size: 16))
-                    .foregroundColor(.complementaryDefault)
-            }
-        }
-    }
-
-    @ViewBuilder
-    func playerBalance() -> some View {
-        HStack(alignment: .center) {
-            Image("Note").padding(.vertical, 12)
-            Spacer().width(10)
-            if isBalanceHidden {
-                Text("\(state.playerBalance.symbol) •••••••")
-            } else {
-                Text("\(state.playerBalance.symbol) \(state.playerBalance.formatString())")
-            }
-
-            Spacer()
-            Button {
-                onBalanceRefreshClicked()
-            } label: {
-                Image("Refresh")
-            }
-
-            Spacer().width(28)
-
-            Button {
-                isBalanceHidden.toggle()
-            } label: {
-                Text(isBalanceHidden ? "common_show" : "common_hide")
-                    .frame(maxWidth: 40)
-            }
-        }
-    }
-}
-
 #Preview {
     DrawerContent(
         isDrawerOpen: .constant(true),
@@ -266,9 +241,7 @@ extension DrawerContent {
         onRootChange: { _ in },
         onNavigate: { _ in },
         onLogout: {},
-        onBalanceRefreshClicked: {},
         state: .init(
-            playerBalance: FiatFactory.shared.create(supportLocale: Vietnam.shared, amount: "999999999"),
             portalStatus: Portal.MaintenanceProduct(maintenanceUntil: [
                 .sbk: Date().addingTimeInterval(10).toInstant(),
                 .slot: Date().addingTimeInterval(1000).toInstant(),
@@ -277,5 +250,4 @@ extension DrawerContent {
         )
     )
     .environment(\.theme, .default)
-    .preferredColorScheme(.dark)
 }

@@ -1,8 +1,12 @@
+import Factory
 import Foundation
 import SwiftUICore
 
 @Observable
-class TermModel {
+class TermModel: EventPublisher<TermModel.Event> {
+    enum Event {
+        case confirmed
+    }
     static let termOfUse: [Term] = [
         .title(text: "term_tou_1"),
         .listData(
@@ -203,6 +207,19 @@ class TermModel {
         .title(text: "term_pp_10"),
         .textData(content: "term_pp_10_1"),
     ]
+
+    @ObservationIgnored @Injected(\.loginStateAdapter) private var loginStateAdapter
+
+    func confirmTerms() {
+        Task {
+            do{
+                try await loginStateAdapter.confirmTerms()
+                publisher = .event(.confirmed)
+            } catch {
+                publisher = .error(error)
+            }
+        }
+    }
 }
 
 enum Term {
