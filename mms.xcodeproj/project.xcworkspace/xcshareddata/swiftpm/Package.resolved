@@ -1,5 +1,5 @@
 {
-  "originHash" : "f8ccbe3ad7583fcef599860db5f39fb549aef562c114584a4f142b4e4ff5f505",
+  "originHash" : "13fc6142a3e5fefbe8e7fe11834bc9877ab06a6088a0ae113f47c963c3f865c3",
   "pins" : [
     {
       "identity" : "aexml",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation",
       "state" : {
-        "revision" : "318360037e7264f4450af6bdf92a83aa7485a910",
-        "version" : "0.0.37"
+        "revision" : "5b7032db3157622a58d0ce86b51c5a1e1f57ee04",
+        "version" : "0.0.41"
       }
     },
     {
@@ -125,6 +125,15 @@
       "state" : {
         "revision" : "26cc5e9ae0947092c7139ef7ba612e34646086c7",
         "version" : "0.10.1"
+      }
+    },
+    {
+      "identity" : "ssswiftuisidemenu",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mobile-simformsolutions/SSSwiftUISideMenu.git",
+      "state" : {
+        "revision" : "ff2e0908f4604076a755b16f67d9f24d0c7eb933",
+        "version" : "1.0.0"
       }
     },
     {

@@ -13,9 +13,18 @@ struct MmsNavigationStack: View {
             Group {
                 switch selectedNavigationItem {
                 case .home:
-                    if vm.isLoggedIn, vm.isLoginReady {
-                        LobbyHomeScreen(isDrawerOpen: $isDrawerOpen)
-                            .registerHome2Destination()
+                    if vm.isLoggedIn {
+                        LobbyHomeScreen(
+                            isDrawerOpen: $isDrawerOpen,
+                            onChangeRootDestination: { destination in
+                                withAnimation {
+                                    selectedNavigationItem = destination
+                                }
+                            },
+                            onNavDeposit: { path.append(DepositView.Destination()) },
+                            onNavPromotion: { path.append(PromotionView.Destination()) },
+                            onNavNotification: { path.append(NotificationView.Destination()) }
+                        )
                     } else {
                         LandingHomeScreen(
                             isDrawerOpen: $isDrawerOpen,
@@ -47,7 +56,12 @@ struct MmsNavigationStack: View {
             .forgetPasswordDestination(isDrawerOpen: $isDrawerOpen)
             .errorDestination()
             .registerCsDestinations(isDrawerOpen: $isDrawerOpen)
+            .depositDestination(isDrawerOpen: $isDrawerOpen)
+            .withdrawalDestination(isDrawerOpen: $isDrawerOpen)
+            .notificationDestination(isDrawerOpen: $isDrawerOpen)
+            .promotionDestination(isDrawerOpen: $isDrawerOpen)
         }
+        .animation(.default, value: vm.isLoggedIn)
         .loginSheet(isPresented: $isLoginShow)
         .onHandleError { error in
             showToast(.init(text: "\(error.localizedDescription)", type: .error))

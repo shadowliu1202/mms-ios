@@ -121,6 +121,8 @@ class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
                     ),
                     password: .init(value: password)
                 )
+
+                publisher = .event(.proceedOtpVerification)
             } catch let nsError as NSError {
                 switch nsError.kotlinException {
                 case let exception as RegistrationException:

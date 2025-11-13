@@ -45,6 +45,8 @@
 		28D349052E1D166200B6A0BC /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 28D349042E1D166200B6A0BC /* Lottie */; };
 		28D349082E1D166B00B6A0BC /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 28D349072E1D166B00B6A0BC /* Lottie */; };
 		28FDCA982DD31FAF00000A95 /* FactoryTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 28FDCA972DD31FAF00000A95 /* FactoryTesting */; };
+		653A11F92EC58AA500415BD4 /* SSSwiftUISideMenu in Frameworks */ = {isa = PBXBuildFile; productRef = 653A11F82EC58AA500415BD4 /* SSSwiftUISideMenu */; };
+		653A11FD2EC58ABC00415BD4 /* SSSwiftUISideMenu in Frameworks */ = {isa = PBXBuildFile; productRef = 653A11FC2EC58ABC00415BD4 /* SSSwiftUISideMenu */; };
 		656FE48B2DDD721100621DDA /* SimpleToast in Frameworks */ = {isa = PBXBuildFile; productRef = 656FE48A2DDD721100621DDA /* SimpleToast */; };
 		65F207782DE46A08007669A8 /* Cuckoo in Frameworks */ = {isa = PBXBuildFile; productRef = 65F207772DE46A08007669A8 /* Cuckoo */; };
 		65F207902DE46C9F007669A8 /* ViewInspector in Frameworks */ = {isa = PBXBuildFile; productRef = 65F2078F2DE46C9F007669A8 /* ViewInspector */; };
@@ -131,6 +133,7 @@
 				28301E082E544DC8008DC068 /* WrappingHStack in Frameworks */,
 				288A6A422E2A351500753B13 /* CocoaLumberjackSwift in Frameworks */,
 				2807A5352E14D298002A0B2B /* SimpleToast in Frameworks */,
+				653A11FD2EC58ABC00415BD4 /* SSSwiftUISideMenu in Frameworks */,
 				288A6A402E2A351500753B13 /* CocoaLumberjack in Frameworks */,
 				2807A5362E14D298002A0B2B /* KMPNativeCoroutinesAsync in Frameworks */,
 				28D349082E1D166B00B6A0BC /* Lottie in Frameworks */,
@@ -150,6 +153,7 @@
 				65F880222E376B5C00743358 /* DeviceKit in Frameworks */,
 				288A6A3D2E2A34FE00753B13 /* CocoaLumberjackSwift in Frameworks */,
 				656FE48B2DDD721100621DDA /* SimpleToast in Frameworks */,
+				653A11F92EC58AA500415BD4 /* SSSwiftUISideMenu in Frameworks */,
 				288A6A3B2E2A34FE00753B13 /* CocoaLumberjack in Frameworks */,
 				283BD5E42DCC7CF100E9D65A /* KMPNativeCoroutinesAsync in Frameworks */,
 				28D349052E1D166200B6A0BC /* Lottie in Frameworks */,
@@ -243,6 +247,7 @@
 				65F880242E376B7200743358 /* DeviceKit */,
 				28301E072E544DC8008DC068 /* WrappingHStack */,
 				2899EC772E619F9C00061707 /* Shared */,
+				653A11FC2EC58ABC00415BD4 /* SSSwiftUISideMenu */,
 			);
 			productName = mms;
 			productReference = 2807A5402E14D298002A0B2B /* mms-spplus.app */;
@@ -277,6 +282,7 @@
 				65F880212E376B5C00743358 /* DeviceKit */,
 				28301E042E544DB7008DC068 /* WrappingHStack */,
 				2899EC752E619F8000061707 /* Shared */,
+				653A11F82EC58AA500415BD4 /* SSSwiftUISideMenu */,
 			);
 			productName = mms;
 			productReference = 28865B9B2CD9B1A50016445A /* mms.app */;
@@ -374,6 +380,7 @@
 				65F880202E376B5C00743358 /* XCRemoteSwiftPackageReference "DeviceKit" */,
 				28301E032E544DB7008DC068 /* XCRemoteSwiftPackageReference "WrappingHStack" */,
 				2899EC742E619F8000061707 /* XCRemoteSwiftPackageReference "brand-foundation" */,
+				653A11F72EC58AA500415BD4 /* XCRemoteSwiftPackageReference "SSSwiftUISideMenu" */,
 			);
 			productRefGroup = 28865B9C2CD9B1A50016445A /* Products */;
 			projectDirPath = "";
@@ -1724,7 +1731,7 @@
 			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation";
 			requirement = {
 				kind = exactVersion;
-				version = 0.0.37;
+				version = 0.0.41;
 			};
 		};
 		28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */ = {
@@ -1741,6 +1748,14 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 4.5.2;
+			};
+		};
+		653A11F72EC58AA500415BD4 /* XCRemoteSwiftPackageReference "SSSwiftUISideMenu" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mobile-simformsolutions/SSSwiftUISideMenu.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
 			};
 		};
 		656FE4892DDD721100621DDA /* XCRemoteSwiftPackageReference "SimpleToast" */ = {
@@ -1887,6 +1902,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */;
 			productName = FactoryTesting;
+		};
+		653A11F82EC58AA500415BD4 /* SSSwiftUISideMenu */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 653A11F72EC58AA500415BD4 /* XCRemoteSwiftPackageReference "SSSwiftUISideMenu" */;
+			productName = SSSwiftUISideMenu;
+		};
+		653A11FC2EC58ABC00415BD4 /* SSSwiftUISideMenu */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 653A11F72EC58AA500415BD4 /* XCRemoteSwiftPackageReference "SSSwiftUISideMenu" */;
+			productName = SSSwiftUISideMenu;
 		};
 		656FE48A2DDD721100621DDA /* SimpleToast */ = {
 			isa = XCSwiftPackageProductDependency;

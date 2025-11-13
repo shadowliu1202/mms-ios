@@ -11,15 +11,24 @@ extension View {
 private struct AgreementModifier: ViewModifier {
     @AppStorage("isAgreementAccepted") private var isAgreementAccepted: Bool = false
     @State var path = NavigationPath()
+    @State var termsModel = TermModel()
+    @Environment(MmsViewModel.self) var vm
+    @Environment(\.handleError) var handleError
 
     func body(content: Content) -> some View {
         content
             .fullScreenCover(
-                isPresented: Binding(get: { !isAgreementAccepted }, set: { value in isAgreementAccepted = !value }),
+                isPresented: isPresented,
                 content: {
                     NavigationStack(path: $path) {
                         AgreementScreen(
-                            onAgree: { isAgreementAccepted = true },
+                            onAgree: {
+                                if vm.isLoggedIn {
+                                    termsModel.confirmTerms()
+                                } else {
+                                    isAgreementAccepted = true
+                                }
+                            },
                             onClose: { path.append(AgreementDeclinedScreen.Destination()) },
                             onNavToTermsOfUse: { path.append(TermsOfUseScreen.Destination()) },
                             onNavToResponsibleGaming: { path.append(ResponsibleGamingScreen.Destination()) }
@@ -30,6 +39,26 @@ private struct AgreementModifier: ViewModifier {
                     }
                 }
             )
+            .onConsume(termsModel, handleError) { event in
+                switch event {
+                case .confirmed:
+                    vm.updateBalance()
+                    vm.isAgreementAccepted = true
+                }
+            }
+    }
+
+    var isPresented: Binding<Bool> {
+        Binding(
+            get: { vm.isLoggedIn ? !vm.isAgreementAccepted : !isAgreementAccepted },
+            set: { value in
+                if vm.isLoggedIn {
+                    vm.isAgreementAccepted = !value
+                } else {
+                    isAgreementAccepted = !value
+                }
+            }
+        )
     }
 }
 
@@ -95,7 +124,7 @@ private struct AgreementScreen: View {
 
                     Spacer().height(16)
                     Text("term_agreement_5")
-                    .themeFont(.callout)
+                        .themeFont(.callout)
                 }
                 .padding(.horizontal, 32)
 
@@ -147,7 +176,7 @@ private struct AgreementScreen: View {
     private func clickableString() -> AttributedString {
         var attributed = AttributedString(localized: "term_agreement_4")
 
-        if let range = attributed.range(of: String(localized: "term_agreement_4_terms") ) {
+        if let range = attributed.range(of: String(localized: "term_agreement_4_terms")) {
             attributed[range].foregroundColor = .primaryDefault
             attributed[range].font = .body.bold()
             attributed[range].link = URL(string: AgreementScreen.termsOfUseURL)!

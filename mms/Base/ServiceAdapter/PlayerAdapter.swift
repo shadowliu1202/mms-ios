@@ -8,11 +8,7 @@ class PlayerAdapter {
         self.playerService = playerService
     }
 
-    func getBalance() async throws -> PlayerBalance {
+    func getBalance() async throws -> WalletBalance {
         try await asyncFunction(for: playerService.getBalance())
-    }
-
-    func getInformation() async throws -> PlayerInfo {
-        try await asyncFunction(for: playerService.getInformation())
     }
 }
