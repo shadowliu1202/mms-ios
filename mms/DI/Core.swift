@@ -2,6 +2,10 @@ import Factory
 import Foundation
 import shared
 
+extension UserDefaults {
+    static let scoped = UserDefaults(suiteName: "scoped.user.defaults")!
+}
+
 extension Container {
     var asyncScheduler: Factory<AsyncSchedulerFactory> {
         self { TaskAsyncSchedulerFactory() }.singleton
@@ -17,6 +21,10 @@ extension Container {
 
     var userDefaults: Factory<UserDefaults> {
         self { UserDefaults.standard }.singleton
+    }
+
+    var scopedUserDefaults: Factory<UserDefaults> {
+        self { UserDefaults.scoped }.singleton
     }
 
     var configurationService: Factory<ConfigurationService> {
@@ -43,7 +51,7 @@ extension Container {
     }
 
     var contextConfiguration: Factory<ContextConfiguration> {
-        return self { ContextConfiguration(
+        self { ContextConfiguration(
             configrationService: self.configurationService(),
             networkConfig: self.networkConfig(),
             baseConfig: self.baseConfiguration()
@@ -68,7 +76,7 @@ extension Container {
             )
         }.singleton
     }
-    
+
     @MainActor
     var toastManager: Factory<ToastManager> {
         self { @MainActor in .shared }.singleton

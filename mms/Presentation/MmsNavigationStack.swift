@@ -1,12 +1,11 @@
 import SwiftUI
 
 struct MmsNavigationStack: View {
+    @Environment(MmsViewModel.self) var vm
+    
     @Binding var isDrawerOpen: Bool
     @Binding var selectedNavigationItem: RootDestination
     @Binding var path: NavigationPath
-    @Environment(MmsViewModel.self) var vm
-    @Environment(\.showToast) var showToast
-    @State private var isLoginShow = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -60,18 +59,16 @@ struct MmsNavigationStack: View {
             .withdrawalDestination(isDrawerOpen: $isDrawerOpen)
             .notificationDestination(isDrawerOpen: $isDrawerOpen)
             .promotionDestination(isDrawerOpen: $isDrawerOpen)
+            .profileDestination()
         }
         .animation(.default, value: vm.isLoggedIn)
-        .loginSheet(isPresented: $isLoginShow)
-        .onHandleError { error in
-            showToast(.init(text: "\(error.localizedDescription)", type: .error))
-        }
-        .onChange(of: vm.isLoggedIn, initial: true) { previoudValue, isLoggedIn in
-            print("logged in changed \(isLoggedIn) \(previoudValue)")
-            if !isLoggedIn { vm.logout() }
-        }
-        .onNavigator({ path.append($0) }, { path.removeLast(path.count) }, { path.removeLast() })
-        .onConfig(config: vm.contextConfiguration)
-        .onStartLogin { isLoginShow = true }
+        .agreementCover()
+        .attachSideDrawer(
+            isDrawerOpen: $isDrawerOpen,
+            selectedNavigationItem: $selectedNavigationItem,
+            path: $path
+        )
+        .loginEntry()
+        .profileEntry()
     }
 }

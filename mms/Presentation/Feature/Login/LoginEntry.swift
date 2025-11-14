@@ -1,13 +1,22 @@
 import SwiftUI
 
 extension View {
-    func loginSheet(isPresented: Binding<Bool>) -> some View {
-        adaptiveSheet(isPresented: isPresented) {
-            LoginFlow(onDismiss: { isPresented.wrappedValue = false })
-                .interactiveDismissDisabled()
-                .presentationDragIndicator(.hidden)
-                .presentationCornerRadius(24)
-        }
+    func loginEntry() -> some View {
+        modifier(LoginEntryModifier())
+    }
+}
+
+private struct LoginEntryModifier: ViewModifier {
+    @State private var isLoginShow = false
+    func body(content: Content) -> some View {
+        content
+            .onStartLogin { isLoginShow = true }
+            .adaptiveSheet(isPresented: $isLoginShow) {
+                LoginFlow(onDismiss: { isLoginShow = false })
+                    .interactiveDismissDisabled()
+                    .presentationDragIndicator(.hidden)
+                    .presentationCornerRadius(24)
+            }
     }
 }
 

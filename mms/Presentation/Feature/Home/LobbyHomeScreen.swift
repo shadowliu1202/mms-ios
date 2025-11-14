@@ -4,6 +4,7 @@ import SwiftUI
 struct LobbyHomeScreen: View {
     @Binding var isDrawerOpen: Bool
     @Environment(\.navigator) var navigator
+    @Environment(\.enterProfile) var enterProfile
     @Environment(MmsViewModel.self) var vm
     let onChangeRootDestination: (RootDestination) -> Void
     let onNavDeposit: () -> Void
@@ -14,6 +15,7 @@ struct LobbyHomeScreen: View {
         LobbyHomeContent(
             isDrawerOpen: $isDrawerOpen,
             kycStatus: (vm.playerIdentity as? PlayerIdentity.Member)?.profile.kycStatus,
+            onNavKyc: { enterProfile(.kyc) },
             onNavSportsbook: { onChangeRootDestination(.sbk) },
             onNavSlot: { onChangeRootDestination(.slot) },
             onNavCasino: { onChangeRootDestination(.casino) },
@@ -27,6 +29,7 @@ struct LobbyHomeScreen: View {
 private struct LobbyHomeContent: View {
     @Binding var isDrawerOpen: Bool
     let kycStatus: KycStatus?
+    let onNavKyc: () -> Void
     let onNavSportsbook: () -> Void
     let onNavSlot: () -> Void
     let onNavCasino: () -> Void
@@ -39,6 +42,7 @@ private struct LobbyHomeContent: View {
             VStack(spacing: 16) {
                 if let kycStatus, kycStatus != .verified {
                     KycStatusView(status: kycStatus)
+                        .onTapGesture { onNavKyc() }
                 }
 
                 productView(.lobbySportsbook) { onNavSportsbook() }
@@ -156,6 +160,7 @@ private struct LobbyHomeContent: View {
     LobbyHomeContent(
         isDrawerOpen: .constant(false),
         kycStatus: .pending,
+        onNavKyc: {},
         onNavSportsbook: {},
         onNavSlot: {},
         onNavCasino: {},
@@ -170,6 +175,7 @@ private struct LobbyHomeContent: View {
     LobbyHomeContent(
         isDrawerOpen: .constant(false),
         kycStatus: .verified,
+        onNavKyc: {},
         onNavSportsbook: {},
         onNavSlot: {},
         onNavCasino: {},
