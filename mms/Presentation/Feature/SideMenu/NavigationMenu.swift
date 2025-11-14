@@ -40,6 +40,7 @@ enum RootDestination: Int, CaseIterable {
 }
 
 struct DrawerView: View {
+    @Environment(\.enterProfile) var enterProfile
     @Binding var isDrawerOpen: Bool
     var rootDestination: RootDestination
     let onRootChange: (RootDestination) -> Void
@@ -54,6 +55,7 @@ struct DrawerView: View {
             rootDestination: rootDestination,
             onRootChange: onRootChange,
             onNavigate: onNavigate,
+            onEnterProfile: { enterProfile() },
             onLogout: onLogout,
             state: viewModel.state
         )
@@ -68,6 +70,7 @@ struct DrawerContent: View {
     var rootDestination: RootDestination
     let onRootChange: (RootDestination) -> Void
     let onNavigate: (any Hashable) -> Void
+    let onEnterProfile: () -> Void
     let onLogout: () -> Void
     let state: NavigationViewModel.State
 
@@ -145,7 +148,10 @@ struct DrawerContent: View {
                         menuItem(
                             icon: .chatClose,
                             text: "Account",
-                            onTap: {}
+                            onTap: {
+                                onEnterProfile()
+                                isDrawerOpen.toggle()
+                            }
                         )
 
                         Divider()
@@ -240,6 +246,7 @@ private extension RootDestination {
         rootDestination: .casino,
         onRootChange: { _ in },
         onNavigate: { _ in },
+        onEnterProfile: {},
         onLogout: {},
         state: .init(
             portalStatus: Portal.MaintenanceProduct(maintenanceUntil: [

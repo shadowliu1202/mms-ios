@@ -16,15 +16,28 @@ struct ContentView: View {
             selectedNavigationItem: $selectedNavigationItem,
             path: $path
         )
-        .agreementCover()
-        .attachSideDrawer(
-            isDrawerOpen: $isDrawerOpen,
-            selectedNavigationItem: $selectedNavigationItem,
-            path: $path
-        )
         .environment(\.balance, mmsViewModel.balance)
         .bindCustomerServiceManager()
         .bindOutOfServiceManager()
+        .onChange(of: mmsViewModel.isLoggedIn, initial: true) { previoudValue, isLoggedIn in
+            if !isLoggedIn { mmsViewModel.logout() }
+        }
+        .onHandleError { error in
+            toastManager.show(
+                position: .top(adaptForDynamicIsland: false),
+                backgroundColor: .black,
+                duration: .long,
+                closeOnGesture: true
+            ) {
+                HStack {
+                    Image(.SBK)
+                    Text(error.localizedDescription)
+                }
+                .foregroundStyle(.white)
+                .padding(16)
+            }
+        }
+        .onNavigator({ path.append($0) }, { path.removeLast(path.count) }, { path.removeLast() })
         .onShowToast { item in
             toastManager.show(
                 position: .top(adaptForDynamicIsland: false),
@@ -46,5 +59,6 @@ struct ContentView: View {
                 path.removeLast(path.count)
             }
         }
+        .onConfig(config: mmsViewModel.contextConfiguration)
     }
 }

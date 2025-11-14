@@ -15,11 +15,13 @@ struct WithdrawalView: View {
     @Environment(MmsViewModel.self) var vm
     @Binding var isDrawerOpen: Bool
     @Environment(\.backToHome) var backToHome
+    @Environment(\.enterProfile) var enterProfile
 
     var body: some View {
         WithdrawalContentView(
             isDrawerOpen: $isDrawerOpen,
             kycStatus: (vm.playerIdentity as? PlayerIdentity.Member)?.profile.kycStatus,
+            onNavKyc: { enterProfile(.kyc) },
             onBackToHome: { backToHome() }
         )
     }
@@ -28,6 +30,7 @@ struct WithdrawalView: View {
 private struct WithdrawalContentView: View {
     @Binding var isDrawerOpen: Bool
     let kycStatus: KycStatus?
+    let onNavKyc: () -> Void
     let onBackToHome: () -> Void
 
     var body: some View {
@@ -50,7 +53,8 @@ private struct WithdrawalContentView: View {
 
                 if let kycStatus, kycStatus != .verified {
                     KycStatusView(status: kycStatus)
-                }else {
+                        .onTapGesture { onNavKyc() }
+                } else {
                     Text("TODO: Verified Content")
                 }
             }
@@ -66,6 +70,7 @@ private struct WithdrawalContentView: View {
     WithdrawalContentView(
         isDrawerOpen: .constant(false),
         kycStatus: .pending,
+        onNavKyc: {},
         onBackToHome: {}
     )
     .environment(\.theme, .default)

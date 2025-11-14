@@ -48,4 +48,8 @@ extension Container {
     var casinoAdapter: Factory<CasinoAdapter> {
         self { CasinoAdapter(appService: self.brandModule().casino()) }.singleton
     }
+
+    var profileAdapter: Factory<ProfileAdapter> {
+        self { ProfileAdapter(profileService: self.brandModule().memberProfile()) }
+    }
 }
