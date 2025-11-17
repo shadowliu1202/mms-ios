@@ -15,7 +15,7 @@ struct LobbyHomeScreen: View {
         LobbyHomeContent(
             isDrawerOpen: $isDrawerOpen,
             kycStatus: (vm.playerIdentity as? PlayerIdentity.Member)?.profile.kycStatus,
-            onNavKyc: { enterProfile(.kyc) },
+            onNavKyc: { enterProfile(.init(enterSubpage: .kyc)) },
             onNavSportsbook: { onChangeRootDestination(.sbk) },
             onNavSlot: { onChangeRootDestination(.slot) },
             onNavCasino: { onChangeRootDestination(.casino) },

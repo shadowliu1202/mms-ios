@@ -55,7 +55,7 @@ struct DrawerView: View {
             rootDestination: rootDestination,
             onRootChange: onRootChange,
             onNavigate: onNavigate,
-            onEnterProfile: { enterProfile() },
+            onEnterProfile: { enterProfile(.init(animation: false)) },
             onLogout: onLogout,
             state: viewModel.state
         )
@@ -146,7 +146,7 @@ struct DrawerContent: View {
                         )
 
                         menuItem(
-                            icon: .chatClose,
+                            icon: .accountInfo,
                             text: "Account",
                             onTap: {
                                 onEnterProfile()
@@ -249,6 +249,16 @@ private extension RootDestination {
         onEnterProfile: {},
         onLogout: {},
         state: .init(
+            playerInfo: MemberProfile(
+                gameId: "",
+                displayId: "",
+                realName: "",
+                level: 1,
+                exp: Percentage(percent: 0),
+                autoUseCoupon: true,
+                contact: .init(email: "", mobile: ""),
+                kycStatus: .pending
+            ),
             portalStatus: Portal.MaintenanceProduct(maintenanceUntil: [
                 .sbk: Date().addingTimeInterval(10).toInstant(),
                 .slot: Date().addingTimeInterval(1000).toInstant(),

@@ -1,10 +1,15 @@
 import SwiftUI
 
 struct EnterProfile {
-    typealias Action = (ProfileSubpage?) -> Void
+    typealias Action = (EnterProfile.Config?) -> Void
     let action: Action
-    func callAsFunction(_ subpage: ProfileSubpage? = nil) {
-        action(subpage)
+    func callAsFunction(_ config: EnterProfile.Config = .init()) {
+        action(config)
+    }
+    
+    struct Config {
+        var animation: Bool = true
+        var enterSubpage: ProfileSubpage? = nil
     }
 }
 
@@ -24,6 +29,7 @@ extension View {
         environment(\.enterProfile, .init(action: action))
     }
 }
+
 
 enum ProfileSubpage{
     case kyc
