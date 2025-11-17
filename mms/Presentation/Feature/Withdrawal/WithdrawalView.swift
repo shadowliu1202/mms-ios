@@ -21,7 +21,7 @@ struct WithdrawalView: View {
         WithdrawalContentView(
             isDrawerOpen: $isDrawerOpen,
             kycStatus: (vm.playerIdentity as? PlayerIdentity.Member)?.profile.kycStatus,
-            onNavKyc: { enterProfile(.kyc) },
+            onNavKyc: { enterProfile(.init(enterSubpage: .kyc)) },
             onBackToHome: { backToHome() }
         )
     }

@@ -7,20 +7,21 @@ extension View {
 }
 
 private struct ProfileEntryModifier: ViewModifier {
+    private static let ProfileValidateTimeInterval: TimeInterval = 10 * 60
+
     @AppStorage("ProfileLastValidateDate", store: UserDefaults.scoped) private var lastValidateDate: Date = .distantPast
     @State private var isProfileVerificationShow = false
-    @State private var subpage: ProfileSubpage? = nil
+    @State private var config: EnterProfile.Config = .init()
     @Environment(\.navigator) private var navigator
 
     func body(content: Content) -> some View {
         content
-            .onEnterProfile { subpage in
-                self.subpage = subpage
-                if lastValidateDate < Date().addingTimeInterval(-10 * 60) {
+            .onEnterProfile { config in
+                self.config = config ?? .init()
+                if lastValidateDate < Date().addingTimeInterval(-ProfileEntryModifier.ProfileValidateTimeInterval) {
                     isProfileVerificationShow = true
                 } else {
-                    navigator.append(ProfileView.Destination())
-                    navigateSubpage()
+                    navigateProfile()
                 }
             }
             .adaptiveSheet(isPresented: $isProfileVerificationShow) {
@@ -29,8 +30,7 @@ private struct ProfileEntryModifier: ViewModifier {
                     onVerified: {
                         isProfileVerificationShow = false
                         lastValidateDate = Date()
-                        navigator.append(ProfileView.Destination())
-                        navigateSubpage()
+                        navigateProfile()
                     }
                 )
                 .interactiveDismissDisabled()
@@ -39,12 +39,18 @@ private struct ProfileEntryModifier: ViewModifier {
             }
     }
 
-    private func navigateSubpage() {
-        switch subpage {
-        case .kyc:
-            navigator.append(IdentityVerificationView.Destination())
-        case .none:
-            break
+    private func navigateProfile() {
+        var transaction = Transaction(animation: .none)
+        transaction.disablesAnimations = !config.animation
+        withTransaction(transaction) {
+            navigator.popToRoot()
+            navigator.append(ProfileView.Destination())
+            switch config.enterSubpage {
+            case .kyc:
+                navigator.append(IdentityVerificationView.Destination())
+            case .none:
+                break
+            }
         }
     }
 }

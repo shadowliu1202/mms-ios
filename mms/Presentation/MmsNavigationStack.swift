@@ -2,7 +2,7 @@ import SwiftUI
 
 struct MmsNavigationStack: View {
     @Environment(MmsViewModel.self) var vm
-    
+
     @Binding var isDrawerOpen: Bool
     @Binding var selectedNavigationItem: RootDestination
     @Binding var path: NavigationPath
@@ -59,7 +59,7 @@ struct MmsNavigationStack: View {
             .withdrawalDestination(isDrawerOpen: $isDrawerOpen)
             .notificationDestination(isDrawerOpen: $isDrawerOpen)
             .promotionDestination(isDrawerOpen: $isDrawerOpen)
-            .profileDestination()
+            .profileDestination(isDrawerOpen: $isDrawerOpen)
         }
         .animation(.default, value: vm.isLoggedIn)
         .agreementCover()
