@@ -130,8 +130,11 @@ private struct PasswordLoginContent: View {
                 }
                 .textContentType(.password)
                 .focused($focusState, equals: .password)
-                .submitLabel(.next)
-                .onSubmit { focusState = isCaptchaShown ? .verificationCode : nil }
+                .submitLabel(isCaptchaShown ? .next : .done)
+                .onSubmit {
+                    focusState = isCaptchaShown ? .verificationCode : nil
+                    if isSubmitEnabled() { onLogin(identity, password, captcha) }
+                }
                 .textFieldStyle(
                     OutlinedTextFieldStyle(
                         title: "Password",
@@ -156,7 +159,10 @@ private struct PasswordLoginContent: View {
                         .textContentType(.oneTimeCode)
                         .focused($focusState, equals: .verificationCode)
                         .submitLabel(.done)
-                        .onSubmit { focusState = nil }
+                        .onSubmit {
+                            focusState = nil
+                            if isSubmitEnabled() { onLogin(identity, password, captcha) }
+                        }
                         .textFieldStyle(
                             OutlinedTextFieldStyle(
                                 title: "Verification Code",

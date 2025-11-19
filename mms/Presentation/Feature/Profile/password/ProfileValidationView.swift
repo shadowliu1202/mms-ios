@@ -80,6 +80,8 @@ private struct ProfileValidationContent: View {
                         )
                     }
                 }
+                .submitLabel(.done)
+                .onSubmit { if passwordVerification { onVerify(password!) } }
                 .textContentType(.password)
                 .textFieldStyle(
                     OtpTextFieldStyle(

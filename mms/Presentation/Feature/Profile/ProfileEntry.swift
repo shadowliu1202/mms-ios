@@ -16,6 +16,7 @@ private struct ProfileEntryModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            .oneClickKycEntry()
             .onEnterProfile { config in
                 self.config = config ?? .init()
                 if lastValidateDate < Date().addingTimeInterval(-ProfileEntryModifier.ProfileValidateTimeInterval) {
