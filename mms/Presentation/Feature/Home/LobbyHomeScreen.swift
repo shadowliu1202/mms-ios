@@ -4,7 +4,7 @@ import SwiftUI
 struct LobbyHomeScreen: View {
     @Binding var isDrawerOpen: Bool
     @Environment(\.navigator) var navigator
-    @Environment(\.enterProfile) var enterProfile
+    @Environment(\.enterKyc) var enterKyc
     @Environment(MmsViewModel.self) var vm
     let onChangeRootDestination: (RootDestination) -> Void
     let onNavDeposit: () -> Void
@@ -12,10 +12,11 @@ struct LobbyHomeScreen: View {
     let onNavNotification: () -> Void
 
     var body: some View {
+        let member = vm.playerIdentity as? PlayerIdentity.Member
         LobbyHomeContent(
             isDrawerOpen: $isDrawerOpen,
-            kycStatus: (vm.playerIdentity as? PlayerIdentity.Member)?.profile.kycStatus,
-            onNavKyc: { enterProfile(.init(enterSubpage: .kyc)) },
+            member: member,
+            onNavKyc: { enterKyc(member!.profile.isMerchantKycQualified) },
             onNavSportsbook: { onChangeRootDestination(.sbk) },
             onNavSlot: { onChangeRootDestination(.slot) },
             onNavCasino: { onChangeRootDestination(.casino) },
@@ -28,7 +29,7 @@ struct LobbyHomeScreen: View {
 
 private struct LobbyHomeContent: View {
     @Binding var isDrawerOpen: Bool
-    let kycStatus: KycStatus?
+    let member: PlayerIdentity.Member?
     let onNavKyc: () -> Void
     let onNavSportsbook: () -> Void
     let onNavSlot: () -> Void
@@ -40,9 +41,13 @@ private struct LobbyHomeContent: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                if let kycStatus, kycStatus != .verified {
-                    KycStatusView(status: kycStatus)
-                        .onTapGesture { onNavKyc() }
+                if let member, member.profile.kycStatus != .verified {
+                    KycStatusView(status: member.profile.kycStatus)
+                        .onTapGesture {
+                            if [KycStatus.pending, KycStatus.pendingResubmit].contains(member.profile.kycStatus) {
+                                onNavKyc()
+                            }
+                        }
                 }
 
                 productView(.lobbySportsbook) { onNavSportsbook() }
@@ -159,7 +164,20 @@ private struct LobbyHomeContent: View {
 #Preview {
     LobbyHomeContent(
         isDrawerOpen: .constant(false),
-        kycStatus: .pending,
+        member: .init(
+            profile: .init(
+                gameId: "",
+                displayId: "",
+                realName: "",
+                level: 1,
+                exp: Percentage(percent: 0),
+                autoUseCoupon: true,
+                contact: .init(email: nil, mobile: nil),
+                isMerchantKycQualified: true,
+                kycStatus: .pending
+            ),
+            session: .init(isConfirmTerm: false)
+        ),
         onNavKyc: {},
         onNavSportsbook: {},
         onNavSlot: {},
@@ -174,7 +192,20 @@ private struct LobbyHomeContent: View {
 #Preview {
     LobbyHomeContent(
         isDrawerOpen: .constant(false),
-        kycStatus: .verified,
+        member: .init(
+            profile: .init(
+                gameId: "",
+                displayId: "",
+                realName: "",
+                level: 1,
+                exp: Percentage(percent: 0),
+                autoUseCoupon: true,
+                contact: .init(email: nil, mobile: nil),
+                isMerchantKycQualified: true,
+                kycStatus: .pending
+            ),
+            session: .init(isConfirmTerm: false)
+        ),
         onNavKyc: {},
         onNavSportsbook: {},
         onNavSlot: {},

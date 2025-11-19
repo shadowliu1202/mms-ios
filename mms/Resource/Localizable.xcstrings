@@ -3361,7 +3361,6 @@
       }
     },
     "common_kindly_remind" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8212,9 +8211,6 @@
     "Forget Password" : {
 
     },
-    "IdentityVerificationView!" : {
-
-    },
     "Incorrect Username or Password." : {
 
     },
@@ -8246,6 +8242,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Action required"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "kyc_form_existing_account_notice_birthday" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birthday"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "kyc_form_existing_account_notice_content" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We have detected that you already have an existing account."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "kyc_form_existing_account_notice_name" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
           }
         },
         "vi" : {
@@ -8379,6 +8441,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The ID/s that you have uploaded has been approved.  You are now one step away to verify your account!  Please expect our account officer to get in touch with you soon.  Kindly make sure that the ID/s that you have submitted are readily available during the video call.  Thank you."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "kyc_form_processing_content_3" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do you want to use the existing information from your account for faster withdrawal transactions? "
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "kyc_form_processing_content_4" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note: SPORTSPLUS reserves the right to suspend, terminate, or revoke the Player’s membership and eligibility to use the Platform in the event of fraud, misrepresentation, or any illegal purposes."
           }
         },
         "vi" : {

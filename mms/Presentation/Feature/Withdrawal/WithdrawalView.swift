@@ -15,13 +15,14 @@ struct WithdrawalView: View {
     @Environment(MmsViewModel.self) var vm
     @Binding var isDrawerOpen: Bool
     @Environment(\.backToHome) var backToHome
-    @Environment(\.enterProfile) var enterProfile
+    @Environment(\.enterKyc) var enterKyc
 
     var body: some View {
+        let member = vm.playerIdentity as? PlayerIdentity.Member
         WithdrawalContentView(
             isDrawerOpen: $isDrawerOpen,
-            kycStatus: (vm.playerIdentity as? PlayerIdentity.Member)?.profile.kycStatus,
-            onNavKyc: { enterProfile(.init(enterSubpage: .kyc)) },
+            member: member,
+            onNavKyc: { enterKyc(member!.profile.isMerchantKycQualified) },
             onBackToHome: { backToHome() }
         )
     }
@@ -29,7 +30,7 @@ struct WithdrawalView: View {
 
 private struct WithdrawalContentView: View {
     @Binding var isDrawerOpen: Bool
-    let kycStatus: KycStatus?
+    let member: PlayerIdentity.Member?
     let onNavKyc: () -> Void
     let onBackToHome: () -> Void
 
@@ -51,9 +52,13 @@ private struct WithdrawalContentView: View {
 
                 Spacer().frame(height: 32)
 
-                if let kycStatus, kycStatus != .verified {
-                    KycStatusView(status: kycStatus)
-                        .onTapGesture { onNavKyc() }
+                if let member, member.profile.kycStatus != .verified {
+                    KycStatusView(status: member.profile.kycStatus)
+                        .onTapGesture {
+                            if [KycStatus.pending, KycStatus.pendingResubmit].contains(member.profile.kycStatus) {
+                                onNavKyc()
+                            }
+                        }
                 } else {
                     Text("TODO: Verified Content")
                 }
@@ -69,7 +74,20 @@ private struct WithdrawalContentView: View {
 #Preview {
     WithdrawalContentView(
         isDrawerOpen: .constant(false),
-        kycStatus: .pending,
+        member: .init(
+            profile: .init(
+                gameId: "",
+                displayId: "",
+                realName: "",
+                level: 1,
+                exp: Percentage(percent: 0),
+                autoUseCoupon: true,
+                contact: .init(email: nil, mobile: nil),
+                isMerchantKycQualified: true,
+                kycStatus: .pending
+            ),
+            session: .init(isConfirmTerm: false)
+        ),
         onNavKyc: {},
         onBackToHome: {}
     )

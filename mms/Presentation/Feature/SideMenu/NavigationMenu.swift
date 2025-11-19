@@ -257,6 +257,7 @@ private extension RootDestination {
                 exp: Percentage(percent: 0),
                 autoUseCoupon: true,
                 contact: .init(email: "", mobile: ""),
+                isMerchantKycQualified: true,
                 kycStatus: .pending
             ),
             portalStatus: Portal.MaintenanceProduct(maintenanceUntil: [

@@ -15,6 +15,8 @@ struct ProfileView: View {
 
     @Environment(\.backToHome) var backToHome
     @Environment(\.navigator) var navigator
+    @Environment(\.enterKyc) var enterKyc
+    @Environment(MmsViewModel.self) var mmsViewModel
     @State private var model = ProfileModel()
 
     @Binding var isDrawerOpen: Bool
@@ -24,7 +26,7 @@ struct ProfileView: View {
             isDrawerOpen: $isDrawerOpen,
             memberProfile: model.memberDetails,
             onBackToHome: { backToHome() },
-            onNavKyc: { navigator.append(IdentityVerificationView.Destination()) }
+            onNavKyc: { enterKyc((mmsViewModel.playerIdentity as! PlayerIdentity.Member).profile.isMerchantKycQualified) }
         )
         .task { await model.initialize() }
     }
@@ -56,7 +58,11 @@ private struct ProfileContent: View {
 
                 LoadingContainer(memberProfile) { memberProfile in
                     KycStatusView(status: memberProfile.kycStatus)
-                        .onTapGesture { onNavKyc() }
+                        .onTapGesture {
+                            if [KycStatus.pending, KycStatus.pendingResubmit].contains(memberProfile.kycStatus) {
+                                onNavKyc()
+                            }
+                        }
                 }
             }
             .padding(16)
