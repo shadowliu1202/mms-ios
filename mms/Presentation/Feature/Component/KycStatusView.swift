@@ -11,8 +11,10 @@ struct KycStatusView: View {
                 Text("kyc_form_identity_verification")
                     .themeFont(.title3)
                     .bold()
-                Image(.chevronRight)
-                    .renderingMode(.template)
+                if [KycStatus.pending, KycStatus.pendingResubmit].contains(status) {
+                    Image(.chevronRight)
+                        .renderingMode(.template)
+                }
                 Spacer()
             }
             VStack(alignment: .leading, spacing: 10) {

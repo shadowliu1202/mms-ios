@@ -151,7 +151,7 @@ private struct OneClickKycContent: View {
                                 .padding(12)
                                 .frame(maxWidth: .infinity)
                         }
-                        .buttonStyle(CancelButton())
+                        .buttonStyle(.borderShadow())
 
                     Button { onConfirm() }
                         label: {
@@ -182,27 +182,6 @@ private struct OneClickKycContent: View {
     }
 }
 
-private struct CancelButton: ButtonStyle {
-    @Environment(\.isEnabled) var isEnabled: Bool
-
-    var cornerRadius: CGFloat = 16
-
-    func makeBody(configuration: Self.Configuration) -> some View {
-        configuration.label
-            .foregroundStyle(.themeColor(for: .textPrimary))
-            .background(
-                RoundedRectangle(cornerRadius: cornerRadius)
-                    .fill(.white)
-                    .overlay {
-                        RoundedRectangle(cornerRadius: cornerRadius)
-                            .stroke(.themeColor(for: .border), lineWidth: 1)
-                    }
-                    .opacity(isEnabled ? 1.0 : 0.5)
-                    .shadow(color: .black.opacity(0.25), radius: 1.5, x: 0, y: 1)
-            )
-            .opacity(configuration.isPressed ? 0.8 : 1.0)
-    }
-}
 
 #Preview {
     OneClickKycContent(
