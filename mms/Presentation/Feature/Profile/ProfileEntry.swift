@@ -46,12 +46,23 @@ private struct ProfileEntryModifier: ViewModifier {
         withTransaction(transaction) {
             navigator.popToRoot()
             navigator.append(ProfileView.Destination())
-            switch config.enterSubpage {
-            case .kyc:
-                navigator.append(IdentityVerificationView.Destination())
-            case .none:
-                break
-            }
+        }
+
+        /**
+         NavigationPath with rapid succession can lead to unexpected behavior,
+         such as task modifier not executing correctly
+         **/
+        Task { @MainActor in
+            await appendSubpage()
+        }
+    }
+
+    private func appendSubpage() async {
+        switch config.enterSubpage {
+        case .kyc:
+            navigator.append(IdentityVerificationView.Destination())
+        case .none:
+            break
         }
     }
 }

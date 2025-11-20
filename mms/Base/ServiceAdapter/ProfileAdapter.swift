@@ -16,7 +16,7 @@ class ProfileAdapter {
         try await asyncFunction(for: profileService.getMemberDetails())
     }
 
-    func submitKyc(cardFrontSource: FileSource, cardBackSource: FileSource, selfieSource: FileSource) async throws {
+    func submitKyc(cardFrontSource: FileSource, cardBackSource: FileSource?, selfieSource: FileSource) async throws {
         try await asyncFunction(
             for: profileService.submitKyc(
                 cardFrontSource: cardFrontSource,

@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation",
       "state" : {
-        "revision" : "b65688ba2d2aeb49399854458723affd0f8ebaf1",
-        "version" : "0.0.43"
+        "revision" : "7dbce20d95edfcbca7631464c26d3b0e76b59a71",
+        "version" : "0.0.46"
       }
     },
     {
