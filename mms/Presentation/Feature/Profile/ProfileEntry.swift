@@ -26,7 +26,7 @@ private struct ProfileEntryModifier: ViewModifier {
                 }
             }
             .adaptiveSheet(isPresented: $isProfileVerificationShow) {
-                ProfileValidationView(
+                ProfileAuthView(
                     onClose: { isProfileVerificationShow = false },
                     onVerified: {
                         isProfileVerificationShow = false

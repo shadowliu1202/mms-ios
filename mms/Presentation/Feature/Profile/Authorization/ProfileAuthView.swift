@@ -1,9 +1,9 @@
 import SwiftUI
 
-struct ProfileValidationView: View {
+struct ProfileAuthView: View {
     @Environment(\.handleError) var handleError
     @Environment(MmsViewModel.self) var mmsViewModel
-    @State private var model = ProfileValidationModel()
+    @State private var model = ProfileAuthModel()
     @State private var showIncorrectHint: Bool = false
     @State private var showLogoutAlert: Bool = false
 
@@ -11,7 +11,7 @@ struct ProfileValidationView: View {
     let onVerified: () -> Void
 
     var body: some View {
-        ProfileValidationContent(
+        ProfileAuthContent(
             showIncorrectHint: $showIncorrectHint,
             onClose: { onClose() },
             onVerify: { password in model.verify(password: password) }
@@ -37,7 +37,7 @@ struct ProfileValidationView: View {
     }
 }
 
-private struct ProfileValidationContent: View {
+private struct ProfileAuthContent: View {
     @State private var isPasswordVisible: Bool = false
     @State private var password: String? = nil
 
@@ -121,6 +121,16 @@ private struct ProfileValidationContent: View {
                 }
 
                 Spacer().height(24)
+                
+                Button {
+                    
+                } label: {
+                    Text("Forget Password")
+                        .themeFont(.body)
+                        .bold()
+                        .foregroundStyle(.themeColor(for: .primary))
+                    
+                }
             }
             .frame(maxHeight: .infinity, alignment: .top)
             .padding(32)
@@ -137,7 +147,7 @@ private struct ProfileValidationContent: View {
 }
 
 #Preview {
-    ProfileValidationContent(
+    ProfileAuthContent(
         showIncorrectHint: .constant(false),
         onClose: {},
         onVerify: { _ in }
