@@ -2,11 +2,11 @@ import Foundation
 import KMPNativeCoroutinesAsync
 import shared
 
-final class ResetPasswordAdapter {
-    private let appService: ResetPasswordAppService
+final class ForgetPasswordAdapter {
+    private let appService: ForgetPasswordAppService
 
     init(brandModule: BrandModule) {
-        appService = brandModule.resetPassword()
+        appService = brandModule.forgetPassword()
     }
 
     func forgetPassword(account: String) async throws {
