@@ -26,7 +26,7 @@ struct OtpLoginView: View {
             case .mobileSendLimitExceeded:
                 showMobileLimitReached = true
             case let .success(identity):
-                showToast(.init(text: "Verification Code Sent"))
+                showToast(.init(text: "common_otp_send_success"))
                 navToVerification(identity)
             case .underMaintenance:
                 showServiceUnavailable = true
@@ -45,7 +45,7 @@ struct OtpLoginView: View {
         .alert("Notice", isPresented: $showServiceUnavailable) {
             Button("OK") {}
         } message: {
-            Text("The service is currently unavailable. Please try again later.")
+            Text("common_service_unavailable_try_again")
         }
     }
 }

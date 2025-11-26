@@ -1,31 +1,48 @@
 import SwiftUI
 
 extension View {
-    func resultDestination(isDrawerOpen: Binding<Bool>) -> some View {
+    func resultDestination() -> some View {
         navigationDestination(for: ResultView.Destination.self) { item in
             ResultView(
-                isDrawerOpen: isDrawerOpen,
                 title: .init(item.title),
                 message: .init(item.message),
-                image: item.image
+                image: item.image,
+                action: item.action
             )
         }
     }
 }
 
+extension ResultView.Destination: Equatable {
+    static func == (lhs: ResultView.Destination, rhs: ResultView.Destination) -> Bool {
+        lhs.image == rhs.image &&
+            lhs.title == rhs.title &&
+            lhs.message == rhs.message
+    }
+}
+
+extension ResultView.Destination: Hashable {
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(image)
+        hasher.combine(title)
+        hasher.combine(message)
+    }
+}
+
 struct ResultView: View {
-    struct Destination: Hashable {
+    struct Destination {
         let image: ImageResource
         let title: String
         let message: String
+        let action: () -> Void
     }
 
-    @Environment(\.navigator) private var navigator
-    @Binding var isDrawerOpen: Bool
+    @Environment(MmsViewModel.self) var vm
 
     let title: LocalizedStringKey
     let message: LocalizedStringKey
     let image: ImageResource
+    let action: () -> Void
 
     var body: some View {
         Scaffold {
@@ -41,7 +58,7 @@ struct ResultView: View {
                     .multilineTextAlignment(.center)
                     .themeFont(.body)
                 Spacer().height(32)
-                Button { navigator.popToRoot() } label: {
+                Button { action() } label: {
                     Text("OK")
                         .frame(maxWidth: .infinity)
                         .padding(12)
@@ -51,14 +68,14 @@ struct ResultView: View {
             .padding(.horizontal, 32)
             .frame(maxWidth: .infinity, alignment: .center)
         }
-        .menuTopBar(
-            displayLogo: true,
-            isDrawerOpen: $isDrawerOpen
+        .topBar(
+            leadingView: { NavigationButton(imageResource: .close) { action() } },
+            trailingView: { Group { if vm.isLoggedIn { MenuBalanceView() }} }
         )
     }
 }
 
 #Preview {
-    ResultView(isDrawerOpen: .constant(false), title: "title", message: "message", image: .success)
+    ResultView(title: "title", message: "message", image: .success, action: {})
         .environment(\.theme, .default)
 }

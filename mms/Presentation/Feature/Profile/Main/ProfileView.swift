@@ -6,6 +6,7 @@ extension View {
         navigationDestination(for: ProfileView.Destination.self) { _ in
             ProfileView(isDrawerOpen: isDrawerOpen)
                 .identityVerificationDestination()
+                .resetPasswordDestination()
         }
     }
 }
@@ -29,6 +30,7 @@ struct ProfileView: View {
             onNavKyc: { enterKyc((mmsViewModel.playerIdentity as! PlayerIdentity.Member).profile.isMerchantKycQualified) },
             navigateToSetUpNewEmail: {},
             navigateToVerifyOldEmail: {},
+            navigateToChangePassword: {navigator.append(ResetPasswordRequestView.Destination())}
         )
         .task { await model.initialize() }
     }
@@ -47,6 +49,7 @@ private struct ProfileContent: View {
     let onNavKyc: () -> Void
     let navigateToSetUpNewEmail: () -> Void
     let navigateToVerifyOldEmail: () -> Void
+    let navigateToChangePassword: () -> Void
 
     var body: some View {
         ScrollView {
@@ -136,7 +139,8 @@ private struct ProfileContent: View {
                             }
                         )
                         .contentShape(Rectangle())
-                        .onTapGesture {}
+                        .onTapGesture {navigateToChangePassword()}
+                        
                         Divider()
                     }
                     .padding(.horizontal, 16)
@@ -306,7 +310,8 @@ private struct ProfileContent: View {
         onBackToHome: {},
         onNavKyc: {},
         navigateToSetUpNewEmail: {},
-        navigateToVerifyOldEmail: {}
+        navigateToVerifyOldEmail: {},
+        navigateToChangePassword: {}
     )
     .environment(\.theme, .default)
 }
@@ -331,7 +336,8 @@ private struct ProfileContent: View {
         onBackToHome: {},
         onNavKyc: {},
         navigateToSetUpNewEmail: {},
-        navigateToVerifyOldEmail: {}
+        navigateToVerifyOldEmail: {},
+        navigateToChangePassword: {}
     )
     .environment(\.theme, .default)
 }

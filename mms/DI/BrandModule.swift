@@ -21,10 +21,14 @@ extension Container {
         self { RegisterAdapter(brandModule: self.brandModule()) }.cached
     }
 
-    var resetPasswordAdapter: Factory<ForgetPasswordAdapter> {
+    var forgetPasswordAdapter: Factory<ForgetPasswordAdapter> {
         self { ForgetPasswordAdapter(brandModule: self.brandModule()) }
     }
 
+    var resetPasswordAdapter: Factory<ResetPasswordAdapter> {
+        self { ResetPasswordAdapter(brandModule: self.brandModule()) }.cached
+    }
+    
     var loginAdapter: Factory<LoginAdapter> {
         self { LoginAdapter(brandModule: self.brandModule(), contextConfiguration: self.contextConfiguration()) }
     }

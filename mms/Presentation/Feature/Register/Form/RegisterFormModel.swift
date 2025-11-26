@@ -58,26 +58,6 @@ class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
         return .valid
     }
 
-    var password: String?
-    var passwordVerification: PasswordVerification? {
-        guard let password else { return nil }
-        if password.isEmpty { return .empty }
-
-        if !UserPassword.companion.verify(password: password) {
-            return .formatError
-        }
-
-        return .valid
-    }
-
-    var confirmPassword: String?
-
-    var confirmPasswordVerification: PasswordConfirmVerification? {
-        guard let confirmPassword else { return nil }
-        if confirmPassword != password { return .notEqual }
-        return .valid
-    }
-
     var mobilePrefix: String {
         "+\(MobileNumberFormatCompanion().create(locale: brandConfiguration.defaultLocale).areaCode())"
     }
@@ -97,8 +77,6 @@ class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
     var isFieldsValid: Bool {
         guard let firstNameVerification,
               let lastNameVerification,
-              let passwordVerification,
-              let confirmPasswordVerification,
               let mobileVerification
         else {
             return false
@@ -106,8 +84,6 @@ class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
 
         return firstNameVerification == .valid &&
             lastNameVerification == .valid &&
-            passwordVerification == .valid &&
-            confirmPasswordVerification == .valid &&
             mobileVerification == .valid
     }
 

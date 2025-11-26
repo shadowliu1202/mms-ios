@@ -31,13 +31,13 @@ struct VerifyOtpView: View {
         .onConsume(model, handleError) { event in
             switch event {
             case .resent:
-                showToast(.init(text: "Verification Code Sent"))
+                showToast(.init(text: "common_otp_send_success"))
             case .verified:
                 onVerified()
             case .failed:
                 onFailed()
             case .resendLimitExceeded:
-                showToast(.init(text: "Failed to send Verification Code"))
+                showToast(.init(text: "common_otp_send_fail"))
             case .dailyResendLimitExceeded:
                 showLimitReached = true
             case .underMaintenance:
@@ -46,10 +46,10 @@ struct VerifyOtpView: View {
                 showIncorrectOtpHint = true
             }
         }
-        .alert("Service Unavailable", isPresented: $showServiceUnavailableAlert) {
+        .alert("common_service_unavailable", isPresented: $showServiceUnavailableAlert) {
             Button("Confirm") {}
         } message: {
-            Text("The service is currently unavailable. Please try again later.")
+            Text("common_service_unavailable_try_again")
         }
         .alert("Notice", isPresented: $showLimitReached) {
             Button("OK") {}
@@ -57,27 +57,18 @@ struct VerifyOtpView: View {
             Text("This Mobile Number has reached the Sending Limit. Please try again at 08:00 the next day.")
         }
         .confirmationDialog(
-            "Confirm leaving?",
+            "common_confirm_leaving_title",
             isPresented: $isConfirmLeavingShown,
             titleVisibility: .visible
         ) {
-            Button("Leave", role: .destructive) { onClose() }
+            Button("common_leave", role: .destructive) { onClose() }
         } message: {
-            Text("You will lose current page.")
+            Text("common_confirm_leaving_description")
         }
     }
 }
 
 private struct VerifyOtpContent: View {
-    private static let resendOtpURL = "app://resendOtp"
-
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect().prepend(Date())
-
-    @State private var resendDisplayTime: String =
-        Date().remainingMinutesSeconds(to: Date().addingTimeInterval(BrandConfiguration.OTP_RESENT_INTERVAL_SECONDS))
-
-    @State private var resendEnabled: Bool = false
-
     @Binding var otp: String?
     let otpVerification: Bool
     @Binding var showIncorrectOtpHint: Bool
@@ -98,47 +89,16 @@ private struct VerifyOtpContent: View {
                     .bold()
                 Spacer().height(8)
 
-                Text(try! AttributedString(markdown: "Enter the verification code sent to your phone: **\(mobile)**"))
+                Text(try! AttributedString(markdown: String(localized: "accinfo_verify_content \(mobile)")))
                     .multilineTextAlignment(.center)
                     .themeFont(.body)
                 Spacer().height(24)
-                TextField(
-                    "",
-                    text: $otp ?? "",
-                    prompt: Text("Verification Code")
-                        .fontWeight(.regular)
-                        .foregroundStyle(.themeColor(for: .textTertiary))
-                )
-                .numericOnly(text: $otp)
-                .textContentType(.oneTimeCode)
-                .keyboardType(.numberPad)
-                .textFieldStyle(
-                    OtpTextFieldStyle(
-                        trailingView: Button(
-                            action: { onVerify(otp!) },
-                            label: {
-                                Text("Verify")
-                                    .themeFont(.callout)
-                                    .fontWeight(.medium)
-                                    .padding(8)
-                            }
-                        )
-                        .buttonStyle(.gradient(cornerRadius: 8))
-                        .disabled(!otpVerification)
-                    )
-                )
-                .themeFont(.headline)
-                .bold()
-                .mmsPopover(isPresented: $showIncorrectOtpHint) {
-                    Group { Text("The verification code is incorrect!") }
-                        .presentationBackground(.themeColor(for: .statusWarning))
-                        .foregroundStyle(.themeColor(for: .onStatusWarning))
-                }
+                
+                OtpTextField(otp: $otp, showIncorrectOtpHint: $showIncorrectOtpHint, onVerify: onVerify)
 
                 Spacer().height(24)
 
-                Text(resendClickableString())
-                    .themeFont(.body)
+                ResendOtpText(nextOtpAvailableTime: nextOtpAvailableTime, onResendOtp: onResendOtp)
             }
             .frame(maxHeight: .infinity, alignment: .top)
             .padding(32)
@@ -146,39 +106,8 @@ private struct VerifyOtpContent: View {
             NavigationButton(imageResource: .close) { onClose() }
                 .padding(12)
         }
-        .onReceive(timer) { _ in updateCountDown() }
-        .environment(\.openURL, OpenURLAction { url in
-            switch url.absoluteString {
-            case VerifyOtpContent.resendOtpURL:
-                onResendOtp()
-                return .handled
-            default:
-                return .systemAction
-            }
-        })
-    }
-
-    private func updateCountDown() {
-        resendDisplayTime = Date().remainingMinutesSeconds(to: nextOtpAvailableTime)
-        resendEnabled = Date() > nextOtpAvailableTime
-    }
-
-    private func resendClickableString() -> AttributedString {
-        var attributed = try! AttributedString(markdown: "After \(resendDisplayTime) **Resend Code**")
-
-        if let range = attributed.range(of: "Resend Code") {
-            attributed[range].foregroundColor = .primaryDefault.opacity(resendEnabled ? 1 : 0.3)
-
-            if resendEnabled {
-                attributed[range].link = URL(string: VerifyOtpContent.resendOtpURL)!
-            }
-        }
-
-        return attributed
     }
 }
-
-
 
 #Preview {
     VerifyOtpView(mobile: "123456789", onClose: {}, onVerified: {},onFailed: {})

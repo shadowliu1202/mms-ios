@@ -22,7 +22,7 @@ struct CasinoSettledBetScreen: View {
     let model: CasinoSettledModel
     init(date: Date) {
         self.date = date
-        self.model = .init(settledDate: date)
+        model = .init(settledDate: date)
     }
 
     @Environment(\.navigator) var navigator
@@ -41,7 +41,9 @@ struct CasinoSettledBetScreen: View {
         .topBar(
             title: "\(date.toDateString())",
             titleAlignment: .center,
-            leadingView: { Button(action: self.navigator.popBack) { Image(.arrowLeft) }}
+            leadingView: {
+                Button { navigator.popBack() } label: { Image(.arrowLeft) }
+            }
         )
     }
 }
@@ -53,7 +55,7 @@ struct ExpandableBet: Hashable, Identifiable {
     }
 
     static func == (lhs: ExpandableBet, rhs: ExpandableBet) -> Bool {
-        return lhs.summary == rhs.summary && lhs.records.state.data == rhs.records.state.data
+        lhs.summary == rhs.summary && lhs.records.state.data == rhs.records.state.data
     }
 
     let summary: PeriodSummary
@@ -77,7 +79,7 @@ private struct CasinoSettledBetScreenView: View {
     var body: some View {
         ScrollView {
             VStack {
-                ForEach(self.betRecords) { bet in
+                ForEach(betRecords) { bet in
                     ExpandableView(
                         item: {
                             SettledBetView(summary: bet.summary)
@@ -100,13 +102,13 @@ private struct SettledBetView: View {
     let summary: PeriodSummary
     var body: some View {
         HStack(alignment: .center, spacing: 11) {
-            Text(self.summary.lobbyType.lobbyName())
+            Text(summary.lobbyType.lobbyName())
                 .font(
                     Font.custom("PingFang SC", size: 14)
                         .weight(.semibold)
                 )
                 .foregroundColor(.white)
-            Text("( \(self.summary.startDate.toHourMinuteString()) ~\(self.summary.endDate.toHourMinuteString()) ) ")
+            Text("( \(summary.startDate.toHourMinuteString()) ~\(summary.endDate.toHourMinuteString()) ) ")
                 .font(Font.custom("PingFang SC", size: 14))
                 .foregroundColor(.textSecondary)
             Spacer()
@@ -118,9 +120,13 @@ private struct SettledBetView: View {
 }
 
 #Preview {
-    SettledBetView(summary: .init(lobbyType: .platinum, startDate: Date().toInstant(), endDate: Date().addingTimeInterval(60 * 60).toInstant()))
-        .environment(\.theme, .default)
-        .preferredColorScheme(.dark)
+    SettledBetView(summary: .init(
+        lobbyType: .platinum,
+        startDate: Date().toInstant(),
+        endDate: Date().addingTimeInterval(60 * 60).toInstant()
+    ))
+    .environment(\.theme, .default)
+    .preferredColorScheme(.dark)
 }
 
 private struct BetItems: View {
@@ -174,7 +180,7 @@ private struct BetItemView: View {
                     )
                     .foregroundColor(Color(red: 0.61, green: 0.61, blue: 0.61))
             }
-            if self.record.hasDetails {
+            if record.hasDetails {
                 Image("ChevronRight")
             }
         }
@@ -192,8 +198,18 @@ private struct BetItemView: View {
 }
 
 #Preview {
-    BetItemView(record: .init(identity: "test", gameName: "name", preDeduct: .zero, betId: "id", winLose: .init(_amount: AccountCurrency.zero), hasDetails: true, stakes: .zero),
-                onSelect: { _ in })
-        .environment(\.theme, .default)
-        .preferredColorScheme(.dark)
+    BetItemView(
+        record: .init(
+            identity: "test",
+            gameName: "name",
+            preDeduct: .zero,
+            betId: "id",
+            winLose: .init(_amount: AccountCurrency.zero),
+            hasDetails: true,
+            stakes: .zero
+        ),
+        onSelect: { _ in }
+    )
+    .environment(\.theme, .default)
+    .preferredColorScheme(.dark)
 }

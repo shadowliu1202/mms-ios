@@ -16,7 +16,7 @@ class ForgetPasswordVerificationModel: EventPublisher<ForgetPasswordVerification
     }
 
     @ObservationIgnored @Injected(\.asyncScheduler) private var asyncScheduler
-    @ObservationIgnored @Injected(\.resetPasswordAdapter) private var resetPasswordAdapter
+    @ObservationIgnored @Injected(\.forgetPasswordAdapter) private var forgetPasswordAdapter
 
     private let identity: String
 
@@ -27,7 +27,7 @@ class ForgetPasswordVerificationModel: EventPublisher<ForgetPasswordVerification
     func resendOtp() {
         asyncScheduler.create { [unowned self] in
             do {
-                try await resetPasswordAdapter.resendOtp()
+                try await forgetPasswordAdapter.resendOtp()
 
                 publisher = .event(.resent)
             } catch let nsError as NSError {
@@ -58,7 +58,7 @@ class ForgetPasswordVerificationModel: EventPublisher<ForgetPasswordVerification
     func verifyOtp(_ otp: String) {
         asyncScheduler.create { [unowned self] in
             do {
-                try await resetPasswordAdapter.verifyResetOtp(otp: otp)
+                try await forgetPasswordAdapter.verifyResetOtp(otp: otp)
 
                 publisher = .event(.verified)
             } catch let nsError as NSError {

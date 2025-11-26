@@ -1,11 +1,11 @@
 import SwiftUI
 
 extension View {
-    func forgetPasswordDestination(isDrawerOpen: Binding<Bool>) -> some View {
+    func forgetPasswordDestination() -> some View {
         navigationDestination(for: ForgetPasswordRequestView.Destination.self) { _ in
             ForgetPasswordRequestView()
                 .forgetPasswordNewPasswordDestination()
-                .resultDestination(isDrawerOpen: isDrawerOpen)
+                .resultDestination()
         }
     }
 }
@@ -35,7 +35,7 @@ struct ForgetPasswordRequestView: View {
             case .mobileSendLimitExceeded:
                 showMobileLimitReached = true
             case let .success(identity):
-                showToast(.init(text: "Verification Code Sent"))
+                showToast(.init(text: "common_otp_send_success"))
                 verifyingIdentity = identity
             case .underMaintenance:
                 showServiceUnavailable = true
@@ -49,8 +49,9 @@ struct ForgetPasswordRequestView: View {
                     navigator.append(
                         ResultView.Destination(
                             image: .failure,
-                            title: "Security Verification Failed",
-                            message: "Your attempt frequency is too much and you have not entered the correct information."
+                            title: "common_security_error",
+                            message: "common_warning_rapid_operation",
+                            action: { navigator.popToRoot() }
                         )
                     )
                     verifyingIdentity = nil
@@ -77,7 +78,7 @@ struct ForgetPasswordRequestView: View {
         .alert("Notice", isPresented: $showServiceUnavailable) {
             Button("OK") {}
         } message: {
-            Text("The service is currently unavailable. Please try again later.")
+            Text("common_service_unavailable_try_again")
         }
     }
 }

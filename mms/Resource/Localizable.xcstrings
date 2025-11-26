@@ -98,6 +98,28 @@
         }
       }
     },
+    "accinfo_chang_password_title" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change Password Via"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "accinfo_email_empty" : {
       "localizations" : {
         "en-US" : {
@@ -126,6 +148,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter the account password"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "accinfo_forget_password_title" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forget Password Via"
           }
         },
         "vi" : {
@@ -496,6 +540,28 @@
         }
       }
     },
+    "accinfo_security_verification" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Security Verification"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "accinfo_setup_new_email_popup" : {
       "localizations" : {
         "en-US" : {
@@ -540,12 +606,146 @@
         }
       }
     },
+    "accinfo_setup_password" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Up New Password"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "accinfo_source_of_income" : {
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Source of Income"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "accinfo_success_content" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your password has been reset. Please login again using the new password."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "accinfo_success_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset Password Successfully"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "accinfo_verify_content %@" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the verification code sent to **%@**"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "accinfo_verify_email" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verify your Email"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "accinfo_verify_phone" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verify your Phone"
           }
         },
         "vi" : {
@@ -1522,6 +1722,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confirm to Delete?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "common_confirm_leaving_description" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You will lose current page."
           }
         },
         "vi" : {
@@ -2664,6 +2886,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This Email has reached the Sending Limit. Please try again at 00:00 the next day."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "common_email_send_limit %@" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Email has reached the Sending Limit. Please try again at %@ the next day."
           }
         },
         "vi" : {
@@ -4463,6 +4707,28 @@
         }
       }
     },
+    "common_mobile_send_limit %@" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Mobile Number has reached the Sending Limit. Please try again at %@ the next day."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "common_mobileprefix" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -5058,6 +5324,28 @@
         }
       }
     },
+    "common_ok" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "common_open" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -5312,7 +5600,6 @@
       }
     },
     "common_otp_send_fail" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -5335,7 +5622,6 @@
       }
     },
     "common_otp_send_success" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6572,7 +6858,6 @@
       }
     },
     "common_security_error" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6800,6 +7085,50 @@
         }
       }
     },
+    "common_service_unavailable" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Service Unavailable"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "common_service_unavailable_try_again" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service is currently unavailable. Please try again later."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "common_setting" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -6899,6 +7228,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Settled"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "common_setup" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Up"
           }
         },
         "vi" : {
@@ -8357,7 +8708,6 @@
       }
     },
     "common_warning_rapid_operation" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8565,9 +8915,6 @@
     "Confirm" : {
 
     },
-    "Confirm leaving?" : {
-
-    },
     "Confirm Password" : {
 
     },
@@ -8638,9 +8985,6 @@
 
     },
     "e.g., 9876543210" : {
-
-    },
-    "Failed to send Verification Code" : {
 
     },
     "For security reasons, your account has been frozen. Please contact Customer Service for assistance." : {
@@ -9492,9 +9836,6 @@
         }
       }
     },
-    "Leave" : {
-
-    },
     "Loading" : {
 
     },
@@ -9749,13 +10090,7 @@
     "Security Verification" : {
 
     },
-    "Security Verification Failed" : {
-
-    },
     "Service Center" : {
-
-    },
-    "Service Unavailable" : {
 
     },
     "Set Up" : {
@@ -9921,6 +10256,7 @@
       }
     },
     "signup_password_confirm_error" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -9943,6 +10279,7 @@
       }
     },
     "signup_password_hint_001" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -9965,6 +10302,7 @@
       }
     },
     "signup_password_hint_002" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -13657,16 +13995,10 @@
     "testing" : {
 
     },
-    "The service is currently unavailable. Please try again later." : {
-
-    },
     "The verification code is incorrect!" : {
 
     },
     "This Email has reached the Sending Limit. Please try again at 08:00 the next day." : {
-
-    },
-    "This field is required." : {
 
     },
     "This Mobile Number has reached the Sending Limit. Please try again at 08:00 the next day." : {
@@ -13687,9 +14019,6 @@
     "Verification Code" : {
 
     },
-    "Verification Code Sent" : {
-
-    },
     "Verify" : {
 
     },
@@ -13703,12 +14032,6 @@
 
     },
     "You have entered the incorrect Password multiple times. You now need to enter the Verification Code to log in." : {
-
-    },
-    "You will lose current page." : {
-
-    },
-    "Your attempt frequency is too much and you have not entered the correct information." : {
 
     },
     "总投注额 %@    " : {

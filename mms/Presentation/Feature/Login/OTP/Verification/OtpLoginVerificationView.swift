@@ -40,10 +40,10 @@ struct OtpLoginVerificationView: View {
             onResendOtp: { model.resendOtp() },
             onVerify: { model.verifyOtp($0) }
         )
-        .alert("Service Unavailable", isPresented: $showServiceUnavailableAlert) {
+        .alert("common_service_unavailable", isPresented: $showServiceUnavailableAlert) {
             Button("Confirm") {}
         } message: {
-            Text("The service is currently unavailable. Please try again later.")
+            Text("common_service_unavailable_try_again")
         }
         .alert("Notice", isPresented: $showEmailLimitReached) {
             Button("OK") {}
@@ -58,7 +58,7 @@ struct OtpLoginVerificationView: View {
         .onConsume(model, handleError) { event in
             switch event {
             case .resent:
-                showToast(.init(text: "Verification Code Sent"))
+                showToast(.init(text: "common_otp_send_success"))
                 nextOtpAvailableTime = .init().addingTimeInterval(BrandConfiguration.OTP_RESENT_INTERVAL_SECONDS)
             case .verified:
                 onClose()
@@ -67,7 +67,7 @@ struct OtpLoginVerificationView: View {
             case .incorrect:
                 showIncorrectOtpHint = true
             case .resendLimitExceeded:
-                showToast(.init(text: "Failed to send Verification Code"))
+                showToast(.init(text: "common_otp_send_fail"))
             case .emailDailyResendLimitExceeded:
                 showEmailLimitReached = true
             case .mobileDailyResendLimitExceeded:
@@ -80,15 +80,7 @@ struct OtpLoginVerificationView: View {
 }
 
 private struct OtpLoginVerificationContent: View {
-    private static let resendOtpURL = "app://resendOtp"
-
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect().prepend(Date())
-
-    @State private var resendDisplayTime: String =
-        Date().remainingMinutesSeconds(to: Date().addingTimeInterval(BrandConfiguration.OTP_RESENT_INTERVAL_SECONDS))
-    @State private var resendEnabled: Bool = false
     @State private var otp: String? = nil
-
     @Binding var showIncorrectOtpHint: Bool
 
     let mobile: String
@@ -108,47 +100,16 @@ private struct OtpLoginVerificationContent: View {
                     .bold()
                 Spacer().height(8)
 
-                Text(try! AttributedString(markdown: "Enter the verification code sent to **\(mobile)**"))
+                Text(try! AttributedString(markdown: String(localized: "accinfo_verify_content \(mobile)")))
                     .multilineTextAlignment(.center)
                     .themeFont(.body)
                 Spacer().height(24)
-                TextField(
-                    "",
-                    text: $otp ?? "",
-                    prompt: Text("Verification Code")
-                        .fontWeight(.regular)
-                        .foregroundStyle(.themeColor(for: .textTertiary))
-                )
-                .numericOnly(text: $otp)
-                .textContentType(.oneTimeCode)
-                .keyboardType(.numberPad)
-                .textFieldStyle(
-                    OtpTextFieldStyle(
-                        trailingView: Button(
-                            action: { onVerify(otp!) },
-                            label: {
-                                Text("Verify")
-                                    .themeFont(.callout)
-                                    .fontWeight(.medium)
-                                    .padding(8)
-                            }
-                        )
-                        .buttonStyle(.gradient(cornerRadius: 8))
-                        .disabled(!otpVerification)
-                    )
-                )
-                .themeFont(.headline)
-                .bold()
-                .mmsPopover(isPresented: $showIncorrectOtpHint) {
-                    Group { Text("The verification code is incorrect!") }
-                        .presentationBackground(.themeColor(for: .statusWarning))
-                        .foregroundStyle(.themeColor(for: .onStatusWarning))
-                }
+                
+                OtpTextField(otp: $otp, showIncorrectOtpHint: $showIncorrectOtpHint, onVerify: onVerify)
 
                 Spacer().height(24)
 
-                Text(resendClickableString())
-                    .themeFont(.body)
+                ResendOtpText(nextOtpAvailableTime: nextOtpAvailableTime, onResendOtp: onResendOtp)
             }
             .frame(maxHeight: .infinity, alignment: .top)
             .padding(32)
@@ -160,37 +121,6 @@ private struct OtpLoginVerificationContent: View {
             }
             .padding(12)
         }
-        .onReceive(timer) { _ in updateCountDown() }
-        .environment(\.openURL, OpenURLAction { url in
-            switch url.absoluteString {
-            case OtpLoginVerificationContent.resendOtpURL:
-                onResendOtp()
-                return .handled
-            default:
-                return .systemAction
-            }
-        })
-    }
-
-    private var otpVerification: Bool { otp?.count == 6 && otp?.allSatisfy(\.isNumber) == true }
-
-    private func updateCountDown() {
-        resendDisplayTime = Date().remainingMinutesSeconds(to: nextOtpAvailableTime)
-        resendEnabled = Date() > nextOtpAvailableTime
-    }
-
-    private func resendClickableString() -> AttributedString {
-        var attributed = try! AttributedString(markdown: "After \(resendDisplayTime) **Resend Code**")
-
-        if let range = attributed.range(of: "Resend Code") {
-            attributed[range].foregroundColor = .primaryDefault.opacity(resendEnabled ? 1 : 0.3)
-
-            if resendEnabled {
-                attributed[range].link = URL(string: OtpLoginVerificationContent.resendOtpURL)!
-            }
-        }
-
-        return attributed
     }
 }
 
