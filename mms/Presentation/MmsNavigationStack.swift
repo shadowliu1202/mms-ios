@@ -51,8 +51,8 @@ struct MmsNavigationStack: View {
             .responsibleGamingDestination()
             .privacyPolicyDestination()
             .termsOfUseDestination()
-            .registerDestination(isDrawerOpen: $isDrawerOpen)
-            .forgetPasswordDestination(isDrawerOpen: $isDrawerOpen)
+            .registerDestination()
+            .forgetPasswordDestination()
             .errorDestination()
             .registerCsDestinations(isDrawerOpen: $isDrawerOpen)
             .depositDestination(isDrawerOpen: $isDrawerOpen)
@@ -60,6 +60,7 @@ struct MmsNavigationStack: View {
             .notificationDestination(isDrawerOpen: $isDrawerOpen)
             .promotionDestination(isDrawerOpen: $isDrawerOpen)
             .profileDestination(isDrawerOpen: $isDrawerOpen)
+            .lobbyForgetPasswordDestination()
         }
         .animation(.default, value: vm.isLoggedIn)
         .agreementCover()

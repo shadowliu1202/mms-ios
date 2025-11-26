@@ -3,10 +3,10 @@ import SwiftUI
 import Theming
 
 extension View {
-    func registerDestination(isDrawerOpen: Binding<Bool>) -> some View {
+    func registerDestination() -> some View {
         navigationDestination(for: RegisterFormView.Destination.self) { _ in
             RegisterFormView()
-                .resultDestination(isDrawerOpen: isDrawerOpen)
+                .resultDestination()
         }
     }
 }
@@ -33,21 +33,17 @@ struct RegisterFormView: View {
             firstNameVerification: model.firstNameVerification,
             lastName: $model.lastName,
             lastNameVerification: model.lastNameVerification,
-            password: $model.password,
-            passwordVerification: model.passwordVerification,
-            confirmPassword: $model.confirmPassword,
-            confirmPasswordVerification: model.confirmPasswordVerification,
             mobilePrefix: model.mobilePrefix,
             mobile: $model.mobile,
             mobileVerification: model.mobileVerification,
             showAccountTakenHint: $showAccountTakenHint,
             isFieldsValid: model.isFieldsValid,
-            onSubmit: {
+            onSubmit: { firstName, lastName, password, mobile in
                 model.submit(
-                    firstName: model.firstName!,
-                    lastName: model.lastName!,
-                    password: model.password!,
-                    mobile: model.mobile!
+                    firstName: firstName,
+                    lastName: lastName,
+                    password: password,
+                    mobile: mobile
                 )
             },
             onPopBack: { dismiss() },
@@ -65,7 +61,8 @@ struct RegisterFormView: View {
                         ResultView.Destination(
                             image: .success,
                             title: "Account Successfully Created",
-                            message: "You will be redirected to the SP  homepage in 30 seconds."
+                            message: "You will be redirected to the SP  homepage in 30 seconds.",
+                            action: { navigator.popToRoot() }
                         )
                     )
                 },
@@ -75,7 +72,8 @@ struct RegisterFormView: View {
                         ResultView.Destination(
                             image: .failure,
                             title: "Account Creation Failed...",
-                            message: "Please try to sign-up again after ensuring that your contact info is true and valid."
+                            message: "Please try to sign-up again after ensuring that your contact info is true and valid.",
+                            action: { navigator.popToRoot() }
                         )
                     )
                 }
@@ -83,10 +81,10 @@ struct RegisterFormView: View {
             .presentationCornerRadius(24)
             .interactiveDismissDisabled()
         }
-        .alert("Service Unavailable", isPresented: $showServiceUnavailableAlert) {
+        .alert("common_service_unavailable", isPresented: $showServiceUnavailableAlert) {
             Button("Confirm") {}
         } message: {
-            Text("The service is currently unavailable. Please try again later.")
+            Text("common_service_unavailable_try_again")
         }
         .alert("Notice", isPresented: $showUnusualActivityAlert) {
             Button("Confirm") { dismiss() }
@@ -103,7 +101,7 @@ struct RegisterFormView: View {
             case .accountHasBeenCreated:
                 showAccountTakenHint = true
             case .proceedOtpVerification:
-                showToast(.init(text: "Verification Code Sent"))
+                showToast(.init(text: "common_otp_send_success"))
                 isVerifyingMobile = true
             case .underMaintenance:
                 showServiceUnavailableAlert = true
@@ -131,22 +129,23 @@ private struct RegisterFormContent: View {
     @State private var isConfirmPasswordVisible = false
     @State private var isPrivacyPolicyAgreed = false
 
+    @State var password: String?
+    @State var verification: [PasswordValidator.Verification] = []
+    @State var confirmPassword: String?
+    @State var confirmVerification: PasswordValidator.ConfirmVerification?
+
     let otpStatus: OtpStatus?
     @Binding var firstName: String?
     let firstNameVerification: RegisterFormModel.NameVerification?
     @Binding var lastName: String?
     let lastNameVerification: RegisterFormModel.NameVerification?
-    @Binding var password: String?
-    let passwordVerification: RegisterFormModel.PasswordVerification?
-    @Binding var confirmPassword: String?
-    let confirmPasswordVerification: RegisterFormModel.PasswordConfirmVerification?
     let mobilePrefix: String?
     @Binding var mobile: String?
     let mobileVerification: RegisterFormModel.MobileVerification?
     @Binding var showAccountTakenHint: Bool
     let isFieldsValid: Bool
 
-    var onSubmit: () -> Void = {}
+    var onSubmit: (_ firstName: String, _ lastName: String, _ password: String, _ mobile: String) -> Void = { _, _, _, _ in }
     var onPopBack: () -> Void = {}
     var onNavigateToTermsOfUse: () -> Void = {}
     var onNavigateToPrivacyPolicy: () -> Void = {}
@@ -179,19 +178,23 @@ private struct RegisterFormContent: View {
         }
         .topBar(leadingView: { NavigationButton(imageResource: .chevronLeft) { isConfirmLeavingShown = true } })
         .confirmationDialog(
-            "Confirm leaving?",
+            "common_confirm_leaving_title",
             isPresented: $isConfirmLeavingShown,
             titleVisibility: .visible
         ) {
             Button("common_leave", role: .destructive) { onPopBack() }
         } message: {
-            Text("You will lose current page.")
+            Text("common_confirm_leaving_description")
         }
     }
 
     @ViewBuilder
     private func formContent() -> some View {
-        let isSubmitEnabled = isFieldsValid && isTermsOfUseAgreed && isPrivacyPolicyAgreed
+        let isSubmitEnabled = isFieldsValid &&
+            verification.contains(.valid) &&
+            confirmVerification == .valid &&
+            isTermsOfUseAgreed &&
+            isPrivacyPolicyAgreed
 
         VStack(spacing: 32) {
             fields()
@@ -200,7 +203,7 @@ private struct RegisterFormContent: View {
 
             Button {
                 focusState = nil
-                onSubmit()
+                onSubmit(firstName!, lastName!, password!, mobile!)
             }
             label: {
                 Text("common_continue")
@@ -257,87 +260,26 @@ private struct RegisterFormContent: View {
                     hintContent: { nameVerificationContent(verification: lastNameVerification) }
                 )
 
-            Group {
-                if isPasswordVisible {
-                    TextField("", text: $password ?? "")
-                } else {
-                    SecureField("", text: $password ?? "")
-                }
-            }
-            .textContentType(.newPassword)
+            PasswordTextField(
+                password: $password,
+                verification: verification
+            )
             .focused($focusState, equals: .password)
             .submitLabel(.next)
             .onSubmit { focusState = .confirmPassword }
-            .textFieldStyle(
-                OutlinedTextFieldStyle(
-                    title: "common_password",
-                    text: password ?? "",
-                    hasError: passwordVerification != nil && passwordVerification != .valid,
-                    trailingView: Button {
-                        withAnimation {
-                            isPasswordVisible.toggle()
-                        }
-                    } label: {
-                        Image(isPasswordVisible ? .eyeOpen : .eyeClose)
-                            .renderingMode(.template)
-                            .foregroundStyle(.themeColor(for: .textPrimary))
-                    }
-                )
-            )
-            .textFieldPopover(
-                shouldDisplayHint: true,
-                textContent: password,
-                backgroundColor: .themeColor(for: .hintBackground),
-                hintContent: { passwordVerificationContent(verification: passwordVerification) }
-            )
-
-            Group {
-                if isConfirmPasswordVisible {
-                    TextField("", text: $confirmPassword ?? "")
-                } else {
-                    SecureField("", text: $confirmPassword ?? "")
-                }
+            .onChange(of: password) {
+                verification = PasswordValidator.verify(password)
+                confirmVerification = PasswordValidator.validateMatch(password, confirmPassword)
             }
-            .textContentType(.newPassword)
+
+            ConfirmPasswordTextField(
+                confirmPassword: $confirmPassword,
+                verification: confirmVerification
+            )
             .focused($focusState, equals: .confirmPassword)
             .submitLabel(.next)
             .onSubmit { focusState = .mobile }
-            .textFieldStyle(
-                OutlinedTextFieldStyle(
-                    title: "common_password_2",
-                    text: confirmPassword ?? "",
-                    hasError: confirmPasswordVerification != nil && confirmPasswordVerification != .valid,
-                    trailingView: Button {
-                        withAnimation {
-                            isConfirmPasswordVisible.toggle()
-                        }
-                    } label: {
-                        Image(isConfirmPasswordVisible ? .eyeOpen : .eyeClose)
-                            .renderingMode(.template)
-                            .foregroundStyle(.themeColor(for: .textPrimary))
-                    }
-                )
-            )
-            .textFieldPopover(
-                shouldDisplayHint: confirmPasswordVerification != .valid,
-                textContent: confirmPassword,
-                backgroundColor: .themeColor(for: .statusFailed),
-                hintContent: {
-                    Group {
-                        switch confirmPasswordVerification {
-                        case .empty:
-                            Text("common_field_must_fill")
-                        case .notEqual:
-                            Text("signup_password_confirm_error")
-                        case .valid, nil:
-                            EmptyView()
-                        }
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .foregroundStyle(.themeColor(for: .onStatusFailed))
-                }
-            )
+            .onChange(of: confirmPassword) { confirmVerification = PasswordValidator.validateMatch(password, confirmPassword) }
 
             TextField("", text: $mobile ?? "")
                 .numericOnly(text: $mobile)
@@ -410,45 +352,6 @@ private struct RegisterFormContent: View {
     }
 
     @ViewBuilder
-    private func passwordVerificationContent(verification: RegisterFormModel.PasswordVerification?) -> some View {
-        Group {
-            VStack(alignment: .leading) {
-                Text("Password Requirements")
-                    .themeFont(.headline)
-                    .bold()
-                    .foregroundStyle(.themeColor(for: .textPrimary))
-
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .top) {
-                        Text(verbatim: "\u{2022}")
-                        Text("signup_password_hint_001")
-                            .lineLimit(2, reservesSpace: true)
-                    }
-                    HStack(alignment: .top) {
-                        Text(verbatim: "\u{2022}")
-                        Text("signup_password_hint_002")
-                    }
-                }
-                .themeFont(.callout)
-                .foregroundStyle(passwordVerificationTextStyle(verification: verification))
-            }
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-    }
-
-    private func passwordVerificationTextStyle(verification: RegisterFormModel.PasswordVerification?) -> ThemeColorShapeStyle {
-        switch verification {
-        case .formatError:
-            .themeColor(for: .statusFailed)
-        case .valid:
-            .themeColor(for: .statusSuccess)
-        case .empty, nil:
-            .themeColor(for: .textPrimary)
-        }
-    }
-
-    @ViewBuilder
     private func agreements() -> some View {
         VStack(spacing: 8) {
             HStack(alignment: .top) {
@@ -508,10 +411,6 @@ private struct RegisterFormContent: View {
         firstNameVerification: .valid,
         lastName: .constant(nil),
         lastNameVerification: .valid,
-        password: .constant(nil),
-        passwordVerification: nil,
-        confirmPassword: .constant(nil),
-        confirmPasswordVerification: nil,
         mobilePrefix: nil,
         mobile: .constant(nil),
         mobileVerification: nil,
@@ -528,10 +427,6 @@ private struct RegisterFormContent: View {
         firstNameVerification: .valid,
         lastName: .constant(nil),
         lastNameVerification: .valid,
-        password: .constant(nil),
-        passwordVerification: nil,
-        confirmPassword: .constant(nil),
-        confirmPasswordVerification: nil,
         mobilePrefix: nil,
         mobile: .constant(nil),
         mobileVerification: nil,
@@ -548,10 +443,6 @@ private struct RegisterFormContent: View {
         firstNameVerification: .valid,
         lastName: .constant(nil),
         lastNameVerification: .valid,
-        password: .constant(nil),
-        passwordVerification: nil,
-        confirmPassword: .constant(nil),
-        confirmPasswordVerification: nil,
         mobilePrefix: nil,
         mobile: .constant(nil),
         mobileVerification: nil,

@@ -9,7 +9,7 @@ class ForgetPasswordRequestModel: EventPublisher<ForgetPasswordRequestModel.Even
     }
 
     @ObservationIgnored @Injected(\.asyncScheduler) private var asyncScheduler
-    @ObservationIgnored @Injected(\.resetPasswordAdapter) private var resetPasswordAdapter
+    @ObservationIgnored @Injected(\.forgetPasswordAdapter) private var resetPasswordAdapter
 
     func requestOtp(identity: String) {
         asyncScheduler.create { [unowned self] in

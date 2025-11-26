@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ProfileAuthView: View {
     @Environment(\.handleError) var handleError
+    @Environment(\.navigator) var navigator
     @Environment(MmsViewModel.self) var mmsViewModel
     @State private var model = ProfileAuthModel()
     @State private var showIncorrectHint: Bool = false
@@ -14,7 +15,11 @@ struct ProfileAuthView: View {
         ProfileAuthContent(
             showIncorrectHint: $showIncorrectHint,
             onClose: { onClose() },
-            onVerify: { password in model.verify(password: password) }
+            onVerify: { password in model.verify(password: password) },
+            navigateToForgetPassword: {
+                navigator.append(LobbyForgetPasswordRequestView.Destination())
+                onClose()
+            }
         )
         .alert("common_tip_title_warm", isPresented: $showLogoutAlert) {
             Button("common_confirm") {
@@ -45,6 +50,7 @@ private struct ProfileAuthContent: View {
 
     let onClose: () -> Void
     let onVerify: (String) -> Void
+    let navigateToForgetPassword: () -> Void
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
@@ -121,15 +127,14 @@ private struct ProfileAuthContent: View {
                 }
 
                 Spacer().height(24)
-                
+
                 Button {
-                    
+                    navigateToForgetPassword()
                 } label: {
                     Text("Forget Password")
                         .themeFont(.body)
                         .bold()
                         .foregroundStyle(.themeColor(for: .primary))
-                    
                 }
             }
             .frame(maxHeight: .infinity, alignment: .top)
@@ -150,7 +155,8 @@ private struct ProfileAuthContent: View {
     ProfileAuthContent(
         showIncorrectHint: .constant(false),
         onClose: {},
-        onVerify: { _ in }
+        onVerify: { _ in },
+        navigateToForgetPassword: {}
     )
     .environment(\.theme, .default)
 }

@@ -58,7 +58,13 @@ private struct CasinSearchScreen: View {
     let model: CasinoSearchModel = .init()
     let gameModel: CasinoGameModel = .init()
     var body: some View {
-        CasinoSearchContent(isProcess: model.isProcessing, games: model.games, searchSuggestion: model.keywordSuggestions, onToogleFavorite: gameModel.toogleFavorite, onSearchGame: model.search)
+        CasinoSearchContent(
+            isProcess: model.isProcessing,
+            games: model.games,
+            searchSuggestion: model.keywordSuggestions,
+            onToogleFavorite: gameModel.toogleFavorite,
+            onSearchGame: model.search
+        )
     }
 }
 
@@ -92,9 +98,7 @@ private struct CasinoSearchContent: View {
     @ViewBuilder
     func searchBar() -> some View {
         HStack(alignment: .center) {
-            Button(action: navigator.popBack) {
-                Image("ArrowLeft")
-            }
+            Button { navigator.popBack() } label: { Image("ArrowLeft") }
             Spacer().width(6)
             ZStack(alignment: .trailing) {
                 TextField("product_enter_search_keyword", text: $searchWord)
@@ -217,21 +221,42 @@ struct SearchKeyword: View {
 
 #Preview {
     @Previewable @State var keyword: String = ""
-    CasinoSearchContent(isProcess: true, searchWord: keyword, games: [], searchSuggestion: [GameKeyword(value: "Test")], onToogleFavorite: { _ in }, onSearchGame: { _ in })
-        .environment(\.theme, .default)
-        .preferredColorScheme(.dark)
+    CasinoSearchContent(
+        isProcess: true,
+        searchWord: keyword,
+        games: [],
+        searchSuggestion: [GameKeyword(value: "Test")],
+        onToogleFavorite: { _ in },
+        onSearchGame: { _ in }
+    )
+    .environment(\.theme, .default)
+    .preferredColorScheme(.dark)
 }
 
 #Preview {
     @Previewable @State var keyword: String = "ke"
-    CasinoSearchContent(isProcess: true, searchWord: keyword, games: [], searchSuggestion: [GameKeyword(value: "Test")], onToogleFavorite: { _ in }, onSearchGame: { _ in })
-        .environment(\.theme, .default)
-        .preferredColorScheme(.dark)
+    CasinoSearchContent(
+        isProcess: true,
+        searchWord: keyword,
+        games: [],
+        searchSuggestion: [GameKeyword(value: "Test")],
+        onToogleFavorite: { _ in },
+        onSearchGame: { _ in }
+    )
+    .environment(\.theme, .default)
+    .preferredColorScheme(.dark)
 }
 
 #Preview {
     @Previewable @State var keyword: String = "asdfasfa"
-    CasinoSearchContent(isProcess: true, searchWord: keyword, games: [], searchSuggestion: [GameKeyword(value: "Test")], onToogleFavorite: { _ in }, onSearchGame: { _ in })
-        .environment(\.theme, .default)
-        .preferredColorScheme(.dark)
+    CasinoSearchContent(
+        isProcess: true,
+        searchWord: keyword,
+        games: [],
+        searchSuggestion: [GameKeyword(value: "Test")],
+        onToogleFavorite: { _ in },
+        onSearchGame: { _ in }
+    )
+    .environment(\.theme, .default)
+    .preferredColorScheme(.dark)
 }

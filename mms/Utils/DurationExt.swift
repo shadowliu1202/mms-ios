@@ -17,7 +17,7 @@ extension KInstant {
     }
 
     func toHourMinuteString() -> String {
-        return toDate().toHourMinuteString()
+        toDate().toHourMinuteString()
     }
 }
 
@@ -75,14 +75,25 @@ extension Date {
         formatter.dateFormat = "HH:mm"
         return formatter.string(for: self)!
     }
-    
+
     func remainingMinutesSeconds(to targetDate: Date) -> String {
-         if self < targetDate {
+        if self < targetDate {
             let components = Calendar.current.dateComponents([.minute, .second], from: self, to: targetDate)
             if let minutes = components.minute, let seconds = components.second {
                 return String(format: "%02d:%02d", minutes, seconds)
             }
         }
         return "00:00"
+    }
+}
+
+extension TimeZone {
+    func offsetFromMidnight() -> String {
+        let seconds = secondsFromGMT()
+        let hourOffset = seconds / 3600
+        var localHour = hourOffset % 24
+        if localHour < 0 { localHour += 24 }
+
+        return String(format: "%02d:00", localHour)
     }
 }

@@ -29,7 +29,7 @@ struct CasinoMyBetScreen: View {
         .topBar(
             title: "product_my_bet",
             titleAlignment: .center,
-            leadingView: { Button(action: navigator.popBack) { Image(.arrowLeft) }}
+            leadingView: { Button { navigator.popBack() } label: { Image(.arrowLeft) }}
         )
     }
 }
@@ -40,7 +40,7 @@ struct MyBetSummaryView: View {
     let onBetSelected: (BetSummary.DateSummary) -> Void
     var body: some View {
         if let records {
-            if records.summary.isEmpty && records.incompleteBetCount == 0 {
+            if records.summary.isEmpty, records.incompleteBetCount == 0 {
                 emptyResult()
             } else {
                 ScrollView {
@@ -119,7 +119,14 @@ struct MyBetView: View {
 }
 
 #Preview {
-    MyBetView(bet: .init(totalStakes: .zero, totalResult: .init(_amount: AccountCurrency.zero), createdDateTime: .init(year: 2024, month: .april, dayOfMonth: 2), count: 1), onTaped: { _ in })
-        .environment(\.theme, .default)
-        .preferredColorScheme(.dark)
+    MyBetView(
+        bet: .init(totalStakes: .zero, totalResult: .init(_amount: AccountCurrency.zero), createdDateTime: .init(
+            year: 2024,
+            month: .april,
+            dayOfMonth: 2
+        ), count: 1),
+        onTaped: { _ in }
+    )
+    .environment(\.theme, .default)
+    .preferredColorScheme(.dark)
 }

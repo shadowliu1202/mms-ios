@@ -37,7 +37,7 @@ struct ContentView: View {
                 .padding(16)
             }
         }
-        .onNavigator({ path.append($0) }, { path.removeLast(path.count) }, { path.removeLast() })
+        .onNavigator({ path.append($0) }, { path.removeLast(path.count) }, { path.removeLast($0) })
         .onShowToast { item in
             toastManager.show(
                 position: .top(adaptForDynamicIsland: false),
