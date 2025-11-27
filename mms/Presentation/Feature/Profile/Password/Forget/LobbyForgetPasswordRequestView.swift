@@ -20,7 +20,7 @@ struct LobbyForgetPasswordRequestView: View {
     @Environment(\.handleError) var handleError
     @Environment(\.dismiss) var dismiss
     @Environment(\.navigator) var navigator
-    @Environment(\.configuraiton) var config
+    @Environment(\.configuration) var config
 
     @State private var model = ResetPasswordRequestModel()
     @State private var showEmailLimitReached: Bool = false
@@ -72,8 +72,6 @@ struct LobbyForgetPasswordRequestView: View {
                 }
             )
             .interactiveDismissDisabled()
-            .presentationDragIndicator(.hidden)
-            .presentationCornerRadius(24)
         }
         .alert("common_kindly_remind", isPresented: $showEmailLimitReached) {
             Button("common_ok") {}

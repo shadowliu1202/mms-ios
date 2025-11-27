@@ -78,7 +78,6 @@ struct RegisterFormView: View {
                     )
                 }
             )
-            .presentationCornerRadius(24)
             .interactiveDismissDisabled()
         }
         .alert("common_service_unavailable", isPresented: $showServiceUnavailableAlert) {

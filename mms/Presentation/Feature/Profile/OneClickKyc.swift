@@ -33,8 +33,6 @@ private struct OneClickKycModifier: ViewModifier {
                     }
                 )
                 .interactiveDismissDisabled()
-                .presentationDragIndicator(.hidden)
-                .presentationCornerRadius(24)
             }
     }
 }

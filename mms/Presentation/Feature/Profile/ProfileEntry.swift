@@ -35,8 +35,6 @@ private struct ProfileEntryModifier: ViewModifier {
                     }
                 )
                 .interactiveDismissDisabled()
-                .presentationDragIndicator(.hidden)
-                .presentationCornerRadius(24)
             }
     }
 

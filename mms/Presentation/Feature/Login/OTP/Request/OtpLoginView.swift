@@ -140,7 +140,6 @@ private struct OtpLoginContent: View {
                 onBack: {},
                 onDismiss: {}
             )
-            .presentationCornerRadius(24)
         }
         .environment(\.theme, .default)
 }

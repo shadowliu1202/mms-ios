@@ -35,7 +35,6 @@ struct OtpLoginVerificationFailureView: View {
     Text("Preview")
         .adaptiveSheet(isPresented: .constant(true)) {
             OtpLoginVerificationFailureView(onDismiss: {})
-            .presentationCornerRadius(24)
         }
         .environment(\.theme, .default)
 }

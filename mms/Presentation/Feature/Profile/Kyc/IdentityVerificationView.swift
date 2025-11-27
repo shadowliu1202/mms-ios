@@ -144,8 +144,6 @@ private struct IdentityVerificationContent: View {
                 .padding(12)
             }
             .interactiveDismissDisabled()
-            .presentationDragIndicator(.hidden)
-            .presentationCornerRadius(24)
         }
     }
 

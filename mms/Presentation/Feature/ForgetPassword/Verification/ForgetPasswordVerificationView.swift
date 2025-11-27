@@ -131,7 +131,6 @@ private struct ForgetPasswordVerificationContent: View {
                 onResendOtp: {},
                 onVerify: { _ in }
             )
-            .presentationCornerRadius(24)
         }
         .environment(\.theme, .default)
 }

@@ -54,6 +54,6 @@ extension Container {
     }
 
     var profileAdapter: Factory<ProfileAdapter> {
-        self { ProfileAdapter(profileService: self.brandModule().memberProfile()) }
+        self { ProfileAdapter(profileService: self.brandModule().memberProfile()) }.cached
     }
 }

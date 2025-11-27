@@ -267,7 +267,6 @@ private struct PasswordLoginContent: View {
                 onNavToForgetPassword: {},
                 onDismiss: {}
             )
-            .presentationCornerRadius(24)
         }
         .environment(\.theme, .default)
 }

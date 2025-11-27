@@ -12,7 +12,7 @@ struct ConfiugrationKey: EnvironmentKey {
 }
 
 extension EnvironmentValues {
-    var configuraiton: Confiugration {
+    var configuration: Confiugration {
         get { self[ConfiugrationKey.self] }
         set { self[ConfiugrationKey.self] = newValue }
     }
@@ -20,6 +20,6 @@ extension EnvironmentValues {
 
 extension View {
     func onConfig(config: ContextConfiguration) -> some View {
-        environment(\.configuraiton, Confiugration(accountLocale: config.userLocale, timeZone: config.timeZone))
+        environment(\.configuration, Confiugration(accountLocale: config.userLocale, timeZone: config.timeZone))
     }
 }
