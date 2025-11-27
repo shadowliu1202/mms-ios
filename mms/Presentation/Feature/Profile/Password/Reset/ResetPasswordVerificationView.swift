@@ -4,7 +4,7 @@ import Theming
 struct ResetPasswordVerificationView: View {
     @Environment(\.showToast) var showToast
     @Environment(\.handleError) var handleError
-    @Environment(\.configuraiton) var config
+    @Environment(\.configuration) var config
 
     @State private var model: ResetPasswordVerificationModel
     @State private var showIncorrectOtpHint = false
@@ -136,7 +136,6 @@ private struct ResetPasswordVerificationContent: View {
                 onResendOtp: {},
                 onVerify: { _ in }
             )
-            .presentationCornerRadius(24)
         }
         .environment(\.theme, .default)
 }

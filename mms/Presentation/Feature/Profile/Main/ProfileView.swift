@@ -7,6 +7,9 @@ extension View {
             ProfileView(isDrawerOpen: isDrawerOpen)
                 .identityVerificationDestination()
                 .resetPasswordDestination()
+                .oldEmailDestination()
+                .newEmailDestination()
+                .resultDestination()
         }
     }
 }
@@ -28,8 +31,8 @@ struct ProfileView: View {
             memberProfile: model.memberDetails,
             onBackToHome: { backToHome() },
             onNavKyc: { enterKyc((mmsViewModel.playerIdentity as! PlayerIdentity.Member).profile.isMerchantKycQualified) },
-            navigateToSetUpNewEmail: {},
-            navigateToVerifyOldEmail: {},
+            navigateToSetUpNewEmail: { navigator.append(NewEmailConfirmationView.Destination(hasOldEmail: false)) },
+            navigateToVerifyOldEmail: {navigator.append(OldEmailConfirmationView.Destination(email: $0)) },
             navigateToChangePassword: {navigator.append(ResetPasswordRequestView.Destination())}
         )
         .task { await model.initialize() }
@@ -48,7 +51,7 @@ private struct ProfileContent: View {
     let onBackToHome: () -> Void
     let onNavKyc: () -> Void
     let navigateToSetUpNewEmail: () -> Void
-    let navigateToVerifyOldEmail: () -> Void
+    let navigateToVerifyOldEmail: (String) -> Void
     let navigateToChangePassword: () -> Void
 
     var body: some View {
@@ -101,8 +104,9 @@ private struct ProfileContent: View {
                             content: Text(convertDisplayText(memberProfile.contact.mobile))
                         )
                         Divider()
-                        let mailText = if let email = memberProfile.contact.email {
-                            Text(email)
+                        let hasMail = memberProfile.contact.email != nil && !memberProfile.contact.email!.isEmpty
+                        let mailText = if hasMail {
+                            Text(memberProfile.contact.email!)
                         } else {
                             Text("accinfo_email_empty")
                                 .foregroundStyle(.themeColor(for: .statusWarning))
@@ -120,7 +124,7 @@ private struct ProfileContent: View {
                         )
                         .contentShape(Rectangle())
                         .onTapGesture {
-                            if memberProfile.contact.email != nil {
+                            if hasMail {
                                 isConfirmSetUpNewEmailShow = true
                             } else {
                                 navigateToSetUpNewEmail()
@@ -203,7 +207,7 @@ private struct ProfileContent: View {
             isPresented: $isConfirmSetUpNewEmailShow,
             titleVisibility: .visible
         ) {
-            Button("common_confirm", role: .destructive) { navigateToVerifyOldEmail() }
+            Button("common_confirm", role: .destructive) { navigateToVerifyOldEmail(memberProfile!.contact.email!) }
         } message: {
             Text("accinfo_setup_new_email_popup_content")
         }
@@ -235,8 +239,6 @@ private struct ProfileContent: View {
                 .padding(12)
             }
             .interactiveDismissDisabled()
-            .presentationDragIndicator(.hidden)
-            .presentationCornerRadius(24)
         }
     }
 
@@ -310,7 +312,7 @@ private struct ProfileContent: View {
         onBackToHome: {},
         onNavKyc: {},
         navigateToSetUpNewEmail: {},
-        navigateToVerifyOldEmail: {},
+        navigateToVerifyOldEmail: {_ in},
         navigateToChangePassword: {}
     )
     .environment(\.theme, .default)
@@ -336,7 +338,7 @@ private struct ProfileContent: View {
         onBackToHome: {},
         onNavKyc: {},
         navigateToSetUpNewEmail: {},
-        navigateToVerifyOldEmail: {},
+        navigateToVerifyOldEmail: { _ in },
         navigateToChangePassword: {}
     )
     .environment(\.theme, .default)

@@ -14,8 +14,6 @@ private struct LoginEntryModifier: ViewModifier {
             .adaptiveSheet(isPresented: $isLoginShow) {
                 LoginFlow(onDismiss: { isLoginShow = false })
                     .interactiveDismissDisabled()
-                    .presentationDragIndicator(.hidden)
-                    .presentationCornerRadius(24)
             }
     }
 }

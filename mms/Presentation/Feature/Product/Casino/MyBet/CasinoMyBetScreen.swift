@@ -20,7 +20,7 @@ extension Navigator {
 struct CasinoMyBetScreen: View {
     let model: CasinoMyBetModel = .init()
     @Environment(\.navigator) var navigator
-    @Environment(\.configuraiton) var config
+    @Environment(\.configuration) var config
     struct Destination: Hashable {}
     var body: some View {
         MyBetSummaryView(records: model.myBet, onUnSettledBetSelected: {}, onBetSelected: { bet in

@@ -15,11 +15,15 @@ private struct AdaptiveSheetModifier<SheetContent: View>: ViewModifier {
 
     func body(content: Content) -> some View {
         content.sheet(isPresented: $isPresented) {
-            if horizontalSizeClass == .compact {
-                sheetContent().modifier(SheetModifier())
-            } else {
-                sheetContent().modifier(ModalModifier())
+            Group{
+                if horizontalSizeClass == .compact {
+                    sheetContent().modifier(SheetModifier())
+                } else {
+                    sheetContent().modifier(ModalModifier())
+                }
             }
+            .presentationDragIndicator(.hidden)
+            .presentationCornerRadius(24)
         }
     }
 

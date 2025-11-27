@@ -62,8 +62,6 @@ struct ForgetPasswordRequestView: View {
                 }
             )
             .interactiveDismissDisabled()
-            .presentationDragIndicator(.hidden)
-            .presentationCornerRadius(24)
         }
         .alert("Notice", isPresented: $showEmailLimitReached) {
             Button("OK") {}
