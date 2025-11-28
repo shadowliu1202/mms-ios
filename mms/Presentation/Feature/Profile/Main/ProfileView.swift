@@ -32,8 +32,8 @@ struct ProfileView: View {
             onBackToHome: { backToHome() },
             onNavKyc: { enterKyc((mmsViewModel.playerIdentity as! PlayerIdentity.Member).profile.isMerchantKycQualified) },
             navigateToSetUpNewEmail: { navigator.append(NewEmailConfirmationView.Destination(hasOldEmail: false)) },
-            navigateToVerifyOldEmail: {navigator.append(OldEmailConfirmationView.Destination(email: $0)) },
-            navigateToChangePassword: {navigator.append(ResetPasswordRequestView.Destination())}
+            navigateToVerifyOldEmail: { navigator.append(OldEmailConfirmationView.Destination(email: $0)) },
+            navigateToChangePassword: { navigator.append(ResetPasswordRequestView.Destination()) }
         )
         .task { await model.initialize() }
     }
@@ -143,8 +143,8 @@ private struct ProfileContent: View {
                             }
                         )
                         .contentShape(Rectangle())
-                        .onTapGesture {navigateToChangePassword()}
-                        
+                        .onTapGesture { navigateToChangePassword() }
+
                         Divider()
                     }
                     .padding(.horizontal, 16)
@@ -174,8 +174,7 @@ private struct ProfileContent: View {
                         Divider()
                         item(
                             title: "common_birthday",
-                            content: Text(convertDisplayText(memberProfile.personalInfo.birthday?.atStartOf(timeZone: .current)
-                                    .toDateString()))
+                            content: Text(convertDisplayText(memberProfile.personalInfo.birthday?.toDate().toDateString()))
                         )
                         Divider()
                         item(
@@ -312,7 +311,7 @@ private struct ProfileContent: View {
         onBackToHome: {},
         onNavKyc: {},
         navigateToSetUpNewEmail: {},
-        navigateToVerifyOldEmail: {_ in},
+        navigateToVerifyOldEmail: { _ in },
         navigateToChangePassword: {}
     )
     .environment(\.theme, .default)
@@ -328,7 +327,7 @@ private struct ProfileContent: View {
                 firstName: "KK",
                 lastName: "NM",
                 address: "VNHDF",
-                birthday: KLocalDate(year: 2025, month: .april, dayOfMonth: 2),
+                birthday: KInstant.companion.DISTANT_FUTURE,
                 nationality: "AAAA",
                 occupation: .employed,
                 incomeSource: .businessIncome

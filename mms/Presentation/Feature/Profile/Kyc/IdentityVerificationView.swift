@@ -1,4 +1,5 @@
 import PhotosUI
+import shared
 import SwiftUI
 
 extension View {
@@ -15,15 +16,32 @@ struct IdentityVerificationView: View {
     @Environment(\.showToast) var showToast
     @Environment(\.handleError) var handleError
     @State private var model = IdentityVerificationModel()
+    @State private var isFileNotSupportedShow: Bool = false
 
     var body: some View {
         IdentityVerificationContent(
+            frontIdentityState: model.uploadStates[.frontIdentity]!,
+            backIdentityState: model.uploadStates[.backIdentity]!,
+            selfieState: model.uploadStates[.selfie]!,
+            onUploadImage: { model.uploadImage(type: $0, image: $1) },
+            onRemoveImage: { model.remove(type: $0) },
             onFileSizeExceeded: { showToast(.init(text: "kyc_msg_image_over_size")) },
+            onFileNotSupported: { /*isFileNotSupportedShow = true*/ },
             onSubmit: { front, back, selfie in model.submit(frontIdentity: front, backIdentity: back, selfie: selfie) },
             onDismiss: { dismiss() }
         )
-        .onConsume(model, handleError){event in
-            dismiss()
+        .onConsume(model, handleError) { event in
+            switch event {
+            case .success:
+                dismiss()
+            case .fileNotSupported:
+                isFileNotSupportedShow = true
+            }
+        }
+        .alert("common_kindly_remind", isPresented: $isFileNotSupportedShow) {
+            Button("common_ok") {}
+        } message: {
+            Text("kyc_msg_image_incorrect_format")
         }
     }
 }
@@ -32,15 +50,15 @@ private struct IdentityVerificationContent: View {
     private static let QualifiedIdListURL: String = "app://QualifiedIdListURL"
     @State private var showQualifiedIdList: Bool = false
 
-    @State private var frontIdentityItem: PhotosPickerItem?
-    @State private var backIdentityItem: PhotosPickerItem?
-    @State private var selfieItem: PhotosPickerItem?
-    @State private var frontIdentityData: Data?
-    @State private var backIdentityData: Data?
-    @State private var selfieData: Data?
+    let frontIdentityState: IdentityVerificationModel.UploadState
+    let backIdentityState: IdentityVerificationModel.UploadState
+    let selfieState: IdentityVerificationModel.UploadState
 
+    let onUploadImage: (IdentityVerificationModel.UploadType, Data) -> Void
+    let onRemoveImage: (IdentityVerificationModel.UploadType) -> Void
     let onFileSizeExceeded: () -> Void
-    let onSubmit: (Data, Data?, Data) -> Void
+    let onFileNotSupported: () -> Void
+    let onSubmit: (UploadedImage, UploadedImage?, UploadedImage) -> Void
     let onDismiss: () -> Void
 
     var body: some View {
@@ -73,29 +91,35 @@ private struct IdentityVerificationContent: View {
                 ImageBlock(
                     title: "kyc_form_identity_verification_1st_id_front_side",
                     description: nil,
-                    photoPickerItem: $frontIdentityItem,
-                    data: $frontIdentityData,
-                    onFileSizeExceeded: {onFileSizeExceeded()}
+                    state: frontIdentityState,
+                    onUploadImage: { onUploadImage(.frontIdentity, $0) },
+                    onRemoveImage: { onRemoveImage(.frontIdentity) },
+                    onFileSizeExceeded: { onFileSizeExceeded() },
+                    onFileNotSupported: onFileNotSupported
                 )
                 Spacer().height(32)
                 ImageBlock(
                     title: "kyc_form_identity_verification_2nd_id_front_side",
                     description: nil,
-                    photoPickerItem: $backIdentityItem,
-                    data: $backIdentityData,
-                    onFileSizeExceeded: {onFileSizeExceeded()}
+                    state: backIdentityState,
+                    onUploadImage: { onUploadImage(.backIdentity, $0) },
+                    onRemoveImage: { onRemoveImage(.backIdentity) },
+                    onFileSizeExceeded: { onFileSizeExceeded() },
+                    onFileNotSupported: onFileNotSupported
                 )
                 Spacer().height(32)
                 ImageBlock(
                     title: "kyc_form_selfie_with_id",
                     description: "kyc_form_selfie_with_id_content",
-                    photoPickerItem: $selfieItem,
-                    data: $selfieData,
-                    onFileSizeExceeded: {onFileSizeExceeded()}
+                    state: selfieState,
+                    onUploadImage: { onUploadImage(.selfie, $0) },
+                    onRemoveImage: { onRemoveImage(.selfie) },
+                    onFileSizeExceeded: { onFileSizeExceeded() },
+                    onFileNotSupported: onFileNotSupported
                 )
                 Spacer().height(32)
                 Button {
-                    onSubmit(frontIdentityData!, backIdentityData, selfieData!)
+                    onSubmit(frontIdentityState.uploadedImage!, backIdentityState.uploadedImage, selfieState.uploadedImage!)
                 }
                 label: {
                     Text("common_submit")
@@ -160,18 +184,33 @@ private struct IdentityVerificationContent: View {
     }
 
     private var isSubmitEnable: Bool {
-        frontIdentityItem != nil && selfieItem != nil
+        if case (.uploaded, .uploaded) = (frontIdentityState, selfieState) {
+            true
+        } else {
+            false
+        }
+    }
+}
+
+private extension IdentityVerificationModel.UploadState {
+    var uploadedImage: UploadedImage? {
+        if case let .uploaded(_, image) = self { return image }
+        return nil
     }
 }
 
 private struct ImageBlock: View {
     private static let MaxFileSize: Int64 = 20 * 1024 * 1024
 
+    @State var photoPickerItem: PhotosPickerItem?
+
     let title: LocalizedStringKey
     let description: LocalizedStringKey?
-    @Binding var photoPickerItem: PhotosPickerItem?
-    @Binding var data: Data?
+    let state: IdentityVerificationModel.UploadState
+    let onUploadImage: (Data) -> Void
+    let onRemoveImage: () -> Void
     let onFileSizeExceeded: () -> Void
+    let onFileNotSupported: () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
@@ -188,6 +227,15 @@ private struct ImageBlock: View {
 
             Spacer().height(16)
 
+            let (isUploading, data): (Bool, Data?) = switch state {
+            case let .uploading(data):
+                (true, data)
+            case let .uploaded(data, _):
+                (false, data)
+            case .pending:
+                (false, nil)
+            }
+
             if let data {
                 Image(uiImage: UIImage(data: data)!)
                     .resizable()
@@ -199,14 +247,20 @@ private struct ImageBlock: View {
                             .stroke(.black.opacity(0.1), lineWidth: 1)
                     )
                     .overlay(alignment: .topLeading) {
-                        Image(.delete)
-                            .renderingMode(.template)
-                            .foregroundStyle(.themeColor(for: .onPrimary))
-                            .padding(8)
-                            .background(.themeColor(for: .textPrimary).opacity(0.9))
-                            .cornerRadius(8)
-                            .onTapGesture { photoPickerItem = nil }
-                            .padding(12)
+                        Group {
+                            if isUploading {
+                                ProgressView()
+                            } else {
+                                Image(.delete)
+                                    .renderingMode(.template)
+                                    .foregroundStyle(.themeColor(for: .onPrimary))
+                            }
+                        }
+                        .padding(8)
+                        .background(.themeColor(for: .textPrimary).opacity(0.9))
+                        .cornerRadius(8)
+                        .onTapGesture { if !isUploading { onRemoveImage() } }
+                        .padding(12)
                     }
             } else {
                 PhotosPicker(selection: $photoPickerItem, matching: .images) {
@@ -224,15 +278,14 @@ private struct ImageBlock: View {
             Task {
                 if let data = try? await photoPickerItem?.loadTransferable(type: Data.self) {
                     if data.count > ImageBlock.MaxFileSize {
-                        photoPickerItem = nil
-                        self.data = nil
                         onFileSizeExceeded()
                     } else {
-                        self.data = data
+                        onUploadImage(data)
                     }
                 } else {
-                    data = nil
+                    onFileNotSupported()
                 }
+                photoPickerItem = nil
             }
         }
     }
@@ -240,7 +293,13 @@ private struct ImageBlock: View {
 
 #Preview {
     IdentityVerificationContent(
+        frontIdentityState: .pending,
+        backIdentityState: .pending,
+        selfieState: .pending,
+        onUploadImage: { _, _ in },
+        onRemoveImage: { _ in },
         onFileSizeExceeded: {},
+        onFileNotSupported: {},
         onSubmit: { _, _, _ in },
         onDismiss: {}
     )
