@@ -26,7 +26,7 @@ struct IdentityVerificationView: View {
             onUploadImage: { model.uploadImage(type: $0, image: $1) },
             onRemoveImage: { model.remove(type: $0) },
             onFileSizeExceeded: { showToast(.init(text: "kyc_msg_image_over_size")) },
-            onFileNotSupported: { /*isFileNotSupportedShow = true*/ },
+            onFileNotSupported: { isFileNotSupportedShow = true },
             onSubmit: { front, back, selfie in model.submit(frontIdentity: front, backIdentity: back, selfie: selfie) },
             onDismiss: { dismiss() }
         )
