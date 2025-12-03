@@ -9,7 +9,7 @@ extension View {
 private struct ProfileEntryModifier: ViewModifier {
     private static let ProfileValidateTimeInterval: TimeInterval = 10 * 60
 
-    @AppStorage("ProfileLastValidateDate", store: UserDefaults.scoped) private var lastValidateDate: Date = .distantPast
+    @State private var model = ProfileAuthModel()
     @State private var isProfileVerificationShow = false
     @State private var config: EnterProfile.Config = .init()
     @Environment(\.navigator) private var navigator
@@ -19,10 +19,11 @@ private struct ProfileEntryModifier: ViewModifier {
             .oneClickKycEntry()
             .onEnterProfile { config in
                 self.config = config ?? .init()
-                if lastValidateDate < Date().addingTimeInterval(-ProfileEntryModifier.ProfileValidateTimeInterval) {
-                    isProfileVerificationShow = true
-                } else {
+                
+                if model.hasSecureAccess {
                     navigateProfile()
+                } else {
+                    isProfileVerificationShow = true
                 }
             }
             .adaptiveSheet(isPresented: $isProfileVerificationShow) {
@@ -30,7 +31,6 @@ private struct ProfileEntryModifier: ViewModifier {
                     onClose: { isProfileVerificationShow = false },
                     onVerified: {
                         isProfileVerificationShow = false
-                        lastValidateDate = Date()
                         navigateProfile()
                     }
                 )

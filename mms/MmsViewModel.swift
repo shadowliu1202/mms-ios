@@ -12,7 +12,6 @@ final class MmsViewModel: EventPublisher<MmsViewModel.Event> {
 
     @ObservationIgnored @Injected(\.uiConfiguration) private var uiConfiguration
     @ObservationIgnored @Injected(\.userDefaults) private var userDefaults
-    @ObservationIgnored @Injected(\.scopedUserDefaults) private var scopedUserDefaults
     @ObservationIgnored @Injected(\.loginStateAdapter) private var loginStateAdapter
     @ObservationIgnored @Injected(\.portalAdapter) private var portalAdapter
     @ObservationIgnored @Injected(\.playerAdapter) private var playerAdapter
@@ -58,11 +57,6 @@ final class MmsViewModel: EventPublisher<MmsViewModel.Event> {
         Task { @MainActor in
             do {
                 asyncImageCookieManager.clearCookies()
-                
-                for key in scopedUserDefaults.dictionaryRepresentation().keys {
-                    scopedUserDefaults.removeObject(forKey: key)
-                }
-                
                 try await loginStateAdapter.logout()
             } catch {
                 print("\(error)")

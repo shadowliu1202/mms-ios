@@ -35,7 +35,7 @@ struct ProfileAuthView: View {
                 onVerified()
             case .wrongPassword:
                 showIncorrectHint = true
-            case .logout:
+            case .kickOut:
                 showLogoutAlert = true
             }
         }

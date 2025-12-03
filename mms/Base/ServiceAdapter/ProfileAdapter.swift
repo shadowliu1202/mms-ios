@@ -1,4 +1,6 @@
 import KMPNativeCoroutinesAsync
+import KMPNativeCoroutinesCombine
+import Combine
 import shared
 
 class ProfileAdapter {
@@ -7,9 +9,16 @@ class ProfileAdapter {
     init(profileService: ProfileAppService) {
         self.profileService = profileService
     }
-
-    func securityVerify(password: String) async throws -> Bool {
-        try await asyncFunction(for: profileService.securityVerify(password: password)).boolValue
+    
+    func hasSecureAccess() -> AnyPublisher<Bool, Never> {
+        createPublisher(for: profileService.hasSecureAccess())
+            .map(\.boolValue)
+            .assertNoFailure()
+            .eraseToAnyPublisher()
+    }
+    
+    func grantSecureAccess(password: String) async throws  {
+        try await asyncFunction(for: profileService.grantSecureAccess(password: password))
     }
 
     func getMemberDetails() async throws -> MemberDetails {
