@@ -16,17 +16,6 @@ class ProfileAdapter {
         try await asyncFunction(for: profileService.getMemberDetails())
     }
 
-    @available(*, deprecated, message: "use submitKyc by UploadedImage instead")
-    func submitKyc(cardFrontSource: FileSource, cardBackSource: FileSource?, selfieSource: FileSource) async throws {
-        try await asyncFunction(
-            for: profileService.submitKyc(
-                cardFrontSource: cardFrontSource,
-                cardBackSource: cardBackSource,
-                selfieSource: selfieSource
-            )
-        )
-    }
-    
     func submitKyc(cardFrontSource: UploadedImage, cardBackSource: UploadedImage?, selfieSource: UploadedImage) async throws {
         try await asyncFunction(
             for: profileService.submitKyc(

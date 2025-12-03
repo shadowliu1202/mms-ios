@@ -9699,7 +9699,6 @@
       }
     },
     "kyc_msg_image_incorrect_format" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
