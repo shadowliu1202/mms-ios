@@ -61,6 +61,7 @@ struct MmsNavigationStack: View {
             .promotionDestination(isDrawerOpen: $isDrawerOpen)
             .profileDestination(isDrawerOpen: $isDrawerOpen)
             .lobbyForgetPasswordDestination()
+            .resultDestination()
         }
         .animation(.default, value: vm.isLoggedIn)
         .agreementCover()

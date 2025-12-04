@@ -5,7 +5,6 @@ extension View {
         navigationDestination(for: ForgetPasswordRequestView.Destination.self) { _ in
             ForgetPasswordRequestView()
                 .forgetPasswordNewPasswordDestination()
-                .resultDestination()
         }
     }
 }
