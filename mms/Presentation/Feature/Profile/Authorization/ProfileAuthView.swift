@@ -131,7 +131,7 @@ private struct ProfileAuthContent: View {
                 Button {
                     navigateToForgetPassword()
                 } label: {
-                    Text("Forget Password")
+                    Text("accinfo_forget_password")
                         .themeFont(.body)
                         .bold()
                         .foregroundStyle(.themeColor(for: .primary))

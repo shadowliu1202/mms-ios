@@ -71,7 +71,7 @@ private struct PasswordLoginContent: View {
             VStack(spacing: 0) {
                 Image(.login)
                 Spacer().height(16)
-                Text("Login")
+                Text("common_login")
                     .themeFont(.title2)
                     .bold()
                 Spacer().height(24)
@@ -83,7 +83,7 @@ private struct PasswordLoginContent: View {
                     .onSubmit { focusState = .password }
                     .textFieldStyle(
                         OutlinedTextFieldStyle(
-                            title: "Phone or Email",
+                            title: "login_phone_or_email",
                             text: identity,
                             hasError: false
                         )
@@ -91,11 +91,11 @@ private struct PasswordLoginContent: View {
                     .mmsPopover(item: $loginError) { item in
                         let text: LocalizedStringKey = switch item {
                         case .incorrectIdentityOrPassword:
-                            "Incorrect Username or Password."
+                            "login_msg_incorrect_username_or_password"
                         case .accountForbidden:
-                            "For security reasons, your account has been frozen. Please contact Customer Service for assistance."
+                            "login_msg_account_frozen"
                         case .tryLater:
-                            "You have entered the incorrect password multiple times. For security reasons you may log in into your account after a couple of minutes. Please try again later."
+                            "login_msg_incorrect_password"
                         }
                         Group { Text(text) }
                             .presentationBackground(.themeColor(for: .statusWarning))
@@ -108,9 +108,9 @@ private struct PasswordLoginContent: View {
                         hintContent: {
                             Group {
                                 if identity.isEmpty {
-                                    Text("Mobile number exclude +63 or 0 (e.g., 9876543210), this field is required.")
+                                    Text("login_log_005")
                                 } else {
-                                    Text("Mobile number exclude +63 or 0 (e.g., 9876543210).")
+                                    Text("login_account_hint")
                                 }
                             }
                             .padding()
@@ -137,7 +137,7 @@ private struct PasswordLoginContent: View {
                 }
                 .textFieldStyle(
                     OutlinedTextFieldStyle(
-                        title: "Password",
+                        title: "common_password",
                         text: password,
                         hasError: false,
                         trailingView: Button {
@@ -165,7 +165,7 @@ private struct PasswordLoginContent: View {
                         }
                         .textFieldStyle(
                             OutlinedTextFieldStyle(
-                                title: "Verification Code",
+                                title: "login_verification_code",
                                 text: password,
                                 hasError: false
                             )
@@ -176,7 +176,7 @@ private struct PasswordLoginContent: View {
                             backgroundColor: .themeColor(for: .hintBackground),
                             hintContent: {
                                 Text(
-                                    "You have entered the incorrect Password multiple times. You now need to enter the Verification Code to log in."
+                                    "login_msg_incorrect_password_2"
                                 )
                                 .padding()
                                 .lineLimit(3, reservesSpace: true)
@@ -191,7 +191,7 @@ private struct PasswordLoginContent: View {
                     Spacer().height(16)
 
                     Button {} label: {
-                        Text("Unable to read the code? Request New Verification Code")
+                        Text("login_request_new_verification_code")
                             .themeFont(.body)
                             .bold()
                     }
@@ -201,7 +201,7 @@ private struct PasswordLoginContent: View {
 
                 Button { onLogin(identity, password, captcha) }
                     label: {
-                        Text(countDownSecond > .zero ? "Login (\(countDownSecond.components.seconds))" : "Login")
+                        Text(countDownSecond > .zero ? "Login (\(countDownSecond.components.seconds))" : "common_login")
                             .themeFont(.title3)
                             .bold()
                             .padding(12)
@@ -213,7 +213,7 @@ private struct PasswordLoginContent: View {
                 Spacer().height(16)
 
                 Button { onNavToOtpLogin() } label: {
-                    Text("OTP Login")
+                    Text("login_from_otp")
                         .themeFont(.body)
                         .bold()
                         .padding(4)
@@ -223,7 +223,7 @@ private struct PasswordLoginContent: View {
                 Spacer().height(16)
 
                 Button { onNavToForgetPassword() } label: {
-                    Text("Forget Password")
+                    Text("accinfo_forget_password")
                         .themeFont(.body)
                         .bold()
                         .padding(4)

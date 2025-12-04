@@ -59,7 +59,7 @@ struct ResultView: View {
                     .themeFont(.body)
                 Spacer().height(32)
                 Button { action() } label: {
-                    Text("OK")
+                    Text("common_ok")
                         .frame(maxWidth: .infinity)
                         .padding(12)
                 }

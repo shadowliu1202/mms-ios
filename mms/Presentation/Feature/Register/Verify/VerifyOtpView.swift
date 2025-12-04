@@ -4,6 +4,7 @@ import Theming
 struct VerifyOtpView: View {
     @Environment(\.showToast) var showToast
     @Environment(\.handleError) var handleError
+    @Environment(\.configuration) var config
     
     @State private var model = VerifyOtpModel()
     @State private var isConfirmLeavingShown: Bool = false
@@ -47,14 +48,14 @@ struct VerifyOtpView: View {
             }
         }
         .alert("common_service_unavailable", isPresented: $showServiceUnavailableAlert) {
-            Button("Confirm") {}
+            Button("common_confirm") {}
         } message: {
             Text("common_service_unavailable_try_again")
         }
-        .alert("Notice", isPresented: $showLimitReached) {
-            Button("OK") {}
+        .alert("common_tip_title_warm", isPresented: $showLimitReached) {
+            Button("common_ok") {}
         } message: {
-            Text("This Mobile Number has reached the Sending Limit. Please try again at 08:00 the next day.")
+            Text("common_mobile_send_limit \(config.timeZone.offsetFromMidnight())")
         }
         .confirmationDialog(
             "common_confirm_leaving_title",
@@ -84,7 +85,7 @@ private struct VerifyOtpContent: View {
             VStack {
                 Image(.mobileVerify)
                 Spacer().height(16)
-                Text("Confirm Your Phone")
+                Text("signup_signup_027")
                     .themeFont(.title2)
                     .bold()
                 Spacer().height(8)

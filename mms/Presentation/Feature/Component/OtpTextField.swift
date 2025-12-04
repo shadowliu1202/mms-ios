@@ -10,7 +10,7 @@ struct OtpTextField: View {
         TextField(
             "",
             text: $otp ?? "",
-            prompt: Text("Verification Code")
+            prompt: Text("login_verification_code")
                 .fontWeight(.regular)
                 .foregroundStyle(.themeColor(for: .textTertiary))
         )
@@ -22,7 +22,7 @@ struct OtpTextField: View {
                 trailingView: Button(
                     action: { onVerify(otp!) },
                     label: {
-                        Text("Verify")
+                        Text("common_verify")
                             .themeFont(.callout)
                             .fontWeight(.medium)
                             .padding(8)
@@ -41,7 +41,7 @@ struct OtpTextField: View {
         .themeFont(.headline)
         .bold()
         .mmsPopover(isPresented: $showIncorrectOtpHint) {
-            Group { Text("The verification code is incorrect!") }
+            Group { Text("signup_signup_033") }
                 .presentationBackground(.themeColor(for: .statusWarning))
                 .foregroundStyle(.themeColor(for: .onStatusWarning))
         }

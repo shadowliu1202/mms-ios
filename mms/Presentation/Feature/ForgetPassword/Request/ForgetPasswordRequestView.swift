@@ -16,6 +16,7 @@ struct ForgetPasswordRequestView: View {
     @Environment(\.handleError) var handleError
     @Environment(\.dismiss) var dismiss
     @Environment(\.navigator) var navigator
+    @Environment(\.configuration) var config
 
     @State private var model = ForgetPasswordRequestModel()
     @State private var showEmailLimitReached: Bool = false
@@ -63,18 +64,18 @@ struct ForgetPasswordRequestView: View {
             )
             .interactiveDismissDisabled()
         }
-        .alert("Notice", isPresented: $showEmailLimitReached) {
-            Button("OK") {}
+        .alert("common_kindly_remind", isPresented: $showEmailLimitReached) {
+            Button("common_ok") {}
         } message: {
-            Text("This Email has reached the Sending Limit. Please try again at 08:00 the next day.")
+            Text("common_email_send_limit \(config.timeZone.offsetFromMidnight())")
         }
-        .alert("Notice", isPresented: $showMobileLimitReached) {
-            Button("OK") {}
+        .alert("common_kindly_remind", isPresented: $showMobileLimitReached) {
+            Button("common_ok") {}
         } message: {
-            Text("This Mobile Number has reached the Sending Limit. Please try again at 08:00 the next day.")
+            Text("common_mobile_send_limit \(config.timeZone.offsetFromMidnight())")
         }
-        .alert("Notice", isPresented: $showServiceUnavailable) {
-            Button("OK") {}
+        .alert("common_kindly_remind", isPresented: $showServiceUnavailable) {
+            Button("common_ok") {}
         } message: {
             Text("common_service_unavailable_try_again")
         }
@@ -93,7 +94,7 @@ private struct ForgetPasswordRequestContent: View {
             VStack(spacing: 0) {
                 Image(.forgetPassword)
                 Spacer().height(12)
-                Text("Forget Password")
+                Text("accinfo_forget_password")
                     .themeFont(.title2)
                     .bold()
                 Spacer().height(32)
@@ -105,7 +106,7 @@ private struct ForgetPasswordRequestContent: View {
                     .onSubmit {}
                     .textFieldStyle(
                         OutlinedTextFieldStyle(
-                            title: "Phone or Email",
+                            title: "login_phone_or_email",
                             text: identity,
                             hasError: false
                         )
@@ -117,9 +118,9 @@ private struct ForgetPasswordRequestContent: View {
                         hintContent: {
                             Group {
                                 if identity.isEmpty {
-                                    Text("Mobile number exclude +63 or 0 (e.g., 9876543210), this field is required.")
+                                    Text("login_log_005")
                                 } else {
-                                    Text("Mobile number exclude +63 or 0 (e.g., 9876543210).")
+                                    Text("login_account_hint")
                                 }
                             }
                             .padding()
@@ -136,7 +137,7 @@ private struct ForgetPasswordRequestContent: View {
                     onLogin(identity)
                 }
                 label: {
-                    Text("Continue")
+                    Text("common_continue")
                         .themeFont(.title3)
                         .bold()
                         .padding(12)

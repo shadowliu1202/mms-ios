@@ -7,7 +7,7 @@ struct MenuBalanceView: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 2) {
-            Text("₱")
+            Text(String(stringLiteral: "₱"))
                 .foregroundStyle(isBalanceZero ? .themeColor(for: .statusWarning) : .themeColor(for: .textPrimary))
             if displayBalance {
                 if let balance {

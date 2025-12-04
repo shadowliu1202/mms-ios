@@ -4,6 +4,7 @@ import Theming
 struct OtpLoginVerificationView: View {
     @Environment(\.showToast) var showToast
     @Environment(\.handleError) var handleError
+    @Environment(\.configuration) var config
 
     @State private var model: OtpLoginVerificationModel
     @State var showIncorrectOtpHint: Bool = false
@@ -41,19 +42,19 @@ struct OtpLoginVerificationView: View {
             onVerify: { model.verifyOtp($0) }
         )
         .alert("common_service_unavailable", isPresented: $showServiceUnavailableAlert) {
-            Button("Confirm") {}
+            Button("common_confirm") {}
         } message: {
             Text("common_service_unavailable_try_again")
         }
-        .alert("Notice", isPresented: $showEmailLimitReached) {
-            Button("OK") {}
+        .alert("common_kindly_remind", isPresented: $showEmailLimitReached) {
+            Button("common_ok") {}
         } message: {
-            Text("This Email has reached the Sending Limit. Please try again at 08:00 the next day.")
+            Text("common_email_send_limit \(config.timeZone.offsetFromMidnight())")
         }
-        .alert("Notice", isPresented: $showMobileLimitReached) {
-            Button("OK") {}
+        .alert("common_kindly_remind", isPresented: $showMobileLimitReached) {
+            Button("common_ok") {}
         } message: {
-            Text("This Mobile Number has reached the Sending Limit. Please try again at 08:00 the next day.")
+            Text("common_mobile_send_limit \(config.timeZone.offsetFromMidnight())")
         }
         .onConsume(model, handleError) { event in
             switch event {
@@ -95,7 +96,7 @@ private struct OtpLoginVerificationContent: View {
             VStack {
                 Image(.key)
                 Spacer().height(16)
-                Text("Security Verification")
+                Text("accinfo_security_verification")
                     .themeFont(.title2)
                     .bold()
                 Spacer().height(8)
