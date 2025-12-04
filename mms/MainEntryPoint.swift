@@ -19,7 +19,7 @@ struct MainEntryPoint {
 private struct TestApp: App {
     var body: some Scene {
         WindowGroup {
-            Text("testing")
+            Text(verbatim: "testing")
         }
     }
 }

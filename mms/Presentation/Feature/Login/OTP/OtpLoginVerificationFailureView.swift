@@ -18,7 +18,7 @@ struct OtpLoginVerificationFailureView: View {
                 .themeFont(.body)
             Spacer().height(24)
             Button { onDismiss() } label: {
-                Text("Confirm")
+                Text("common_confirm")
                     .bold()
                     .frame(maxWidth: .infinity)
                     .padding(12)

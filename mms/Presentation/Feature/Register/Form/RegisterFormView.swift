@@ -18,6 +18,7 @@ struct RegisterFormView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.showToast) var showToast
     @Environment(\.handleError) var handleError
+    @Environment(\.configuration) var config
 
     @State private var model = RegisterFormModel()
     @State private var showAccountTakenHint: Bool = false
@@ -60,8 +61,8 @@ struct RegisterFormView: View {
                     navigator.append(
                         ResultView.Destination(
                             image: .success,
-                            title: "Account Successfully Created",
-                            message: "You will be redirected to the SP  homepage in 30 seconds.",
+                            title: "signup_signup_034",
+                            message: "signup_success_content \("30")",
                             action: { navigator.popToRoot() }
                         )
                     )
@@ -71,8 +72,8 @@ struct RegisterFormView: View {
                     navigator.append(
                         ResultView.Destination(
                             image: .failure,
-                            title: "Account Creation Failed...",
-                            message: "Please try to sign-up again after ensuring that your contact info is true and valid.",
+                            title: "signup_failure_title",
+                            message: "signup_failure_content",
                             action: { navigator.popToRoot() }
                         )
                     )
@@ -81,19 +82,19 @@ struct RegisterFormView: View {
             .interactiveDismissDisabled()
         }
         .alert("common_service_unavailable", isPresented: $showServiceUnavailableAlert) {
-            Button("Confirm") {}
+            Button("common_confirm") {}
         } message: {
             Text("common_service_unavailable_try_again")
         }
-        .alert("Notice", isPresented: $showUnusualActivityAlert) {
-            Button("Confirm") { dismiss() }
+        .alert("common_kindly_remind", isPresented: $showUnusualActivityAlert) {
+            Button("common_confirm") { dismiss() }
         } message: {
-            Text("We have detected unusual activity. Please try again later.")
+            Text("signup_unusual_activity")
         }
-        .alert("Notice", isPresented: $showLimitReached) {
-            Button("OK") {}
+        .alert("common_kindly_remind", isPresented: $showLimitReached) {
+            Button("common_ok") {}
         } message: {
-            Text("This Mobile Number has reached the Sending Limit. Please try again at 08:00 the next day.")
+            Text("common_mobile_send_limit \(config.timeZone.offsetFromMidnight())")
         }
         .onConsume(model, handleError) { event in
             switch event {
@@ -299,8 +300,8 @@ private struct RegisterFormContent: View {
                 .textFieldStyle(
                     OutlinedTextFieldStyle(
                         title: "common_phone_number",
-                        placeholder: "e.g., 9876543210",
-                        prefix: "+63",
+                        placeholder: "signup_mobile_placeholder",
+                        prefix: mobilePrefix,
                         text: mobile ?? "",
                         hasError: mobileVerification != nil && mobileVerification != .valid
                     )

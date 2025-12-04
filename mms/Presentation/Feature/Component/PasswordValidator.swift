@@ -70,7 +70,7 @@ struct PasswordTextField: View {
         .textContentType(.newPassword)
         .textFieldStyle(
             OutlinedTextFieldStyle(
-                title: "Password",
+                title: "common_password",
                 text: password ?? "",
                 hasError: !verification.isEmpty && !verification.contains(.valid),
                 trailingView: Button {
@@ -96,7 +96,7 @@ struct PasswordTextField: View {
     private func passwordVerificationContent(verification: [PasswordValidator.Verification]) -> some View {
         Group {
             VStack(alignment: .leading) {
-                Text("Password Requirements")
+                Text("signup_password_hint")
                     .themeFont(.headline)
                     .bold()
                     .foregroundStyle(.themeColor(for: .textPrimary))
@@ -104,13 +104,13 @@ struct PasswordTextField: View {
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(alignment: .top) {
                         Text(verbatim: "\u{2022}")
-                        Text("Must be 6–12 characters long, using a combination of letters and numbers.")
+                        Text("signup_password_hint_001")
                             .lineLimit(2, reservesSpace: true)
                     }
                     .foregroundStyle(firstTextStyle(verification))
                     HStack(alignment: .top) {
                         Text(verbatim: "\u{2022}")
-                        Text("Cannot contain the following symbols: #, $, %")
+                        Text("signup_password_hint_002")
                     }
                     .foregroundStyle(secondTextStyle(verification))
                 }
@@ -159,7 +159,7 @@ struct ConfirmPasswordTextField: View {
         .textContentType(.newPassword)
         .textFieldStyle(
             OutlinedTextFieldStyle(
-                title: "Confirm Password",
+                title: "common_password_2",
                 text: confirmPassword ?? "",
                 hasError: verification != nil && verification != .valid,
                 trailingView: Button {
@@ -181,7 +181,7 @@ struct ConfirmPasswordTextField: View {
                 Group {
                     switch verification {
                     case .notEqual:
-                        Text("Both Password entries are not the same.")
+                        Text("signup_password_confirm_error")
                     case .valid, nil:
                         EmptyView()
                     }

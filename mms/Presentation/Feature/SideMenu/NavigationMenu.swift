@@ -120,7 +120,7 @@ struct DrawerContent: View {
 
                         menuItem(
                             icon: .chatClose,
-                            text: "Promotion",
+                            text: "common_promotion",
                             onTap: {
                                 onNavigate(PromotionView.Destination())
                                 isDrawerOpen.toggle()
@@ -147,7 +147,7 @@ struct DrawerContent: View {
 
                         menuItem(
                             icon: .accountInfo,
-                            text: "Account",
+                            text: "accinfo_account",
                             onTap: {
                                 onEnterProfile()
                                 isDrawerOpen.toggle()

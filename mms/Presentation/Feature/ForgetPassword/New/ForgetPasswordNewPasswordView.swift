@@ -67,7 +67,7 @@ private struct ForgetPasswordNewPasswordContent: View {
             VStack(spacing: 0) {
                 Image(.forgetPassword)
                 Spacer().height(12)
-                Text("Set Up New Password")
+                Text("accinfo_setup_password")
                     .themeFont(.title2)
                     .bold()
                 Spacer().height(32)
@@ -102,7 +102,7 @@ private struct ForgetPasswordNewPasswordContent: View {
                     onSubmit(password!)
                 }
                 label: {
-                    Text("Set Up")
+                    Text("common_setup")
                         .themeFont(.title3)
                         .bold()
                         .padding(12)
