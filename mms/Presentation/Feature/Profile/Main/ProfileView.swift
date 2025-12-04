@@ -20,6 +20,7 @@ struct ProfileView: View {
     @Environment(\.backToHome) var backToHome
     @Environment(\.navigator) var navigator
     @Environment(\.enterKyc) var enterKyc
+    @Environment(\.handleError) var handleError
     @Environment(MmsViewModel.self) var mmsViewModel
     @State private var model = ProfileModel()
 
@@ -36,6 +37,7 @@ struct ProfileView: View {
             navigateToChangePassword: { navigator.append(ResetPasswordRequestView.Destination()) }
         )
         .task { await model.initialize() }
+        .onConsume(model, handleError)
     }
 }
 
