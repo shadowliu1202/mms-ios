@@ -6,7 +6,6 @@ extension View {
     func registerDestination() -> some View {
         navigationDestination(for: RegisterFormView.Destination.self) { _ in
             RegisterFormView()
-                .resultDestination()
         }
     }
 }
@@ -58,14 +57,7 @@ struct RegisterFormView: View {
                 onClose: { isVerifyingMobile = false },
                 onVerified: {
                     isVerifyingMobile = false
-                    navigator.append(
-                        ResultView.Destination(
-                            image: .success,
-                            title: "signup_signup_034",
-                            message: "signup_success_content \("30")",
-                            action: { navigator.popToRoot() }
-                        )
-                    )
+                    navigator.append(RegisterSuccessView.Destination())
                 },
                 onFailed: {
                     isVerifyingMobile = false
@@ -190,12 +182,6 @@ private struct RegisterFormContent: View {
 
     @ViewBuilder
     private func formContent() -> some View {
-        let isSubmitEnabled = isFieldsValid &&
-            verification.contains(.valid) &&
-            confirmVerification == .valid &&
-            isTermsOfUseAgreed &&
-            isPrivacyPolicyAgreed
-
         VStack(spacing: 32) {
             fields()
 
@@ -213,8 +199,16 @@ private struct RegisterFormContent: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.gradient())
-            .disabled(!isSubmitEnabled)
+            .disabled(!isSubmitEnabled())
         }
+    }
+
+    private func isSubmitEnabled() -> Bool {
+        isFieldsValid &&
+            verification.contains(.valid) &&
+            confirmVerification == .valid &&
+            isTermsOfUseAgreed &&
+            isPrivacyPolicyAgreed
     }
 
     @ViewBuilder
@@ -286,6 +280,8 @@ private struct RegisterFormContent: View {
                 .textContentType(.telephoneNumber)
                 .keyboardType(.numberPad)
                 .focused($focusState, equals: .mobile)
+                .submitLabel(.done)
+                .onSubmit { if isSubmitEnabled() { onSubmit(firstName!, lastName!, password!, mobile!) } }
                 .toolbar {
                     if focusState == .mobile {
                         ToolbarItemGroup(placement: .keyboard) {

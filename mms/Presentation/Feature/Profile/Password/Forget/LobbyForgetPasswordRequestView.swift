@@ -7,7 +7,6 @@ extension View {
         navigationDestination(for: LobbyForgetPasswordRequestView.Destination.self) { _ in
             LobbyForgetPasswordRequestView()
                 .resetNewPasswordDestination()
-                .resultDestination()
         }
     }
 }

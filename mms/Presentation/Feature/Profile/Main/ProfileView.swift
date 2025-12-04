@@ -9,7 +9,6 @@ extension View {
                 .resetPasswordDestination()
                 .oldEmailDestination()
                 .newEmailDestination()
-                .resultDestination()
         }
     }
 }
