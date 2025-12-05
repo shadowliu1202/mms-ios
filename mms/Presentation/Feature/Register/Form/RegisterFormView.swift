@@ -24,20 +24,14 @@ struct RegisterFormView: View {
     @State private var showUnusualActivityAlert: Bool = false
     @State private var showServiceUnavailableAlert: Bool = false
     @State private var showLimitReached: Bool = false
-    @State private var isVerifyingMobile: Bool = false
+    @State private var verifyingMobile: String? = nil
 
     var body: some View {
         RegisterFormContent(
+            locale: config.accountLocale,
             otpStatus: model.otpStatus,
-            firstName: $model.firstName,
-            firstNameVerification: model.firstNameVerification,
-            lastName: $model.lastName,
-            lastNameVerification: model.lastNameVerification,
             mobilePrefix: model.mobilePrefix,
-            mobile: $model.mobile,
-            mobileVerification: model.mobileVerification,
             showAccountTakenHint: $showAccountTakenHint,
-            isFieldsValid: model.isFieldsValid,
             onSubmit: { firstName, lastName, password, mobile in
                 model.submit(
                     firstName: firstName,
@@ -50,17 +44,17 @@ struct RegisterFormView: View {
             onNavigateToTermsOfUse: { navigator.append(TermsOfUseScreen.Destination()) },
             onNavigateToPrivacyPolicy: { navigator.append(PrivacyPolicyScreen.Destination()) }
         )
-        .task { model.initalize() }
-        .adaptiveSheet(isPresented: $isVerifyingMobile) {
-            VerifyOtpView(
-                mobile: model.mobile ?? "",
-                onClose: { isVerifyingMobile = false },
+        .task { model.initialize() }
+        .adaptiveSheet(isPresented: Binding(get: { verifyingMobile != nil }, set: { _ in verifyingMobile = nil })) {
+            RegisterVerifyOtpView(
+                mobile: verifyingMobile ?? "",
+                onClose: { verifyingMobile = nil },
                 onVerified: {
-                    isVerifyingMobile = false
+                    verifyingMobile = nil
                     navigator.append(RegisterSuccessView.Destination())
                 },
                 onFailed: {
-                    isVerifyingMobile = false
+                    verifyingMobile = nil
                     navigator.append(
                         ResultView.Destination(
                             image: .failure,
@@ -92,9 +86,9 @@ struct RegisterFormView: View {
             switch event {
             case .accountHasBeenCreated:
                 showAccountTakenHint = true
-            case .proceedOtpVerification:
+            case let .proceedOtpVerification(mobile):
                 showToast(.init(text: "common_otp_send_success"))
-                isVerifyingMobile = true
+                verifyingMobile = mobile
             case .underMaintenance:
                 showServiceUnavailableAlert = true
             case .overDailyLimit:
@@ -103,6 +97,36 @@ struct RegisterFormView: View {
                 showUnusualActivityAlert = true
             }
         }
+    }
+}
+
+private enum NameVerification {
+    case empty, formatError, valid
+
+    static func verify(_ name: String?) -> NameVerification? {
+        guard let name else { return nil }
+        if name.isEmpty { return .empty }
+
+        if RealName.companion.validator().validate(name: name) != RealNamePatternVerifyStatus.Pass() {
+            return .formatError
+        }
+
+        return .valid
+    }
+}
+
+private enum MobileVerification {
+    case empty, formatError, valid
+
+    static func verify(locale: SupportLocale, _ mobile: String?) -> MobileVerification? {
+        guard let mobile else { return nil }
+        if mobile.isEmpty { return .empty }
+
+        if Account.PhoneCompanion().verify(phone: mobile, locale: locale) != .none {
+            return .formatError
+        }
+
+        return .valid
     }
 }
 
@@ -120,22 +144,21 @@ private struct RegisterFormContent: View {
     @State private var isPasswordVisible = false
     @State private var isConfirmPasswordVisible = false
     @State private var isPrivacyPolicyAgreed = false
+    @State private var password: String?
+    @State private var verification: [PasswordValidator.Verification] = []
+    @State private var confirmPassword: String?
+    @State private var confirmVerification: PasswordValidator.ConfirmVerification?
+    @State private var firstName: String?
+    @State private var firstNameVerification: NameVerification?
+    @State private var lastName: String?
+    @State private var lastNameVerification: NameVerification?
+    @State private var mobile: String?
+    @State private var mobileVerification: MobileVerification?
 
-    @State var password: String?
-    @State var verification: [PasswordValidator.Verification] = []
-    @State var confirmPassword: String?
-    @State var confirmVerification: PasswordValidator.ConfirmVerification?
-
+    let locale: SupportLocale
     let otpStatus: OtpStatus?
-    @Binding var firstName: String?
-    let firstNameVerification: RegisterFormModel.NameVerification?
-    @Binding var lastName: String?
-    let lastNameVerification: RegisterFormModel.NameVerification?
     let mobilePrefix: String?
-    @Binding var mobile: String?
-    let mobileVerification: RegisterFormModel.MobileVerification?
     @Binding var showAccountTakenHint: Bool
-    let isFieldsValid: Bool
 
     var onSubmit: (_ firstName: String, _ lastName: String, _ password: String, _ mobile: String) -> Void = { _, _, _, _ in }
     var onPopBack: () -> Void = {}
@@ -204,9 +227,11 @@ private struct RegisterFormContent: View {
     }
 
     private func isSubmitEnabled() -> Bool {
-        isFieldsValid &&
+        firstNameVerification == .valid &&
+            lastNameVerification == .valid &&
             verification.contains(.valid) &&
             confirmVerification == .valid &&
+            mobileVerification == .valid &&
             isTermsOfUseAgreed &&
             isPrivacyPolicyAgreed
     }
@@ -233,6 +258,7 @@ private struct RegisterFormContent: View {
                     backgroundColor: .themeColor(for: .statusFailed),
                     hintContent: { nameVerificationContent(verification: firstNameVerification) }
                 )
+                .onChange(of: firstName) { firstNameVerification = NameVerification.verify(firstName) }
 
             TextField("", text: $lastName ?? "")
                 .textContentType(.familyName)
@@ -253,6 +279,7 @@ private struct RegisterFormContent: View {
                     backgroundColor: .themeColor(for: .statusFailed),
                     hintContent: { nameVerificationContent(verification: lastNameVerification) }
                 )
+                .onChange(of: lastName) { lastNameVerification = NameVerification.verify(lastName) }
 
             PasswordTextField(
                 password: $password,
@@ -327,11 +354,14 @@ private struct RegisterFormContent: View {
                         .presentationBackground(.themeColor(for: .statusWarning))
                         .foregroundStyle(.themeColor(for: .onStatusWarning))
                 }
+                .onChange(of: mobile) {
+                    mobileVerification = MobileVerification.verify(locale: locale, mobile)
+                }
         }
     }
 
     @ViewBuilder
-    private func nameVerificationContent(verification: RegisterFormModel.NameVerification?) -> some View {
+    private func nameVerificationContent(verification: NameVerification?) -> some View {
         Group {
             switch verification {
             case .empty:
@@ -402,48 +432,30 @@ private struct RegisterFormContent: View {
 
 #Preview {
     RegisterFormContent(
+        locale: Philippines(),
         otpStatus: nil,
-        firstName: .constant(nil),
-        firstNameVerification: .valid,
-        lastName: .constant(nil),
-        lastNameVerification: .valid,
         mobilePrefix: nil,
-        mobile: .constant(nil),
-        mobileVerification: nil,
         showAccountTakenHint: .constant(false),
-        isFieldsValid: false
     )
     .environment(\.theme, .default)
 }
 
 #Preview {
     RegisterFormContent(
+        locale: Philippines(),
         otpStatus: .init(isSmsActive: false, isMailActive: true),
-        firstName: .constant(nil),
-        firstNameVerification: .valid,
-        lastName: .constant(nil),
-        lastNameVerification: .valid,
         mobilePrefix: nil,
-        mobile: .constant(nil),
-        mobileVerification: nil,
         showAccountTakenHint: .constant(false),
-        isFieldsValid: false
     )
     .environment(\.theme, .default)
 }
 
 #Preview {
     RegisterFormContent(
+        locale: Philippines(),
         otpStatus: .init(isSmsActive: true, isMailActive: true),
-        firstName: .constant(nil),
-        firstNameVerification: .valid,
-        lastName: .constant(nil),
-        lastNameVerification: .valid,
         mobilePrefix: nil,
-        mobile: .constant(nil),
-        mobileVerification: nil,
         showAccountTakenHint: .constant(false),
-        isFieldsValid: false
     )
     .environment(\.theme, .default)
 }

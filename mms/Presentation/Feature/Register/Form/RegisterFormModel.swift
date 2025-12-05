@@ -5,19 +5,7 @@ import shared
 @Observable
 class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
     enum Event {
-        case proceedOtpVerification, accountHasBeenCreated, underMaintenance, overDailyLimit, frequentRequest
-    }
-
-    enum NameVerification {
-        case empty, formatError, valid
-    }
-
-    enum PasswordVerification {
-        case empty, formatError, valid
-    }
-
-    enum PasswordConfirmVerification {
-        case empty, notEqual, valid
+        case proceedOtpVerification(mobile: String), accountHasBeenCreated, underMaintenance, overDailyLimit, frequentRequest
     }
 
     enum MobileVerification {
@@ -30,61 +18,12 @@ class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
 
     private(set) var otpStatus: OtpStatus? = nil
 
-    func initalize() {
+    func initialize() {
         otpStatus = .init(isSmsActive: true, isMailActive: true) // TODO: Fetch Api
-    }
-
-    var firstName: String?
-    var firstNameVerification: NameVerification? {
-        guard let firstName else { return nil }
-        if firstName.isEmpty { return .empty }
-
-        if RealName.companion.validator().validate(name: firstName) != RealNamePatternVerifyStatus.Pass() {
-            return .formatError
-        }
-
-        return .valid
-    }
-
-    var lastName: String?
-    var lastNameVerification: NameVerification? {
-        guard let lastName else { return nil }
-        if lastName.isEmpty { return .empty }
-
-        if RealName.companion.validator().validate(name: lastName) != RealNamePatternVerifyStatus.Pass() {
-            return .formatError
-        }
-
-        return .valid
     }
 
     var mobilePrefix: String {
         "+\(MobileNumberFormatCompanion().create(locale: brandConfiguration.defaultLocale).areaCode())"
-    }
-
-    var mobile: String?
-    var mobileVerification: MobileVerification? {
-        guard let mobile else { return nil }
-        if mobile.isEmpty { return .empty }
-
-        if Account.PhoneCompanion().verify(phone: mobile, locale: brandConfiguration.defaultLocale) != .none {
-            return .formatError
-        }
-
-        return .valid
-    }
-
-    var isFieldsValid: Bool {
-        guard let firstNameVerification,
-              let lastNameVerification,
-              let mobileVerification
-        else {
-            return false
-        }
-
-        return firstNameVerification == .valid &&
-            lastNameVerification == .valid &&
-            mobileVerification == .valid
     }
 
     func submit(firstName: String, lastName: String, password: String, mobile: String) {
@@ -98,7 +37,7 @@ class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
                     password: .init(value: password)
                 )
 
-                publisher = .event(.proceedOtpVerification)
+                publisher = .event(.proceedOtpVerification(mobile: mobile))
             } catch let nsError as NSError {
                 switch nsError.kotlinException {
                 case let exception as RegistrationException:
