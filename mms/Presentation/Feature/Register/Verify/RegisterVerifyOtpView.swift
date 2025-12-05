@@ -1,12 +1,12 @@
 import SwiftUI
 import Theming
 
-struct VerifyOtpView: View {
+struct RegisterVerifyOtpView: View {
     @Environment(\.showToast) var showToast
     @Environment(\.handleError) var handleError
     @Environment(\.configuration) var config
     
-    @State private var model = VerifyOtpModel()
+    @State private var model = RegisterVerifyOtpModel()
     @State private var isConfirmLeavingShown: Bool = false
     @State private var showLimitReached: Bool = false
     @State private var showServiceUnavailableAlert: Bool = false
@@ -19,9 +19,7 @@ struct VerifyOtpView: View {
     let onFailed: () -> Void
 
     var body: some View {
-        VerifyOtpContent(
-            otp: $model.otp,
-            otpVerification: model.otpVerification,
+        RegisterVerifyOtpContent(
             showIncorrectOtpHint: $showIncorrectOtpHint,
             mobile: mobile,
             nextOtpAvailableTime: nextOtpAvailableTime,
@@ -69,9 +67,8 @@ struct VerifyOtpView: View {
     }
 }
 
-private struct VerifyOtpContent: View {
-    @Binding var otp: String?
-    let otpVerification: Bool
+private struct RegisterVerifyOtpContent: View {
+    @State var otp: String?
     @Binding var showIncorrectOtpHint: Bool
 
     let mobile: String
@@ -111,6 +108,6 @@ private struct VerifyOtpContent: View {
 }
 
 #Preview {
-    VerifyOtpView(mobile: "123456789", onClose: {}, onVerified: {},onFailed: {})
+    RegisterVerifyOtpView(mobile: "123456789", onClose: {}, onVerified: {},onFailed: {})
         .environment(\.theme, .default)
 }

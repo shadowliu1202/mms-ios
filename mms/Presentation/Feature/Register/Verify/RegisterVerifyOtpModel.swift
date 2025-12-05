@@ -3,7 +3,7 @@ import Foundation
 import shared
 
 @Observable
-class VerifyOtpModel: EventPublisher<VerifyOtpModel.Event> {
+class RegisterVerifyOtpModel: EventPublisher<RegisterVerifyOtpModel.Event> {
     enum Event {
         case resent,
              resendLimitExceeded,
@@ -16,11 +16,6 @@ class VerifyOtpModel: EventPublisher<VerifyOtpModel.Event> {
 
     @ObservationIgnored @Injected(\.asyncScheduler) private var asyncScheduler
     @ObservationIgnored @Injected(\.registerAdapter) private var registerAdapter
-
-    var otp: String?
-    var otpVerification: Bool {
-        otp?.count == 6 && otp?.allSatisfy(\.isNumber) == true
-    }
 
     func resendOtp() {
         asyncScheduler.create { [unowned self] in
