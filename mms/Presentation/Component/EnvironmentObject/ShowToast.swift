@@ -1,10 +1,10 @@
 import SwiftUI
 
 struct ShowToast {
-    typealias Action = (ToastItem) -> Void
+    typealias Action = (ToastConfig) -> Void
     let action: Action
-    func callAsFunction(_ toastItem: ToastItem) {
-        action(toastItem)
+    func callAsFunction(_ toastConfig: ToastConfig) {
+        action(toastConfig)
     }
 }
 

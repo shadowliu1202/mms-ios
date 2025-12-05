@@ -24,7 +24,7 @@ struct CustomerServiceView: View {
     @Environment(\.dismiss) var dismiss
     @Bindable var customerServiceModel: CustomerServiceModel
     @State var showServiceUnavailable: Bool = false
-    @State private var toastItem: ToastItem?
+    @State private var toastConfig: ToastConfig?
     @State var path = NavigationPath()
 
     var body: some View {
@@ -39,15 +39,15 @@ struct CustomerServiceView: View {
         .onAppear { customerServiceModel.autoRead(enable: true) }
         .onDisappear { customerServiceModel.autoRead(enable: false) }
         .onHandleError { error in handleError(error) }
-        .simpleToast(
-            item: $toastItem,
-            options: .init(
-                alignment: .bottom,
-                hideAfter: 2,
-                modifierType: .slide
-            ),
-            content: { ToastView(item: $0) }
-        )
+//        .simpleToast(
+//            item: $toastItem,
+//            options: .init(
+//                alignment: .bottom,
+//                hideAfter: 2,
+//                modifierType: .slide
+//            ),
+//            content: { _ in /*ToastView(item: $0)*/ }
+//        )
         .environment(customerServiceModel)
         .onConsume(customerServiceModel, .init { handleError($0) }) { event in
             switch event {
@@ -91,7 +91,7 @@ struct CustomerServiceView: View {
     }
 
     func handleError(_ error: Error) {
-        toastItem = .init(text: "\(error.localizedDescription)", type: .error)
+//        toastItem = .init(text: "\(error.localizedDescription)", type: .error)
     }
 }
 

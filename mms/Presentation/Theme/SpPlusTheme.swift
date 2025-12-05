@@ -22,12 +22,16 @@ extension Theme {
             .background: ThemeColor(lightColor: .white, darkColor: .white),
             .topBarBackground: ThemeColor(lightColor: .white.opacity(0.9), darkColor: .white.opacity(0.9)),
             .border: ThemeColor(lightColor: .border, darkColor: .border),
+            .statusGeneral: ThemeColor(lightColor: .statusGeneral, darkColor: .statusGeneral),
+            .onStatusGeneral: ThemeColor(lightColor: .onStatusGeneral, darkColor: .onStatusGeneral),
             .statusFailed: ThemeColor(lightColor: .statusFailed, darkColor: .statusFailed),
             .onStatusFailed: ThemeColor(lightColor: .onStatusFailed, darkColor: .onStatusFailed),
             .statusWarning: ThemeColor(lightColor: .statusWarning, darkColor:.statusWarning),
             .onStatusWarning: ThemeColor(lightColor: .onStatusWarning, darkColor: .onStatusWarning),
             .statusSuccess: ThemeColor(lightColor: .statusSuccess, darkColor:.statusSuccess),
             .onStatusSuccess: ThemeColor(lightColor: .onStatusSuccess, darkColor: .onStatusSuccess),
+            .statusInfo: ThemeColor(lightColor: .statusInfo, darkColor: .statusInfo),
+            .onStatusInfo: ThemeColor(lightColor: .onStatusInfo, darkColor: .onStatusInfo),
             .hintBackground: ThemeColor(lightColor: .hintBackground, darkColor: .hintBackground)
         ]
         let fonts: Theme.FontMap = [

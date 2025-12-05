@@ -42,7 +42,14 @@ struct NewEmailConfirmationView: View {
             case .emailSendLimitExceeded:
                 showEmailLimitReached = true
             case .success:
-                showToast(.init(text: "common_otp_send_success"))
+                showToast(
+                    .init(
+                        image: .key,
+                        content: "common_otp_send_success",
+                        type: .general,
+                        position: .center
+                    )
+                )
                 isVerificationShow = true
             case .underMaintenance:
                 showServiceUnavailable = true

@@ -59,7 +59,14 @@ struct OtpLoginVerificationView: View {
         .onConsume(model, handleError) { event in
             switch event {
             case .resent:
-                showToast(.init(text: "common_otp_send_success"))
+                showToast(
+                    .init(
+                        image: .key,
+                        content: "common_otp_send_success",
+                        type: .general,
+                        position: .center
+                    )
+                )
                 nextOtpAvailableTime = .init().addingTimeInterval(BrandConfiguration.OTP_RESENT_INTERVAL_SECONDS)
             case .verified:
                 onClose()
@@ -68,7 +75,14 @@ struct OtpLoginVerificationView: View {
             case .incorrect:
                 showIncorrectOtpHint = true
             case .resendLimitExceeded:
-                showToast(.init(text: "common_otp_send_fail"))
+                showToast(
+                    .init(
+                        image: .key,
+                        content: "common_otp_send_fail",
+                        type: .error,
+                        position: .center
+                    )
+                )
             case .emailDailyResendLimitExceeded:
                 showEmailLimitReached = true
             case .mobileDailyResendLimitExceeded:

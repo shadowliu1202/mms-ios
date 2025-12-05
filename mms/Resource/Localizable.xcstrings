@@ -9420,7 +9420,6 @@
       }
     },
     "kyc_form_image_upload_successful" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {

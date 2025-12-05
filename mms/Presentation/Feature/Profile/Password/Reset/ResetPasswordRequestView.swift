@@ -40,7 +40,14 @@ struct ResetPasswordRequestView: View {
             case .mobileSendLimitExceeded:
                 showMobileLimitReached = true
             case let .success(accountType):
-                showToast(.init(text: "common_otp_send_success"))
+                showToast(
+                    .init(
+                        image: .key,
+                        content: "common_otp_send_success",
+                        type: .general,
+                        position: .center
+                    )
+                )
                 verifyingIdentity = switch accountType {
                 case .email: contact!.email
                 case .mobile: contact!.mobile

@@ -5,7 +5,7 @@ import shared
 @Observable
 class IdentityVerificationModel: EventPublisher<IdentityVerificationModel.Event> {
     enum Event {
-        case success, fileNotSupported
+        case success, fileNotSupported, fileUploaded
     }
 
     enum UploadState {
@@ -35,6 +35,7 @@ class IdentityVerificationModel: EventPublisher<IdentityVerificationModel.Event>
             do {
                 uploadStates[type] = .uploading(image)
                 uploadStates[type] = try await .uploaded(image, imageAdapter.upload(data: image))
+                publisher = .event(.fileUploaded)
             } catch let nsError as NSError {
                 uploadStates[type] = .pending
                 
