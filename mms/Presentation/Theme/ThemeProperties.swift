@@ -17,12 +17,16 @@ extension ThemeColorStyle {
     static let background: Self = .init(name: "background")
     static let topBarBackground: Self = .init(name: "topBarBackground")
     static let border: Self = .init(name: "border")
+    static let statusGeneral: Self = .init(name: "statusGeneral")
+    static let onStatusGeneral: Self = .init(name: "onStatusGeneral")
     static let statusFailed: Self = .init(name: "statusFailed")
     static let onStatusFailed: Self = .init(name: "onStatusFailed")
     static let statusWarning: Self = .init(name: "statusWarning")
     static let onStatusWarning: Self = .init(name: "onStatusWarning")
     static let statusSuccess: Self = .init(name: "statusSuccess")
     static let onStatusSuccess: Self = .init(name: "onStatusSuccess")
+    static let statusInfo: Self = .init(name: "statusInfo")
+    static let onStatusInfo: Self = .init(name: "onStatusInfo")
     static let hintBackground: Self = .init(name: "hintBackground")
     
 }

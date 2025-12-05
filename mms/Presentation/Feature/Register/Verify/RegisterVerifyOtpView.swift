@@ -30,13 +30,27 @@ struct RegisterVerifyOtpView: View {
         .onConsume(model, handleError) { event in
             switch event {
             case .resent:
-                showToast(.init(text: "common_otp_send_success"))
+                showToast(
+                    .init(
+                        image: .key,
+                        content: "common_otp_send_success",
+                        type: .general,
+                        position: .center
+                    )
+                )
             case .verified:
                 onVerified()
             case .failed:
                 onFailed()
             case .resendLimitExceeded:
-                showToast(.init(text: "common_otp_send_fail"))
+                showToast(
+                    .init(
+                        image: .key,
+                        content: "common_otp_send_fail",
+                        type: .error,
+                        position: .center
+                    )
+                )
             case .dailyResendLimitExceeded:
                 showLimitReached = true
             case .underMaintenance:

@@ -5,7 +5,6 @@ import SwiftUI
 
 struct ContentView: View {
     @Environment(MmsViewModel.self) var mmsViewModel
-    @State private var toastItem: ToastItem?
     @State private var isDrawerOpen = false
     @State var path = NavigationPath()
     @State private var selectedNavigationItem: RootDestination = .home
@@ -24,21 +23,7 @@ struct ContentView: View {
         .onChange(of: mmsViewModel.isLoggedIn) { oldValue, newValue in if oldValue, !newValue { mmsViewModel.logout() } }
         .onHandleError { handleError($0) }
         .onNavigator({ path.append($0) }, { path.removeLast(path.count) }, { path.removeLast($0) })
-        .onShowToast { item in
-            toastManager.show(
-                position: .top(adaptForDynamicIsland: false),
-                backgroundColor: .black,
-                duration: .long,
-                closeOnGesture: true
-            ) {
-                HStack {
-                    Image(.SBK)
-                    Text(item.text)
-                }
-                .foregroundStyle(.white)
-                .padding(16)
-            }
-        }
+        .onShowToast { toastManager.show($0) }
         .onBackToHome {
             withAnimation {
                 selectedNavigationItem = .home
@@ -72,33 +57,23 @@ struct ContentView: View {
                 }
             default:
                 toastManager.show(
-                    position: .top(adaptForDynamicIsland: false),
-                    backgroundColor: .black,
-                    duration: .long,
-                    closeOnGesture: true
-                ) {
-                    HStack {
-                        Image(.SBK)
-                        Text(kotlinException.message ?? "")
-                    }
-                    .foregroundStyle(.white)
-                    .padding(16)
-                }
+                    .init(
+                        image: .failure,
+                        content: LocalizedStringKey(kotlinException.message ?? ""),
+                        type: .error,
+                        position: .center
+                    )
+                )
             }
         } else {
             toastManager.show(
-                position: .top(adaptForDynamicIsland: false),
-                backgroundColor: .black,
-                duration: .long,
-                closeOnGesture: true
-            ) {
-                HStack {
-                    Image(.SBK)
-                    Text(error.localizedDescription)
-                }
-                .foregroundStyle(.white)
-                .padding(16)
-            }
+                .init(
+                    image: .failure,
+                    content: LocalizedStringKey(error.localizedDescription),
+                    type: .error,
+                    position: .center
+                )
+            )
         }
     }
 }

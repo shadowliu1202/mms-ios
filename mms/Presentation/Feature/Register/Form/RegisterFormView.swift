@@ -87,7 +87,14 @@ struct RegisterFormView: View {
             case .accountHasBeenCreated:
                 showAccountTakenHint = true
             case let .proceedOtpVerification(mobile):
-                showToast(.init(text: "common_otp_send_success"))
+                showToast(
+                    .init(
+                        image: .key,
+                        content: "common_otp_send_success",
+                        type: .general,
+                        position: .center
+                    )
+                )
                 verifyingMobile = mobile
             case .underMaintenance:
                 showServiceUnavailableAlert = true

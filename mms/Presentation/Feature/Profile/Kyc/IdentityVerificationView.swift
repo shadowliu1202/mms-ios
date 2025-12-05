@@ -25,8 +25,19 @@ struct IdentityVerificationView: View {
             selfieState: model.uploadStates[.selfie]!,
             onUploadImage: { model.uploadImage(type: $0, image: $1) },
             onRemoveImage: { model.remove(type: $0) },
-            onFileSizeExceeded: { showToast(.init(text: "kyc_msg_image_over_size")) },
-            onFileNotSupported: { isFileNotSupportedShow = true },
+            onFileSizeExceeded: {
+                showToast(
+                    .init(
+                        image: .image,
+                        content: "kyc_msg_image_over_size",
+                        type: .error,
+                        position: .center
+                    )
+                )
+            },
+            onFileNotSupported: {
+                isFileNotSupportedShow = true
+            },
             onSubmit: { front, back, selfie in model.submit(frontIdentity: front, backIdentity: back, selfie: selfie) },
             onDismiss: { dismiss() }
         )
@@ -36,6 +47,15 @@ struct IdentityVerificationView: View {
                 dismiss()
             case .fileNotSupported:
                 isFileNotSupportedShow = true
+            case .fileUploaded:
+                showToast(
+                    .init(
+                        image: .image,
+                        content: "kyc_form_image_upload_successful",
+                        type: .general,
+                        position: .center
+                    )
+                )
             }
         }
         .alert("common_kindly_remind", isPresented: $isFileNotSupportedShow) {
@@ -276,16 +296,18 @@ private struct ImageBlock: View {
         }
         .onChange(of: photoPickerItem) {
             Task {
-                if let data = try? await photoPickerItem?.loadTransferable(type: Data.self) {
-                    if data.count > ImageBlock.MaxFileSize {
-                        onFileSizeExceeded()
+                if let photoPickerItem {
+                    if let data = try? await photoPickerItem.loadTransferable(type: Data.self) {
+                        if data.count > ImageBlock.MaxFileSize {
+                            onFileSizeExceeded()
+                        } else {
+                            onUploadImage(data)
+                        }
                     } else {
-                        onUploadImage(data)
+                        onFileNotSupported()
                     }
-                } else {
-                    onFileNotSupported()
+                    self.photoPickerItem = nil
                 }
-                photoPickerItem = nil
             }
         }
     }
