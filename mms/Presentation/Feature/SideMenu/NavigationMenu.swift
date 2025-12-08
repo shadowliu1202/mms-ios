@@ -170,7 +170,7 @@ struct DrawerContent: View {
                     }
                 }
             }
-            NavigationButton(imageResource: .close) { isDrawerOpen = false }
+            NavigationButton.close { isDrawerOpen = false }
                 .padding(.vertical, 16)
                 .padding(.horizontal, 12)
         }

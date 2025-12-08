@@ -100,9 +100,7 @@ private struct LobbyHomeContent: View {
             }
             .padding(.horizontal, 16)
         }
-        .menuTopBar(onTapLogo: {}, isDrawerOpen: $isDrawerOpen) {
-            MenuBalanceView()
-        }
+        .menuTopBar(onTapLogo: {}, isDrawerOpen: $isDrawerOpen) 
     }
 
     @ViewBuilder

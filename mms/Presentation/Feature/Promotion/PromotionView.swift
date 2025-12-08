@@ -18,9 +18,7 @@ struct PromotionView: View {
         ScrollView {
             Text("PromotionView")
         }
-        .menuTopBar(onTapLogo: { backToHome() }, isDrawerOpen: $isDrawerOpen) {
-            MenuBalanceView()
-        }
+        .menuTopBar(onTapLogo: { backToHome() }, isDrawerOpen: $isDrawerOpen) 
     }
 }
 

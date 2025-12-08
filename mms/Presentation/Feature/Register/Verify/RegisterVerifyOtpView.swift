@@ -115,7 +115,7 @@ private struct RegisterVerifyOtpContent: View {
             .frame(maxHeight: .infinity, alignment: .top)
             .padding(32)
 
-            NavigationButton(imageResource: .close) { onClose() }
+            NavigationButton.close(onClose)
                 .padding(12)
         }
     }

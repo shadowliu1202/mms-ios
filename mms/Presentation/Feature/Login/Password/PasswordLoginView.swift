@@ -233,7 +233,7 @@ private struct PasswordLoginContent: View {
             .frame(maxWidth: .infinity, alignment: .top)
             .padding(32)
 
-            NavigationButton(imageResource: .close) { onDismiss() }
+            NavigationButton.close(onDismiss)
                 .padding(12)
         }
         .onReceive(timer) { _ in

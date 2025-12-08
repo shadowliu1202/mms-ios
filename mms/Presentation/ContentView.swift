@@ -17,6 +17,7 @@ struct ContentView: View {
             selectedNavigationItem: $selectedNavigationItem,
             path: $path
         )
+        .environment(\.isLoggedIn, mmsViewModel.isLoggedIn)
         .environment(\.balance, mmsViewModel.balance)
         .bindCustomerServiceManager()
         .bindOutOfServiceManager()

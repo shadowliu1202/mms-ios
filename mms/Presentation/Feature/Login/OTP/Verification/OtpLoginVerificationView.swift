@@ -130,9 +130,9 @@ private struct OtpLoginVerificationContent: View {
             .padding(32)
 
             HStack(spacing: 0) {
-                NavigationButton(imageResource: .chevronLeft) { onBack() }
+                NavigationButton.back(onBack)
                 Spacer()
-                NavigationButton(imageResource: .close) { onClose() }
+                NavigationButton.close(onClose)
             }
             .padding(12)
         }

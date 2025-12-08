@@ -18,9 +18,7 @@ struct DepositView: View {
         ScrollView {
             Text("DepositView")
         }
-        .menuTopBar(onTapLogo: { backToHome() }, isDrawerOpen: $isDrawerOpen) {
-            MenuBalanceView()
-        }
+        .menuTopBar(onTapLogo: { backToHome() }, isDrawerOpen: $isDrawerOpen) 
     }
 }
 

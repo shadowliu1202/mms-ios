@@ -34,6 +34,7 @@ extension View {
             trailingView: {
                 Group {
                     trailingView()
+                    MenuBalanceView()
                     Button {
                         isDrawerOpen.wrappedValue = true
                     } label: {
@@ -42,6 +43,26 @@ extension View {
                             .scaledToFit()
                     }
                     .frame(width: 24, height: 24)
+                }
+            }
+        )
+    }
+
+    @ViewBuilder
+    func mmsTopBar(
+        title: LocalizedStringKey? = nil,
+        titleAlignment: HorizontalAlignment = .leading,
+        leadingView: () -> some View = { EmptyView() },
+        trailingView: () -> some View = { EmptyView() },
+    ) -> some View {
+        topBar(
+            title: title,
+            titleAlignment: titleAlignment,
+            leadingView: leadingView,
+            trailingView: {
+                Group {
+                    trailingView()
+                    MenuBalanceView()
                 }
             }
         )

@@ -51,14 +51,14 @@ private struct ForgetPasswordNewPasswordContent: View {
     }
 
     @FocusState private var focusState: Fields?
-    
+
     @State private var isPasswordVisible = false
     @State private var isConfirmPasswordVisible = false
     @State var password: String?
     @State var verification: [PasswordValidator.Verification] = []
     @State var confirmPassword: String?
     @State var confirmVerification: PasswordValidator.ConfirmVerification?
-    
+
     let onBack: () -> Void
     let onSubmit: (String) -> Void
 
@@ -84,9 +84,8 @@ private struct ForgetPasswordNewPasswordContent: View {
                     confirmVerification = PasswordValidator.validateMatch(password, confirmPassword)
                 }
 
-
                 Spacer().height(16)
-                
+
                 ConfirmPasswordTextField(
                     confirmPassword: $confirmPassword,
                     verification: confirmVerification
@@ -114,11 +113,9 @@ private struct ForgetPasswordNewPasswordContent: View {
             .frame(maxWidth: .infinity, alignment: .top)
             .padding(.horizontal, 32)
         }
-        .topBar(leadingView: {
-            NavigationButton(imageResource: .chevronLeft) { onBack() }
-        })
+        .mmsTopBar(leadingView: { NavigationButton.back(onBack) })
     }
-    
+
     private func isSubmitEnabled() -> Bool {
         verification.contains(.valid) && confirmVerification == .valid
     }
