@@ -48,10 +48,7 @@ struct RegisterSuccessContent: View {
             .padding(.horizontal, 32)
             .frame(maxWidth: .infinity, alignment: .center)
         }
-        .topBar(
-            leadingView: { NavigationButton(imageResource: .close) { action() } },
-            trailingView: { Group { MenuBalanceView() } }
-        )
+        .mmsTopBar(leadingView: { NavigationButton.close(action) })
         .onReceive(timer) { _ in
             countDown = max(0, countDown - 1)
             if countDown == 0 { action() }

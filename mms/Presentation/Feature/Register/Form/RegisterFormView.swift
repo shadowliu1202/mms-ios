@@ -6,6 +6,7 @@ extension View {
     func registerDestination() -> some View {
         navigationDestination(for: RegisterFormView.Destination.self) { _ in
             RegisterFormView()
+                .registerSuccessDestination()
         }
     }
 }
@@ -198,7 +199,7 @@ private struct RegisterFormContent: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             .padding(.horizontal, 32)
         }
-        .topBar(leadingView: { NavigationButton(imageResource: .chevronLeft) { isConfirmLeavingShown = true } })
+        .mmsTopBar(leadingView: { NavigationButton.back { isConfirmLeavingShown = true } })
         .confirmationDialog(
             "common_confirm_leaving_title",
             isPresented: $isConfirmLeavingShown,

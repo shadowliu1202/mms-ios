@@ -11,7 +11,6 @@ extension View {
     }
 }
 
-
 struct LobbyForgetPasswordRequestView: View {
     struct Destination: Hashable {}
     @Environment(MmsViewModel.self) var vm
@@ -28,9 +27,9 @@ struct LobbyForgetPasswordRequestView: View {
     @State private var verifyingIdentity: String? = nil
 
     var body: some View {
-        let contact =  (vm.playerIdentity as? PlayerIdentity.Member)?.profile.contact
+        let contact = (vm.playerIdentity as? PlayerIdentity.Member)?.profile.contact
         LobbyForgetPasswordRequestContent(
-            contact: contact ,
+            contact: contact,
             onBack: { dismiss() },
             onSubmit: model.request,
         )
@@ -97,10 +96,9 @@ struct LobbyForgetPasswordRequestView: View {
     }
 }
 
-
 private struct LobbyForgetPasswordRequestContent: View {
     @State private var accountType: AccountType = .mobile
-    
+
     let contact: MemberProfile.Contact?
     let onBack: () -> Void
     let onSubmit: (AccountType) -> Void
@@ -141,10 +139,7 @@ private struct LobbyForgetPasswordRequestContent: View {
             }
             .padding(.horizontal, 32)
         }
-        .topBar(
-            leadingView: { NavigationButton(imageResource: .chevronLeft) { onBack() } },
-            trailingView: { MenuBalanceView() }
-        )
+        .mmsTopBar(leadingView: { NavigationButton.back(onBack) })
     }
 
     private func displayText(_ accountType: AccountType) -> LocalizedStringKey {

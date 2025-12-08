@@ -25,11 +25,7 @@ struct PrivacyPolicyScreen: View {
             }
             .padding(.horizontal, 32)
         }
-        .topBar(
-            leadingView: {
-                NavigationButton(imageResource: .chevronLeft) { dismiss() }
-            }
-        )
+        .topBar(leadingView: { NavigationButton.back { dismiss() } })
     }
 }
 

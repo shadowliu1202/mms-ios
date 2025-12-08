@@ -187,10 +187,7 @@ private struct NewEmailVerificationContent: View {
             }
             .padding(.horizontal, 32)
         }
-        .topBar(
-            leadingView: { NavigationButton(imageResource: .chevronLeft) { onBack() } },
-            trailingView: { MenuBalanceView() }
-        )
+        .mmsTopBar(leadingView: { NavigationButton.back(onBack) })
     }
 
     private func isSubmitEnabled() -> Bool {

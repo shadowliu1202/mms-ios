@@ -155,9 +155,7 @@ private struct ForgetPasswordRequestContent: View {
             .frame(maxWidth: .infinity, alignment: .top)
             .padding(.horizontal, 32)
         }
-        .topBar(leadingView: {
-            NavigationButton(imageResource: .chevronLeft) { onBack() }
-        })
+        .mmsTopBar(leadingView: { NavigationButton.back(onBack) })
     }
 
     func isSubmitEnabled() -> Bool {

@@ -139,10 +139,7 @@ private struct ResetPasswordRequestContent: View {
             }
             .padding(.horizontal, 32)
         }
-        .topBar(
-            leadingView: { NavigationButton(imageResource: .chevronLeft) { onBack() } },
-            trailingView: { MenuBalanceView() }
-        )
+        .mmsTopBar(leadingView: { NavigationButton.back(onBack) })
     }
 
     private func displayText(_ accountType: AccountType) -> LocalizedStringKey {

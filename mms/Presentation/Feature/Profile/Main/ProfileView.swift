@@ -199,9 +199,7 @@ private struct ProfileContent: View {
             }
             .padding(16)
         }
-        .menuTopBar(onTapLogo: { onBackToHome() }, isDrawerOpen: $isDrawerOpen) {
-            MenuBalanceView()
-        }
+        .menuTopBar(onTapLogo: { onBackToHome() }, isDrawerOpen: $isDrawerOpen) 
         .confirmationDialog(
             "accinfo_setup_new_email_popup",
             isPresented: $isConfirmSetUpNewEmailShow,
@@ -234,7 +232,7 @@ private struct ProfileContent: View {
                 }
                 HStack(spacing: 0) {
                     Spacer()
-                    NavigationButton(imageResource: .close) { isGameIdDescriptionShow = false }
+                    NavigationButton.close { isGameIdDescriptionShow = false }
                 }
                 .padding(12)
             }

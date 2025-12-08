@@ -65,9 +65,7 @@ private struct WithdrawalContentView: View {
             }
             .padding(16)
         }
-        .menuTopBar(onTapLogo: { onBackToHome() }, isDrawerOpen: $isDrawerOpen) {
-            MenuBalanceView()
-        }
+        .menuTopBar(onTapLogo: { onBackToHome() }, isDrawerOpen: $isDrawerOpen)
     }
 }
 

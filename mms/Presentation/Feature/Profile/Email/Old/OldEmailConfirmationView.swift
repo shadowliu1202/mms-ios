@@ -20,7 +20,7 @@ struct OldEmailConfirmationView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.navigator) var navigator
     @Environment(\.configuration) var config
-    
+
     @State private var model = OldEmailConfirmationModel()
     @State private var isVerificationShow: Bool = false
     @State private var showEmailLimitReached: Bool = false
@@ -127,10 +127,7 @@ private struct OldEmailVerificationContent: View {
             }
             .padding(.horizontal, 32)
         }
-        .topBar(
-            leadingView: { NavigationButton(imageResource: .chevronLeft) { onBack() } },
-            trailingView: { MenuBalanceView() }
-        )
+        .mmsTopBar(leadingView: { NavigationButton.back(onBack) })
     }
 }
 

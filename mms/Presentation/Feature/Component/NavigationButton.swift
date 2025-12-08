@@ -19,6 +19,15 @@ struct NavigationButton: View {
     }
 }
 
+extension NavigationButton {
+    static func close(_ action: @escaping () -> Void) -> some View {
+        NavigationButton(imageResource: .close, action: action)
+    }
+    static func back(_ action: @escaping () -> Void) -> some View {
+        NavigationButton(imageResource: .chevronLeft, action: action)
+    }
+}
+
 #Preview {
     NavigationButton(imageResource: .close) {}
         .environment(\.theme, .default)

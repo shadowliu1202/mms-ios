@@ -156,10 +156,7 @@ private struct IdentityVerificationContent: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             .padding(.horizontal, 32)
         }
-        .topBar(
-            leadingView: { NavigationButton(imageResource: .close) { onDismiss() } },
-            trailingView: { MenuBalanceView() }
-        )
+        .mmsTopBar(leadingView: { NavigationButton.close(onDismiss) })
         .adaptiveSheet(isPresented: $showQualifiedIdList) {
             ZStack(alignment: .top) {
                 ScrollView {
@@ -183,7 +180,7 @@ private struct IdentityVerificationContent: View {
                 }
                 HStack(spacing: 0) {
                     Spacer()
-                    NavigationButton(imageResource: .close) { showQualifiedIdList = false }
+                    NavigationButton.close { showQualifiedIdList = false }
                 }
                 .padding(12)
             }

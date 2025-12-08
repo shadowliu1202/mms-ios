@@ -117,9 +117,7 @@ private struct ResetNewPasswordContent: View {
             .frame(maxWidth: .infinity, alignment: .top)
             .padding(.horizontal, 32)
         }
-        .topBar(leadingView: {
-            NavigationButton(imageResource: .chevronLeft) { isConfirmLeavingShown = true }
-        })
+        .mmsTopBar(leadingView: { NavigationButton.back { isConfirmLeavingShown = true } })
         .confirmationDialog(
             "common_confirm_leaving_title",
             isPresented: $isConfirmLeavingShown,

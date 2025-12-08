@@ -160,11 +160,7 @@ private struct AgreementScreen: View {
             }
         }
         .foregroundStyle(.themeColor(for: .textPrimary))
-        .topBar(
-            leadingView: {
-                NavigationButton(imageResource: .close) { showLeaveConfirm = true }
-            }
-        )
+        .topBar(leadingView: { NavigationButton.close { showLeaveConfirm = true } })
         .confirmationDialog("common_confirm_leaving_title", isPresented: $showLeaveConfirm, titleVisibility: .visible, actions: {
             Button("common_cancel", role: .cancel) {}
             Button("common_leave", role: .destructive) { onClose() }

@@ -37,8 +37,6 @@ struct ResultView: View {
         let action: () -> Void
     }
 
-    @Environment(MmsViewModel.self) var vm
-
     let title: LocalizedStringKey
     let message: LocalizedStringKey
     let image: ImageResource
@@ -68,10 +66,7 @@ struct ResultView: View {
             .padding(.horizontal, 32)
             .frame(maxWidth: .infinity, alignment: .center)
         }
-        .topBar(
-            leadingView: { NavigationButton(imageResource: .close) { action() } },
-            trailingView: { Group { if vm.isLoggedIn { MenuBalanceView() }} }
-        )
+        .mmsTopBar(leadingView: { NavigationButton.close(action) })
     }
 }
 

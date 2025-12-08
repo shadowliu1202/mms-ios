@@ -18,9 +18,7 @@ struct NotificationView: View {
         ScrollView {
             Text("NotificationView")
         }
-        .menuTopBar(onTapLogo: { backToHome() }, isDrawerOpen: $isDrawerOpen) {
-            MenuBalanceView()
-        }
+        .menuTopBar(onTapLogo: { backToHome() }, isDrawerOpen: $isDrawerOpen) 
     }
 }
 

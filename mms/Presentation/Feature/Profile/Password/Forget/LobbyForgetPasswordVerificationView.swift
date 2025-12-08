@@ -132,7 +132,7 @@ private struct LobbyForgetPasswordVerificationContent: View {
 
             HStack(spacing: 0) {
                 Spacer()
-                NavigationButton(imageResource: .close) { onClose() }
+                NavigationButton.close(onClose)
             }
             .padding(12)
         }
