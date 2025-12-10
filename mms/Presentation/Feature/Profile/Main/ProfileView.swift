@@ -21,6 +21,7 @@ struct ProfileView: View {
     @Environment(\.enterKyc) var enterKyc
     @Environment(\.handleError) var handleError
     @Environment(MmsViewModel.self) var mmsViewModel
+    @Environment(\.configuration) var config
     @State private var model = ProfileModel()
 
     @Binding var isDrawerOpen: Bool
@@ -42,6 +43,7 @@ struct ProfileView: View {
 
 private struct ProfileContent: View {
     private static let PasswordText: String = "*********"
+    @Environment(\.brandDateFormatter) var formatter
 
     @State var isGameIdDescriptionShow: Bool = false
     @State var isConfirmSetUpNewEmailShow: Bool = false
@@ -173,9 +175,11 @@ private struct ProfileContent: View {
                             content: Text(convertDisplayText(memberProfile.personalInfo.address))
                         )
                         Divider()
+                        let birthdayText =
+                            if let birthday = memberProfile.personalInfo.birthday { formatter.format(birthday, using: .date) } else { "" }
                         item(
                             title: "common_birthday",
-                            content: Text(convertDisplayText(memberProfile.personalInfo.birthday?.toDate().toDateString()))
+                            content: Text(convertDisplayText(birthdayText))
                         )
                         Divider()
                         item(

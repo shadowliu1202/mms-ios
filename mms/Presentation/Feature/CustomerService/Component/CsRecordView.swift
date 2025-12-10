@@ -3,10 +3,11 @@ import shared
 import SwiftUI
 
 struct CsRecordView: View {
+    @Environment(\.brandDateFormatter) var formatter
     let record: CustomerServiceDTO.ChatHistoriesHistory
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(record.createDate.toDate().toDateTimeString())
+            Text(formatter.format(record.createDate, using: .dateTime))
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(.textPrimary)
             Text(record.title)

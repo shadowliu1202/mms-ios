@@ -90,6 +90,7 @@
 			membershipExceptions = (
 				Base/Config/Merchant/KtoBrand.swift,
 				Info.plist,
+				Presentation/Component/EnvironmentObject/DateFormatter/Merchant/KtoDateFormatter.swift,
 				Presentation/Theme/KtoTheme.swift,
 				Resource/Assets/KtoAssets.xcassets,
 				Resource/Color/KtoColor.xcassets,
@@ -102,6 +103,7 @@
 			membershipExceptions = (
 				Base/Config/Merchant/SPPlusBrand.swift,
 				Info.plist,
+				Presentation/Component/EnvironmentObject/DateFormatter/Merchant/SpFormatter.swift,
 				Presentation/Theme/SpPlusTheme.swift,
 				Resource/Assets/SpAssets.xcassets,
 				Resource/Color/SpColor.xcassets,
@@ -1743,7 +1745,7 @@
 			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation";
 			requirement = {
 				kind = exactVersion;
-				version = 0.0.52;
+				version = 0.0.53;
 			};
 		};
 		28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */ = {

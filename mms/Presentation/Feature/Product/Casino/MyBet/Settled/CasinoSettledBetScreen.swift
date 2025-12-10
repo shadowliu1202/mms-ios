@@ -18,6 +18,7 @@ extension Navigator {
 }
 
 struct CasinoSettledBetScreen: View {
+    @Environment(\.brandDateFormatter) var formatter
     let date: Date
     let model: CasinoSettledModel
     init(date: Date) {
@@ -39,7 +40,7 @@ struct CasinoSettledBetScreen: View {
             Spacer()
         }
         .topBar(
-            title: "\(date.toDateString())",
+            title: "\(formatter.format(date, using: .date))",
             titleAlignment: .center,
             leadingView: {
                 Button { navigator.popBack() } label: { Image(.arrowLeft) }
@@ -99,6 +100,7 @@ private struct CasinoSettledBetScreenView: View {
 }
 
 private struct SettledBetView: View {
+    @Environment(\.brandDateFormatter) var formatter
     let summary: PeriodSummary
     var body: some View {
         HStack(alignment: .center, spacing: 11) {
@@ -108,9 +110,11 @@ private struct SettledBetView: View {
                         .weight(.semibold)
                 )
                 .foregroundColor(.white)
-            Text("( \(summary.startDate.toHourMinuteString()) ~\(summary.endDate.toHourMinuteString()) ) ")
-                .font(Font.custom("PingFang SC", size: 14))
-                .foregroundColor(.textSecondary)
+            Text(
+                "( \(formatter.format(summary.startDate, using: .hourMinute)) ~\(formatter.format(summary.endDate, using: .hourMinute)) ) "
+            )
+            .font(Font.custom("PingFang SC", size: 14))
+            .foregroundColor(.textSecondary)
             Spacer()
         }
         .padding(.horizontal, 24)

@@ -32,6 +32,7 @@ struct ContentView: View {
             }
         }
         .onConfig(config: mmsViewModel.contextConfiguration)
+        .onBrandDateFormatter(config: mmsViewModel.contextConfiguration)
         .alert("accinfo_timeout_title", isPresented: $isProfileTimeOutAlertShown) {
             Button("common_confirm") {
                 path.removeLast(path.count)

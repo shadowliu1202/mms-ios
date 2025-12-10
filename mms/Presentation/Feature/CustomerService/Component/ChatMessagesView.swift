@@ -1,7 +1,8 @@
-import SwiftUI
 import shared
+import SwiftUI
 
 struct ChatMessagesView: View {
+    @Environment(\.brandDateFormatter) var formatter
     let host: String
     let messages: [CustomerServiceDTO.ChatMessage]
     var body: some View {
@@ -16,7 +17,8 @@ struct ChatMessagesView: View {
                     }
                 case .system:
                     VStack {
-                        Text(message.createTime?.toDate().toDateTimeString() ?? "")
+                        let displayTime = if let createTime = message.createTime { formatter.format(createTime, using: .dateTime) } else { "" }
+                        Text(displayTime)
                         MessageContent(host: host, message: message)
                             .font(.system(size: 12))
                             .foregroundStyle(.greyScaleWhite)
