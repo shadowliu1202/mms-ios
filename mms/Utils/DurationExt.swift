@@ -1,6 +1,14 @@
 import Foundation
 import shared
 
+extension Calendar {
+    static func current(with timeZone: TimeZone) -> Calendar {
+        var calendar = Calendar.current
+        calendar.timeZone = timeZone
+        return calendar
+    }
+}
+
 extension Duration {
     func toMinuteSecondString() -> String {
         let seconds = components.seconds
@@ -15,15 +23,11 @@ extension KInstant {
         let timeInterval = Double(epochSeconds) + Double(nanosecondsOfSecond) / 1_000_000_000
         return Date(timeIntervalSince1970: timeInterval)
     }
-
-    func toHourMinuteString() -> String {
-        toDate().toHourMinuteString()
-    }
 }
 
 extension KLocalDate {
     func atStartOf(timeZone: TimeZone) -> Date {
-        let calendar = Calendar.current
+        let calendar = Calendar.current(with: timeZone)
         let components = DateComponents(
             timeZone: timeZone,
             year: Int(year),
@@ -46,36 +50,6 @@ extension Date {
         return KInstant.companion.fromEpochSeconds(epochSeconds: epochSeconds, nanosecondAdjustment: nanosecondAdjustment)
     }
 
-    func toDateTimeWrappedString() -> String? {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd\nHH:mm:ss"
-        return formatter.string(for: self)
-    }
-
-    func toDateTimeString() -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        return formatter.string(for: self)!
-    }
-
-    func toDateString() -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy/MM/dd"
-        return formatter.string(for: self)!
-    }
-
-    func toTimeString() -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "HH:mm:ss"
-        return formatter.string(for: self)!
-    }
-
-    func toHourMinuteString() -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "HH:mm"
-        return formatter.string(for: self)!
-    }
-
     func remainingMinutesSeconds(to targetDate: Date) -> String {
         if self < targetDate {
             let components = Calendar.current.dateComponents([.minute, .second], from: self, to: targetDate)
@@ -84,6 +58,14 @@ extension Date {
             }
         }
         return "00:00"
+    }
+
+    func format(with timeZone: TimeZone, using format: String) -> String? {
+        let formatter = DateFormatter()
+        formatter.dateFormat = format
+        formatter.timeZone = timeZone
+
+        return formatter.string(for: self)
     }
 }
 

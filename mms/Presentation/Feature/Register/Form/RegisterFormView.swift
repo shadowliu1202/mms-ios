@@ -30,14 +30,16 @@ struct RegisterFormView: View {
     var body: some View {
         RegisterFormContent(
             locale: config.accountLocale,
+            timeZone: config.timeZone,
             otpStatus: model.otpStatus,
             mobilePrefix: model.mobilePrefix,
             showAccountTakenHint: $showAccountTakenHint,
-            onSubmit: { firstName, lastName, password, mobile in
+            onSubmit: { firstName, lastName, password, birthday, mobile in
                 model.submit(
                     firstName: firstName,
                     lastName: lastName,
                     password: password,
+                    birthday: birthday,
                     mobile: mobile
                 )
             },
@@ -143,6 +145,8 @@ private struct RegisterFormContent: View {
         case firstName, lastName, password, confirmPassword, mobile
     }
 
+    @Environment(\.brandDateFormatter) var formatter
+
     private static let termsOfUseURL = "app://terms"
     private static let privacyPolicyURL = "app://privacy"
 
@@ -156,6 +160,7 @@ private struct RegisterFormContent: View {
     @State private var verification: [PasswordValidator.Verification] = []
     @State private var confirmPassword: String?
     @State private var confirmVerification: PasswordValidator.ConfirmVerification?
+    @State private var birthday: Date?
     @State private var firstName: String?
     @State private var firstNameVerification: NameVerification?
     @State private var lastName: String?
@@ -164,11 +169,13 @@ private struct RegisterFormContent: View {
     @State private var mobileVerification: MobileVerification?
 
     let locale: SupportLocale
+    let timeZone: TimeZone
     let otpStatus: OtpStatus?
     let mobilePrefix: String?
     @Binding var showAccountTakenHint: Bool
 
-    var onSubmit: (_ firstName: String, _ lastName: String, _ password: String, _ mobile: String) -> Void = { _, _, _, _ in }
+    var onSubmit: (_ firstName: String, _ lastName: String, _ password: String, _ birthday: Date, _ mobile: String)
+        -> Void = { _, _, _, _, _ in }
     var onPopBack: () -> Void = {}
     var onNavigateToTermsOfUse: () -> Void = {}
     var onNavigateToPrivacyPolicy: () -> Void = {}
@@ -220,7 +227,7 @@ private struct RegisterFormContent: View {
 
             Button {
                 focusState = nil
-                onSubmit(firstName!, lastName!, password!, mobile!)
+                onSubmit(firstName!, lastName!, password!, birthday!, mobile!)
             }
             label: {
                 Text("common_continue")
@@ -239,6 +246,7 @@ private struct RegisterFormContent: View {
             lastNameVerification == .valid &&
             verification.contains(.valid) &&
             confirmVerification == .valid &&
+            birthday != nil &&
             mobileVerification == .valid &&
             isTermsOfUseAgreed &&
             isPrivacyPolicyAgreed
@@ -310,13 +318,43 @@ private struct RegisterFormContent: View {
             .onSubmit { focusState = .mobile }
             .onChange(of: confirmPassword) { confirmVerification = PasswordValidator.validateMatch(password, confirmPassword) }
 
+            let birthdayBinding = Binding {
+                if let birthday { formatter.format(birthday, using: .date) } else { "" }
+            } set: { _ in }
+
+            TextField("", text: birthdayBinding)
+                .textContentType(.birthdate)
+                .textFieldStyle(
+                    OutlinedTextFieldStyle(
+                        title: "kyc_form_existing_account_notice_birthday",
+                        text: birthdayBinding.wrappedValue,
+                        hasError: false
+                    )
+                )
+                .disabled(true)
+                .overlay {
+                    DatePicker(
+                        selection: $birthday ?? Date(),
+                        in: ...Calendar.current(with: timeZone).date(byAdding: .year, value: -21, to: Date())!,
+                        displayedComponents: .date
+                    ) {}
+                        .labelsHidden()
+                        .colorMultiply(Color.clear)
+                        .scaleEffect(CGSize(width: 3.0, height: 1.0))
+                        .onChange(of: birthday) {
+                            if let date = birthday {
+                                birthday = Calendar.current(with: timeZone).startOfDay(for: date)
+                            }
+                        }
+                }
+
             TextField("", text: $mobile ?? "")
                 .numericOnly(text: $mobile)
                 .textContentType(.telephoneNumber)
                 .keyboardType(.numberPad)
                 .focused($focusState, equals: .mobile)
                 .submitLabel(.done)
-                .onSubmit { if isSubmitEnabled() { onSubmit(firstName!, lastName!, password!, mobile!) } }
+                .onSubmit { if isSubmitEnabled() { onSubmit(firstName!, lastName!, password!, birthday!, mobile!) } }
                 .toolbar {
                     if focusState == .mobile {
                         ToolbarItemGroup(placement: .keyboard) {
@@ -441,6 +479,7 @@ private struct RegisterFormContent: View {
 #Preview {
     RegisterFormContent(
         locale: Philippines(),
+        timeZone: .current,
         otpStatus: nil,
         mobilePrefix: nil,
         showAccountTakenHint: .constant(false),
@@ -451,6 +490,7 @@ private struct RegisterFormContent: View {
 #Preview {
     RegisterFormContent(
         locale: Philippines(),
+        timeZone: .current,
         otpStatus: .init(isSmsActive: false, isMailActive: true),
         mobilePrefix: nil,
         showAccountTakenHint: .constant(false),
@@ -461,6 +501,7 @@ private struct RegisterFormContent: View {
 #Preview {
     RegisterFormContent(
         locale: Philippines(),
+        timeZone: .current,
         otpStatus: .init(isSmsActive: true, isMailActive: true),
         mobilePrefix: nil,
         showAccountTakenHint: .constant(false),

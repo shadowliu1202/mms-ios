@@ -6,6 +6,7 @@ extension ChatMessagesView {
             case left, right
         }
 
+        @Environment(\.brandDateFormatter) var formatter
         @State var maxContentSize: CGFloat = 0
 
         let datetime: KInstant?
@@ -21,7 +22,7 @@ extension ChatMessagesView {
         var body: some View {
             VStack(alignment: alignment.horizontal, spacing: 0) {
                 if let datetime {
-                    Text(datetime.toDate().toTimeString())
+                    Text(formatter.format(datetime, using: .time))
                         .font(.system(size: 12))
                         .foregroundStyle(.textPrimary)
                         .padding(.horizontal, 4)

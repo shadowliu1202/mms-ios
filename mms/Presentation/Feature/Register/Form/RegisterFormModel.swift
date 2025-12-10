@@ -26,12 +26,14 @@ class RegisterFormModel: EventPublisher<RegisterFormModel.Event> {
         "+\(MobileNumberFormatCompanion().create(locale: brandConfiguration.defaultLocale).areaCode())"
     }
 
-    func submit(firstName: String, lastName: String, password: String, mobile: String) {
+    func submit(firstName: String, lastName: String, password: String, birthday: Date, mobile: String) {
         asyncScheduler.create { [unowned self] in
             do {
+                
                 try await registerAdapter.register(
                     account: .init(
                         username: .init(firstName: firstName, lastName: lastName),
+                        birthday: birthday.toInstant(),
                         type: .Phone(phone: mobile, locale: brandConfiguration.defaultLocale)
                     ),
                     password: .init(value: password)
