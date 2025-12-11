@@ -9,8 +9,8 @@ final class RegisterAdapter {
         appService = brandModule.register()
     }
 
-    func register(account: UserAccount, password: UserPassword) async throws {
-        try await asyncFunction(for: appService.register(account: account, password: password))
+    func register(account: UserAccount, password: UserPassword, branchLocation: PlatformInfo.BranchLocation) async throws {
+        try await asyncFunction(for: appService.register(account: account, password: password, branchLocation: branchLocation))
     }
 
     func resendRegisterOtp() async throws {

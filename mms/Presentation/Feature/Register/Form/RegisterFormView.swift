@@ -32,6 +32,7 @@ struct RegisterFormView: View {
             locale: config.accountLocale,
             timeZone: config.timeZone,
             otpStatus: model.otpStatus,
+            branchLocations: model.branchLocations,
             mobilePrefix: model.mobilePrefix,
             showAccountTakenHint: $showAccountTakenHint,
             onSubmit: { firstName, lastName, password, birthday, mobile in
@@ -47,7 +48,7 @@ struct RegisterFormView: View {
             onNavigateToTermsOfUse: { navigator.append(TermsOfUseScreen.Destination()) },
             onNavigateToPrivacyPolicy: { navigator.append(PrivacyPolicyScreen.Destination()) }
         )
-        .task { model.initialize() }
+        .task { await model.initialize() }
         .adaptiveSheet(isPresented: Binding(get: { verifyingMobile != nil }, set: { _ in verifyingMobile = nil })) {
             RegisterVerifyOtpView(
                 mobile: verifyingMobile ?? "",
@@ -167,10 +168,12 @@ private struct RegisterFormContent: View {
     @State private var lastNameVerification: NameVerification?
     @State private var mobile: String?
     @State private var mobileVerification: MobileVerification?
+    @State private var selectedBranchLocation: PlatformInfo.BranchLocation?
 
     let locale: SupportLocale
     let timeZone: TimeZone
     let otpStatus: OtpStatus?
+    let branchLocations: [PlatformInfo.BranchLocation]?
     let mobilePrefix: String?
     @Binding var showAccountTakenHint: Bool
 
@@ -193,9 +196,9 @@ private struct RegisterFormContent: View {
 
                 Spacer().height(32)
 
-                LoadingContainer(otpStatus) { otpStatus in
+                LoadingContainer2(otpStatus, branchLocations) { otpStatus, branchLocations in
                     if otpStatus.isSmsActive {
-                        formContent()
+                        formContent(branchLocations: branchLocations)
                     } else {
                         Text("Sorry, this Registration Method is temporarily unavailable.")
                             .themeFont(.body)
@@ -205,6 +208,11 @@ private struct RegisterFormContent: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             .padding(.horizontal, 32)
+        }
+        .onChange(of: branchLocations) {
+            if let branchLocations, !branchLocations.isEmpty {
+                selectedBranchLocation = branchLocations.first!
+            }
         }
         .mmsTopBar(leadingView: { NavigationButton.back { isConfirmLeavingShown = true } })
         .confirmationDialog(
@@ -219,9 +227,9 @@ private struct RegisterFormContent: View {
     }
 
     @ViewBuilder
-    private func formContent() -> some View {
+    private func formContent(branchLocations: [PlatformInfo.BranchLocation]) -> some View {
         VStack(spacing: 32) {
-            fields()
+            fields(branchLocations: branchLocations)
 
             agreements()
 
@@ -253,7 +261,7 @@ private struct RegisterFormContent: View {
     }
 
     @ViewBuilder
-    private func fields() -> some View {
+    private func fields(branchLocations: [PlatformInfo.BranchLocation]) -> some View {
         VStack(spacing: 8) {
             TextField("", text: $firstName ?? "")
                 .textContentType(.givenName)
@@ -403,6 +411,43 @@ private struct RegisterFormContent: View {
                 .onChange(of: mobile) {
                     mobileVerification = MobileVerification.verify(locale: locale, mobile)
                 }
+
+            Menu {
+                ForEach(branchLocations) { item in
+                    Button {
+                        selectedBranchLocation = item
+                    } label: {
+                        Text("\(item.value)")
+                    }
+                }
+            } label: {
+                VStack(alignment: .leading) {
+                    Text("signup_branch")
+                        .foregroundStyle(.themeColor(for: .textTertiary))
+                        .themeFont(.caption)
+                    HStack(alignment: .top) {
+                        Text(selectedBranchLocation?.value ?? "")
+                            .themeFont(.body)
+                            .bold()
+                        Spacer()
+                        Image(systemName: "chevron.up.chevron.down")
+                            .renderingMode(.template)
+                    }
+                    .foregroundStyle(.themeColor(for: .textPrimary))
+                }
+                .pickerStyle(.menu)
+                .padding(.horizontal, 18)
+                .padding(.vertical, 10)
+                .frame(minHeight: 58)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+            }
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(.themeColor(for: .background))
+                    .shadow(color: .black.opacity(0.25), radius: 1.5, x: 0, y: 1)
+                    .shadow(color: .black.opacity(0.5), radius: 1, x: 0, y: 0)
+            )
+
         }
     }
 
@@ -476,11 +521,14 @@ private struct RegisterFormContent: View {
     }
 }
 
+extension PlatformInfo.BranchLocation: @retroactive Identifiable {}
+
 #Preview {
     RegisterFormContent(
         locale: Philippines(),
         timeZone: .current,
         otpStatus: nil,
+        branchLocations: nil,
         mobilePrefix: nil,
         showAccountTakenHint: .constant(false),
     )
@@ -492,6 +540,7 @@ private struct RegisterFormContent: View {
         locale: Philippines(),
         timeZone: .current,
         otpStatus: .init(isSmsActive: false, isMailActive: true),
+        branchLocations: [],
         mobilePrefix: nil,
         showAccountTakenHint: .constant(false),
     )
@@ -503,6 +552,7 @@ private struct RegisterFormContent: View {
         locale: Philippines(),
         timeZone: .current,
         otpStatus: .init(isSmsActive: true, isMailActive: true),
+        branchLocations: [.init(key: "1", value: "T1"), .init(key: "2", value: "T2")],
         mobilePrefix: nil,
         showAccountTakenHint: .constant(false),
     )
