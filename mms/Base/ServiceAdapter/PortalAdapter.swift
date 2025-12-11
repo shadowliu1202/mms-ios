@@ -7,6 +7,7 @@ protocol PortalAdapter {
     func getPortalStatus() async throws -> Portal.Maintenance
     func getCustomerServiceEmail() async throws -> String
     func checkAndroidUpdateVersion(localVersion: Version) async throws -> PortalDto.OnlineVersion
+    func getPlatformInfo() async throws -> PlatformInfo
 }
 
 final class PortalAdapterImpl: PortalAdapter {
@@ -29,5 +30,9 @@ final class PortalAdapterImpl: PortalAdapter {
     
     func checkAndroidUpdateVersion(localVersion: Version) async throws -> PortalDto.OnlineVersion {
         try await asyncFunction(for: appService.checkAndroidUpdateVersion(localVersion: localVersion))
+    }
+    
+    func getPlatformInfo() async throws -> PlatformInfo {
+        try await asyncFunction(for: appService.getPlatformInfo())
     }
 }
