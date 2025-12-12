@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "BankName=Default.svg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

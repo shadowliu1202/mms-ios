@@ -116,7 +116,7 @@ private struct ResetPasswordVerificationContent: View {
                     .bold()
                 Spacer().height(8)
 
-                Text(try! AttributedString(markdown: String(localized: "accinfo_verify_content \(identity)")))
+                Text(try! AttributedString(markdown: String(localized: "accinfo_verify_content \("**\(identity)**")")))
                     .multilineTextAlignment(.center)
                     .themeFont(.body)
                 Spacer().height(24)
