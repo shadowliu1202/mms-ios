@@ -23,6 +23,16 @@
     "%@" : {
 
     },
+    "%@~%@ %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@~%2$@ %3$@"
+          }
+        }
+      }
+    },
     "%d条纪录" : {
 
     },
@@ -916,7 +926,7 @@
         "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter the verification code sent to **%@**"
+            "value" : "Enter the verification code sent to %@"
           }
         },
         "vi" : {
@@ -10279,6 +10289,9 @@
     "P2pScreen" : {
 
     },
+    "Please verify your account to enable deposit channel." : {
+
+    },
     "product_casino_ag" : {
 
     },
@@ -10320,7 +10333,7 @@
         "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I acknowledge that I am at least 21 years old, and have the right and ability to consent to the terms **Terms of Use** herein."
+            "value" : "I acknowledge that I am at least 21 years old, and have the right and ability to consent to the terms Terms of Use herein."
           }
         },
         "vi" : {
@@ -10342,7 +10355,7 @@
         "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I have read and agreed to the SportsPlus **Privacy Policy**."
+            "value" : "I have read and agreed to the SportsPlus Privacy Policy."
           }
         },
         "vi" : {
@@ -14354,6 +14367,9 @@
           }
         }
       }
+    },
+    "There is no deposit channel available currently." : {
+
     },
     "TODO" : {
 

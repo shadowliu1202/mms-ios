@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "BankName=UBP Online.svg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

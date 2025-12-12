@@ -42,8 +42,7 @@ private struct AgreementModifier: ViewModifier {
             .onConsume(termsModel, handleError) { event in
                 switch event {
                 case .confirmed:
-                    vm.updateBalance()
-                    vm.isAgreementAccepted = true
+                    vm.updateLoginState()
                 }
             }
     }

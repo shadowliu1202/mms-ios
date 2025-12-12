@@ -60,4 +60,8 @@ extension Container {
     var imageAdapter: Factory<ImageAdapter> {
         self { ImageAdapter(brandModule: self.brandModule()) }
     }
+    
+    var lobbyAdapter: Factory<LobbyAdapter> {
+        self { LobbyAdapter(brandModule: self.brandModule()) }
+    }
 }

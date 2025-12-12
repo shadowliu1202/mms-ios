@@ -101,7 +101,7 @@ private struct RegisterVerifyOtpContent: View {
                     .bold()
                 Spacer().height(8)
 
-                Text(try! AttributedString(markdown: String(localized: "accinfo_verify_content \(mobile)")))
+                Text(try! AttributedString(markdown: String(localized: "accinfo_verify_content \("**\(mobile)**")")))
                     .multilineTextAlignment(.center)
                     .themeFont(.body)
                 Spacer().height(24)
