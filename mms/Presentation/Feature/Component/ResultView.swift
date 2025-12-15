@@ -47,6 +47,8 @@ struct ResultView: View {
             VStack {
                 Spacer().height(16)
                 Image(image)
+                    .resizable()
+                    .frame(width: 64, height: 64)
                 Spacer().height(32)
                 Text(title)
                     .multilineTextAlignment(.center)
@@ -71,6 +73,6 @@ struct ResultView: View {
 }
 
 #Preview {
-    ResultView(title: "title", message: "message", image: .success, action: {})
+    ResultView(title: "title", message: "message", image: .Status.succeeded, action: {})
         .environment(\.theme, .default)
 }

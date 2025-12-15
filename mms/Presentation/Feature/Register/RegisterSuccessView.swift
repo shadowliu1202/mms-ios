@@ -27,7 +27,9 @@ struct RegisterSuccessContent: View {
         Scaffold {
             VStack {
                 Spacer().height(16)
-                Image(.success)
+                Image(.Status.succeeded)
+                    .resizable()
+                    .frame(width: 64, height: 64)
                 Spacer().height(32)
                 Text("signup_signup_034")
                     .multilineTextAlignment(.center)

@@ -14,6 +14,7 @@ struct MmsApp: App {
     @AppStorage("forceChinese") private var isForceChinese: Bool = false
     @Injected(\.userDefaults) var userDefaults
     @Injected(\.asyncImageCookieManager) var asyncImageCookieManager
+    @Injected(\.networkMonitor) var networkMonitor
 
     var body: some Scene {
         WindowGroup {
@@ -34,6 +35,7 @@ struct MmsApp: App {
         }
         .withThemeManager(themeManager: myThemeManager)
         .environment(mmsViewModel)
+        .environment(networkMonitor)
         .environment(\.locale, Locale(identifier: displayLocale()))
         .defaultAppStorage(userDefaults)
     }

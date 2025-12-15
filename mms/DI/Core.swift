@@ -69,6 +69,10 @@ extension Container {
         }.singleton
     }
 
+    var networkMonitor: Factory<NetworkMonitor> {
+        self { NetworkMonitor() }.singleton
+    }
+
     @MainActor
     var toastManager: Factory<ToastManager> {
         self { @MainActor in .shared }.singleton

@@ -25,7 +25,7 @@ struct ForgetPasswordNewPasswordView: View {
             case .failure:
                 navigator.append(
                     ResultView.Destination(
-                        image: .failure,
+                        image: .Status.failed,
                         title: "common_security_error",
                         message: "common_warning_rapid_operation",
                         action: { navigator.popToRoot() }
@@ -34,7 +34,7 @@ struct ForgetPasswordNewPasswordView: View {
             case .success:
                 navigator.append(
                     ResultView.Destination(
-                        image: .success,
+                        image: .Status.succeeded,
                         title: "accinfo_success_title",
                         message: "accinfo_success_content",
                         action: { navigator.popToRoot() }

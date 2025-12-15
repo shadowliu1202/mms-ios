@@ -62,7 +62,7 @@ struct NewEmailConfirmationView: View {
                 onFailed: {
                     navigator.append(
                         ResultView.Destination(
-                            image: .failure,
+                            image: .Status.failed,
                             title: "common_security_error",
                             message: "common_warning_rapid_operation",
                             action: { navigator.popBack(hasOldEmail ? 3 : 2) }
@@ -73,7 +73,7 @@ struct NewEmailConfirmationView: View {
                 onVerified: {
                     navigator.append(
                         ResultView.Destination(
-                            image: .success,
+                            image: .Status.succeeded,
                             title: "accinfo_setup_success_title",
                             message: "accinfo_setup_success_content",
                             action: { navigator.popBack(hasOldEmail ? 3 : 2) }

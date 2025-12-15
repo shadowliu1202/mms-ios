@@ -64,4 +64,8 @@ extension Container {
     var lobbyAdapter: Factory<LobbyAdapter> {
         self { LobbyAdapter(brandModule: self.brandModule()) }
     }
+    
+    var depositAdapter: Factory<DepositAdapter> {
+        self { DepositAdapter(brandModule: self.brandModule()) }
+    }
 }
