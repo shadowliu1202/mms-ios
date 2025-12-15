@@ -10,6 +10,10 @@ extension Calendar {
 }
 
 extension Duration {
+    static func fromKotlinDuration(_ value: Int64) -> Duration {
+        .nanoseconds(value / 2)
+    }
+    
     func toMinuteSecondString() -> String {
         let seconds = components.seconds
         let minutes = seconds / 60

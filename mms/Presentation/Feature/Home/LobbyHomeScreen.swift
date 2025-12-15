@@ -71,9 +71,9 @@ private struct LobbyHomeContent: View {
                         topTrailingView: { EmptyView() },
                         content: {
                             if member.profile.kycStatus != .verified {
-                                hintText("Please verify your account to enable deposit channel.")
+                                hintText("deposit_kyc_unverified")
                             } else if lobbyShortcuts.depositMethods.isEmpty {
-                                hintText("There is no deposit channel available currently.")
+                                hintText("deposit_no_channel_available")
                             } else {
                                 ForEach(lobbyShortcuts.depositMethods, id: \.id) { item in
                                     DepositMethodView(method: item) { method in
@@ -163,23 +163,7 @@ private struct LobbyHomeContent: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .topLeading)
-        .background(
-            LinearGradient(
-                stops: [
-                    Gradient.Stop(color: Color(red: 0.96, green: 0.96, blue: 0.96), location: 0.00),
-                    Gradient.Stop(color: Color(red: 0.9, green: 0.91, blue: 0.94), location: 1.00),
-                ],
-                startPoint: UnitPoint(x: 0.5, y: 0),
-                endPoint: UnitPoint(x: 0.5, y: 1)
-            )
-        )
-        .cornerRadius(24)
-        .shadow(color: .black.opacity(0.1), radius: 1.5, x: 0, y: 2)
-        .overlay(
-            RoundedRectangle(cornerRadius: 24)
-                .inset(by: 0.5)
-                .stroke(.black.opacity(0.1), lineWidth: 1)
-        )
+        .secondaryBlock()
     }
 
     @ViewBuilder

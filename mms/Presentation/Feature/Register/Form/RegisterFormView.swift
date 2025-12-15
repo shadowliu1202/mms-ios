@@ -61,7 +61,7 @@ struct RegisterFormView: View {
                     verifyingMobile = nil
                     navigator.append(
                         ResultView.Destination(
-                            image: .failure,
+                            image: .Status.failed,
                             title: "signup_failure_title",
                             message: "signup_failure_content",
                             action: { navigator.popToRoot() }

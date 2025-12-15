@@ -1,5 +1,5 @@
-import SwiftUI
 import shared
+import SwiftUI
 
 extension View {
     func depositDestination(isDrawerOpen: Binding<Bool>) -> some View {
@@ -11,29 +11,40 @@ extension View {
 
 struct DepositView: View {
     struct Destination: Hashable {}
-    
+
     @Environment(MmsViewModel.self) var vm
+    @Environment(NetworkMonitor.self) var networkMonitor
     @Binding var isDrawerOpen: Bool
-    @Environment(\.backToHome) var backToHome
-    @Environment(\.enterKyc) var enterKyc
+
+    @State var model = DepositModel()
 
     var body: some View {
         let member = vm.playerIdentity as? PlayerIdentity.Member
         DepositContent(
             isDrawerOpen: $isDrawerOpen,
             member: member,
-            onNavKyc: { enterKyc(member!.profile.isMerchantKycQualified) },
-            onBackToHome: { backToHome() }
+            averageTime: model.averageTime,
+            depositLobby: model.depositLobby,
+            onNavDepositMethod: { _ in },
+            onNavDepositHistory: {},
+            onNavDepositDetail: { _ in }
         )
+        .taskOnConnect { await model.initialize() }
     }
 }
 
-private struct DepositContent:View {
+private struct DepositContent: View {
+    @Environment(\.backToHome) var backToHome
+    @Environment(\.enterKyc) var enterKyc
+
     @Binding var isDrawerOpen: Bool
     let member: PlayerIdentity.Member?
-    let onNavKyc: () -> Void
-    let onBackToHome: () -> Void
-    
+    let averageTime: Duration?
+    let depositLobby: DepositLobby?
+    let onNavDepositMethod: (DepositMethod) -> Void
+    let onNavDepositHistory: () -> Void
+    let onNavDepositDetail: (DepositTransaction) -> Void
+
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
@@ -50,26 +61,306 @@ private struct DepositContent:View {
                     .bold()
                     .foregroundStyle(.themeColor(for: .textPrimary))
 
-                Spacer().frame(height: 32)
+                Spacer().frame(height: 8)
+                LoadingContainer(averageTime) { averageTime in
+                    Text("deposit_average_time \(averageTime.toMinuteSecondString())")
+                }
 
-                if let member, member.profile.kycStatus != .verified {
-                    KycStatusView(status: member.profile.kycStatus)
-                        .onTapGesture {
-                            if [KycStatus.pending, KycStatus.pendingResubmit].contains(member.profile.kycStatus) {
-                                onNavKyc()
+                Spacer().frame(height: 32)
+                LoadingContainer2(member, depositLobby) { member, depositLobby in
+                    if member.profile.kycStatus != .verified {
+                        KycStatusView(status: member.profile.kycStatus)
+                            .onTapGesture {
+                                if [KycStatus.pending, KycStatus.pendingResubmit].contains(member.profile.kycStatus) {
+                                    enterKyc(member.profile.isMerchantKycQualified)
+                                }
                             }
+                    } else {
+                        VStack(spacing: 16) {
+                            depositBlock(methods: depositLobby.methods)
+                            promotionBlock()
+                            activityBlock()
+                            historyBlock(logs: depositLobby.logs)
                         }
-                } else {
-                    Text("TODO: Verified Content")
+                    }
                 }
             }
             .padding(16)
         }
-        .menuTopBar(onTapLogo: { onBackToHome() }, isDrawerOpen: $isDrawerOpen)
+        .menuTopBar(onTapLogo: { backToHome() }, isDrawerOpen: $isDrawerOpen)
+    }
+
+    @ViewBuilder
+    func depositBlock(methods: [DepositMethod]) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                Image(.lobbyDeposit)
+                    .renderingMode(.template)
+                Text("common_deposit")
+                    .themeFont(.title3)
+                    .bold()
+            }
+            .foregroundStyle(.themeColor(for: .onPrimary))
+
+            if methods.isEmpty {
+                Text("deposit_no_channel_available")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12)
+                    .background(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(.themeColor(for: .onPrimary).opacity(0.5), lineWidth: 1)
+                    )
+                    .foregroundStyle(.themeColor(for: .onPrimary))
+            } else {
+                ForEach(methods, id: \.id) { item in
+                    DepositMethodView(method: item) { method in
+                        onNavDepositMethod(method)
+                    }
+                }
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .primaryBlock()
+    }
+
+    @ViewBuilder
+    func promotionBlock() -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                Image(.lobbyDeposit)
+                    .renderingMode(.template)
+                    .foregroundStyle(.themeColor(for: .primary))
+                Text("common_promotion")
+                    .themeFont(.title3)
+                    .bold()
+                    .foregroundStyle(.themeColor(for: .textPrimary))
+                Image(.chevronRight)
+                    .renderingMode(.template)
+                    .foregroundStyle(.themeColor(for: .textTertiary))
+            }
+            .onTapGesture {
+                // TODO:
+            }
+
+            if true {
+                Text("deposit_no_promotion")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12)
+                    .background(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(.themeColor(for: .border), lineWidth: 1)
+                    )
+                    .foregroundStyle(.themeColor(for: .textPrimary))
+            } else {
+                Text("TODO")
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .secondaryBlock()
+    }
+
+    @ViewBuilder
+    func activityBlock() -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                Image(.lobbyDeposit)
+                    .renderingMode(.template)
+                    .foregroundStyle(.themeColor(for: .primary))
+                Text("common_activity")
+                    .themeFont(.title3)
+                    .bold()
+                    .foregroundStyle(.themeColor(for: .textPrimary))
+                Image(.chevronRight)
+                    .renderingMode(.template)
+                    .foregroundStyle(.themeColor(for: .textTertiary))
+            }
+            .onTapGesture {
+                // TODO:
+            }
+
+            if true {
+                Text("deposit_no_activity")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12)
+                    .background(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(.themeColor(for: .border), lineWidth: 1)
+                    )
+                    .foregroundStyle(.themeColor(for: .textPrimary))
+            } else {
+                Text("TODO")
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .secondaryBlock()
+    }
+
+    @ViewBuilder
+    func historyBlock(logs: [DepositTransaction]) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                Image(.lobbyDeposit)
+                    .renderingMode(.template)
+                    .foregroundStyle(.themeColor(for: .primary))
+                Text("common_history")
+                    .themeFont(.title3)
+                    .bold()
+                    .foregroundStyle(.themeColor(for: .textPrimary))
+
+                Image(.chevronRight)
+                    .renderingMode(.template)
+                    .foregroundStyle(.themeColor(for: .textTertiary))
+                Spacer()
+            }
+            .onTapGesture {
+                onNavDepositHistory()
+            }
+
+            if logs.isEmpty {
+                Text("deposit_no_history")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12)
+                    .background(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(.themeColor(for: .border), lineWidth: 1)
+                    )
+                    .foregroundStyle(.themeColor(for: .textPrimary))
+            } else {
+                ForEach(logs, id: \.displayId) { item in
+                    DepositTransactionView(log: item) { log in
+                        onNavDepositDetail(log)
+                    }
+                }
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .secondaryBlock()
     }
 }
 
 #Preview {
-    DepositView(isDrawerOpen: .constant(false))
-        .environment(\.theme, .default)
+    DepositContent(
+        isDrawerOpen: .constant(false),
+        member: .init(
+            profile: .init(
+                gameId: "",
+                displayId: "",
+                realName: "",
+                level: 0,
+                exp: .init(percent: 0),
+                autoUseCoupon: true,
+                contact: .init(email: nil, mobile: nil),
+                isMerchantKycQualified: true,
+                kycStatus: .verified
+            ),
+            session: .init(isConfirmTerm: true)
+        ),
+        averageTime: .zero,
+        depositLobby: .init(
+            methods: (0 ... 3).map { index in
+                .init(
+                    id: "\(index)",
+                    name: "Method \(index)",
+                    amountLimit: .init(min: AccountCurrency.zero, max: AccountCurrency.zero),
+                    firstDepositMinAmount: .zero,
+                    suggestedAmount: [],
+                    sort: index
+                )
+            },
+            logs: (0 ... 4).map { index in
+                let status: DepositTransaction.Status = switch index {
+                case 0: .processing
+                case 1: .documentRequired
+                case 2: .succeeded
+                default: .failed
+                }
+                return .init(
+                    displayId: "\(index)",
+                    status: status,
+                    isFee: true,
+                    actualAmount: .zero,
+                    actualAmountWithoutFee: .zero,
+                    requestAmount: .zero,
+                    createdDate: .companion.DISTANT_PAST,
+                    updatedDate: .companion.DISTANT_PAST
+                )
+            }
+        ),
+        onNavDepositMethod: { _ in },
+        onNavDepositHistory: {},
+        onNavDepositDetail: { _ in }
+    )
+    .environment(\.theme, .default)
+}
+
+#Preview("Empty") {
+    DepositContent(
+        isDrawerOpen: .constant(false),
+        member: .init(
+            profile: .init(
+                gameId: "",
+                displayId: "",
+                realName: "",
+                level: 0,
+                exp: .init(percent: 0),
+                autoUseCoupon: true,
+                contact: .init(email: nil, mobile: nil),
+                isMerchantKycQualified: true,
+                kycStatus: .verified
+            ),
+            session: .init(isConfirmTerm: true)
+        ),
+        averageTime: .zero,
+        depositLobby: .init(
+            methods: [],
+            logs: []
+        ),
+        onNavDepositMethod: { _ in },
+        onNavDepositHistory: {},
+        onNavDepositDetail: { _ in }
+    )
+    .environment(\.theme, .default)
+}
+
+#Preview("Kyc unverified") {
+    DepositContent(
+        isDrawerOpen: .constant(false),
+        member: .init(
+            profile: .init(
+                gameId: "",
+                displayId: "",
+                realName: "",
+                level: 0,
+                exp: .init(percent: 0),
+                autoUseCoupon: true,
+                contact: .init(email: nil, mobile: nil),
+                isMerchantKycQualified: true,
+                kycStatus: .pending
+            ),
+            session: .init(isConfirmTerm: true)
+        ),
+        averageTime: .zero,
+        depositLobby: .init(methods: [], logs: []),
+        onNavDepositMethod: { _ in },
+        onNavDepositHistory: {},
+        onNavDepositDetail: { _ in }
+    )
+    .environment(\.theme, .default)
+}
+
+#Preview("Loading") {
+    DepositContent(
+        isDrawerOpen: .constant(false),
+        member: nil,
+        averageTime: nil,
+        depositLobby: nil,
+        onNavDepositMethod: { _ in },
+        onNavDepositHistory: {},
+        onNavDepositDetail: { _ in }
+    )
+    .environment(\.theme, .default)
 }

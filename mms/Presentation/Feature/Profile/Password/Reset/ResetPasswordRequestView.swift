@@ -63,7 +63,7 @@ struct ResetPasswordRequestView: View {
                 onFailed: {
                     navigator.append(
                         ResultView.Destination(
-                            image: .failure,
+                            image: .Status.failed,
                             title: "common_security_error",
                             message: "common_warning_rapid_operation",
                             action: { navigator.popToRoot() }

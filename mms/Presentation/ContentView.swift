@@ -60,7 +60,7 @@ struct ContentView: View {
             default:
                 toastManager.show(
                     .init(
-                        image: .failure,
+                        image: .Status.failed,
                         content: LocalizedStringKey(kotlinException.message ?? ""),
                         type: .error,
                         position: .center
@@ -70,7 +70,7 @@ struct ContentView: View {
         } else {
             toastManager.show(
                 .init(
-                    image: .failure,
+                    image: .Status.failed,
                     content: LocalizedStringKey(error.localizedDescription),
                     type: .error,
                     position: .center
