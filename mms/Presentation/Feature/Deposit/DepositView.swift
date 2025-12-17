@@ -6,6 +6,8 @@ extension View {
         navigationDestination(for: DepositView.Destination.self) { _ in
             DepositView(isDrawerOpen: isDrawerOpen)
         }
+        .depositRequestDestination()
+        .thirdPartyWebViewDestination()
     }
 }
 
@@ -14,6 +16,7 @@ struct DepositView: View {
 
     @Environment(MmsViewModel.self) var vm
     @Environment(NetworkMonitor.self) var networkMonitor
+    @Environment(\.navigator) var navigator
     @Binding var isDrawerOpen: Bool
 
     @State var model = DepositModel()
@@ -25,7 +28,7 @@ struct DepositView: View {
             member: member,
             averageTime: model.averageTime,
             depositLobby: model.depositLobby,
-            onNavDepositMethod: { _ in },
+            onNavDepositMethod: { method in navigator.append(DepositRequestView.Destination(method: method)) },
             onNavDepositHistory: {},
             onNavDepositDetail: { _ in }
         )
@@ -255,6 +258,7 @@ private struct DepositContent: View {
                 autoUseCoupon: true,
                 contact: .init(email: nil, mobile: nil),
                 isMerchantKycQualified: true,
+                isFirstDepositDone: true,
                 kycStatus: .verified
             ),
             session: .init(isConfirmTerm: true)
@@ -310,6 +314,7 @@ private struct DepositContent: View {
                 autoUseCoupon: true,
                 contact: .init(email: nil, mobile: nil),
                 isMerchantKycQualified: true,
+                isFirstDepositDone: true,
                 kycStatus: .verified
             ),
             session: .init(isConfirmTerm: true)
@@ -339,6 +344,7 @@ private struct DepositContent: View {
                 autoUseCoupon: true,
                 contact: .init(email: nil, mobile: nil),
                 isMerchantKycQualified: true,
+                isFirstDepositDone: true,
                 kycStatus: .pending
             ),
             session: .init(isConfirmTerm: true)

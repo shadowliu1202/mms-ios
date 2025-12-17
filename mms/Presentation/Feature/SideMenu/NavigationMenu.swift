@@ -258,6 +258,7 @@ private extension RootDestination {
                 autoUseCoupon: true,
                 contact: .init(email: "", mobile: ""),
                 isMerchantKycQualified: true,
+                isFirstDepositDone: true,
                 kycStatus: .pending
             ),
             portalStatus: Portal.MaintenanceProduct(maintenanceUntil: [

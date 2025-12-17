@@ -42,12 +42,8 @@ struct DepositTransactionView: View {
             }
             .themeFont(.callout)
             .padding(12)
-            .background(.themeColor(for: .background))
-            .cornerRadius(16)
-            .shadow(color: .black.opacity(0.2), radius: 1.5, x: 0, y: 1)
-            .shadow(color: .black.opacity(0.1), radius: 0.5, x: 0, y: 0)
-            .shadow(color: .black.opacity(0.25), radius: 0.5, x: 0, y: 0)
         }
+        .buttonStyle(.outlinedShadow())
     }
 }
 
