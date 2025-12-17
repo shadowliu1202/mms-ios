@@ -9,7 +9,7 @@ struct DepositMethodView: View {
     var body: some View {
         Button { action(method) } label: {
             HStack(alignment: .center, spacing: 8) {
-                Image(onlineBankImage())
+                Image(method.onlineBankImage)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(method.name)
                         .themeFont(.body)
@@ -29,23 +29,8 @@ struct DepositMethodView: View {
                     .frame(width: 16, height: 16)
             }
             .padding(12)
-            .background(.themeColor(for: .background))
-            .cornerRadius(16)
-            .shadow(color: .black.opacity(0.2), radius: 1.5, x: 0, y: 1)
-            .shadow(color: .black.opacity(0.1), radius: 0.5, x: 0, y: 0)
-            .shadow(color: .black.opacity(0.25), radius: 0.5, x: 0, y: 0)
         }
-    }
-
-    private func onlineBankImage() -> ImageResource {
-        switch method.id {
-        case "bc360a42-cd16-4fac-add6-5d8cddb52dfd": .OnlineBank.gCash
-        case "2cd62b0c-db59-4f37-b518-1d249f53e684": .OnlineBank.UBP
-        case "9aa1bc1f-ced7-44ad-9b19-8d0a2fb77f71": .OnlineBank.RCBC
-        case "96b46cd1-8fc8-4378-9e99-29d9be59ad11": .OnlineBank.maya
-        case "49ebbb41-bb92-4fea-a388-eaf5d1891a52": .OnlineBank.BDO
-        default: .OnlineBank.default
-        }
+        .buttonStyle(.outlinedShadow())
     }
 }
 
@@ -59,6 +44,6 @@ struct DepositMethodView: View {
             suggestedAmount: [],
             sort: 1
         )
-    ) { _ in}
+    ) { _ in }
         .environment(\.theme, .default)
 }

@@ -26,7 +26,7 @@ struct LobbyHomeScreen: View {
             onNavDeposit: { onNavDeposit() },
             onNavPromotion: { onNavPromotion() },
             onNavNotification: { onNavNotification() },
-            onNavDepositMethod: { _ in /* TODO: */ }
+            onNavDepositMethod: { method in navigator.append(DepositRequestView.Destination(method: method)) }
         )
         .task(id: vm.playerIdentity) {
             if member != nil { await model.initialize() }
@@ -193,6 +193,7 @@ private struct LobbyHomeContent: View {
                 autoUseCoupon: true,
                 contact: .init(email: nil, mobile: nil),
                 isMerchantKycQualified: true,
+                isFirstDepositDone: true,
                 kycStatus: .pending
             ),
             session: .init(isConfirmTerm: false)
@@ -223,6 +224,7 @@ private struct LobbyHomeContent: View {
                 autoUseCoupon: true,
                 contact: .init(email: nil, mobile: nil),
                 isMerchantKycQualified: true,
+                isFirstDepositDone: true,
                 kycStatus: .pending
             ),
             session: .init(isConfirmTerm: false)

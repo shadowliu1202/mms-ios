@@ -224,7 +224,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 2807A5382E14D298002A0B2B /* Build configuration list for PBXNativeTarget "mms-spplus" */;
 			buildPhases = (
-				65B7D0D42EEBEA7900561DD1 /* ShellScript */,
+				65B7D0D42EEBEA7900561DD1 /* Run Script */,
 				2807A52E2E14D298002A0B2B /* Sources */,
 				2807A52F2E14D298002A0B2B /* Frameworks */,
 				2807A5372E14D298002A0B2B /* Resources */,
@@ -447,7 +447,7 @@
 			shellPath = /bin/sh;
 			shellScript = "python3 -m venv path/to/venv\nsource path/to/venv/bin/activate\n\npython3 -m pip install openpyxl\npython3 -m pip install requests\npython3 -m pip install pandas\n\npython3 \"$PROJECT_DIR/i18n.py\"\n";
 		};
-		65B7D0D42EEBEA7900561DD1 /* ShellScript */ = {
+		65B7D0D42EEBEA7900561DD1 /* Run Script */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -456,13 +456,14 @@
 			);
 			inputPaths = (
 			);
+			name = "Run Script";
 			outputFileListPaths = (
 			);
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "cd \"/Users/daniel/projects/MultipleBrand/brand-foundation\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
+			shellScript = "#cd \"/Users/daniel/projects/MultipleBrand/brand-foundation\"\n#./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -1763,7 +1764,7 @@
 			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation";
 			requirement = {
 				kind = exactVersion;
-				version = 0.0.58;
+				version = 0.0.62;
 			};
 		};
 		28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */ = {

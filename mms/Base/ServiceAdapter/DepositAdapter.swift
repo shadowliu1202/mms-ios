@@ -12,4 +12,8 @@ final class DepositAdapter {
     func getLobbyData() async throws -> DepositLobby {
         try await asyncFunction(for: appService.getLobbyData())
     }
+    
+    func requestDeposit(method:DepositMethod, amount:CurrencyUnit ) async throws -> PaymentInfo {
+        try await asyncFunction(for: appService.requestDeposit(method: method, amount: amount))
+    }
 }
