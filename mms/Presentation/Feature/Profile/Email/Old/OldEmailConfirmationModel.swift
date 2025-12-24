@@ -9,12 +9,12 @@ class OldEmailConfirmationModel: EventPublisher<OldEmailConfirmationModel.Event>
     }
 
     @ObservationIgnored @Injected(\.asyncScheduler) private var asyncScheduler
-    @ObservationIgnored @Injected(\.profileAdapter) private var profileAdapter
+    @ObservationIgnored @Injected(\.profileVerifyOldEmailAdapter) private var profileAdapter
 
     func validate() {
         asyncScheduler.create { [unowned self] in
             do {
-                try await profileAdapter.validateOldIdentity(accountType: .email)
+                try await profileAdapter.validateProfileEmail()
                 publisher = .event(.success)
             } catch let nsError as NSError {
                 switch nsError.kotlinException {

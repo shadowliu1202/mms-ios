@@ -54,7 +54,15 @@ extension Container {
     }
 
     var profileAdapter: Factory<ProfileAdapter> {
-        self { ProfileAdapter(profileService: self.brandModule().memberProfile()) }.cached
+        self { ProfileAdapter(profileService: self.brandModule().memberProfile()) }
+    }
+    
+    var profileSetNewEmailAdapter: Factory<ProfileSetNewEmailAdapter> {
+        self { ProfileSetNewEmailAdapter(profileService: self.brandModule().setNewEmail()) }.cached
+    }
+    
+    var profileVerifyOldEmailAdapter: Factory<ProfileVerifyOldEmailAdapter> {
+        self { ProfileVerifyOldEmailAdapter(profileService: self.brandModule().resetEmail()) }.cached
     }
     
     var imageAdapter: Factory<ImageAdapter> {
