@@ -177,13 +177,16 @@ private struct DepositRequestContent: View {
                     Spacer().frame(height: 16)
 
                     Grid {
-                        let rows = ceil(Double(method.suggestedAmount.count) / 2)
+                        let itemsPerRow = 2
+                        let rows = ceil(Double(method.suggestedAmount.count) / Double(itemsPerRow))
                         ForEach(0 ..< Int(rows), id: \.self) { row in
                             GridRow {
-                                suggestedAmountButton(method.suggestedAmount[row * 2])
-
-                                if method.suggestedAmount.count > row * 2 + 1 {
-                                    suggestedAmountButton(method.suggestedAmount[row * 2 + 1])
+                                ForEach(0 ..< itemsPerRow, id: \.self) { index in
+                                    if method.suggestedAmount.count > row * itemsPerRow + index {
+                                        suggestedAmountButton(method.suggestedAmount[row * itemsPerRow + index])
+                                    } else {
+                                        Spacer().frame(maxWidth: .infinity)
+                                    }
                                 }
                             }
                         }
@@ -216,7 +219,7 @@ private struct DepositRequestContent: View {
         verification == .valid && !isFocused
     }
 
-    private func suggestedAmountButton(_ amount: AccountCurrency) -> some View {
+    private func suggestedAmountButton(_ amount: CurrencyUnit) -> some View {
         Button {
             value = .init(string: amount.bigAmount.toPlainString())
             isFocused = false

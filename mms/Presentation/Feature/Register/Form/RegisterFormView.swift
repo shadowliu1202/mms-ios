@@ -48,7 +48,7 @@ struct RegisterFormView: View {
             onNavigateToTermsOfUse: { navigator.append(TermsOfUseScreen.Destination()) },
             onNavigateToPrivacyPolicy: { navigator.append(PrivacyPolicyScreen.Destination()) }
         )
-        .task { await model.initialize() }
+        .taskOnConnect { await model.initialize() }
         .adaptiveSheet(isPresented: Binding(get: { verifyingMobile != nil }, set: { _ in verifyingMobile = nil })) {
             RegisterVerifyOtpView(
                 mobile: verifyingMobile ?? "",
@@ -147,6 +147,7 @@ private struct RegisterFormContent: View {
     }
 
     @Environment(\.brandDateFormatter) var formatter
+    @Environment(\.calendar) var calendar
 
     private static let termsOfUseURL = "app://terms"
     private static let privacyPolicyURL = "app://privacy"
@@ -343,7 +344,7 @@ private struct RegisterFormContent: View {
                 .overlay {
                     DatePicker(
                         selection: $birthday ?? Date(),
-                        in: ...Calendar.current(with: timeZone).date(byAdding: .year, value: -21, to: Date())!,
+                        in: ...calendar.date(byAdding: .year, value: -21, to: Date())!,
                         displayedComponents: .date
                     ) {}
                         .labelsHidden()
@@ -351,7 +352,7 @@ private struct RegisterFormContent: View {
                         .scaleEffect(CGSize(width: 3.0, height: 1.0))
                         .onChange(of: birthday) {
                             if let date = birthday {
-                                birthday = Calendar.current(with: timeZone).startOfDay(for: date)
+                                birthday = calendar.startOfDay(for: date)
                             }
                         }
                 }

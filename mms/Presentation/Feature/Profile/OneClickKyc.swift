@@ -81,7 +81,7 @@ private struct OneClickKycView: View {
             onConfirm: { oneClickKyc.verify() },
             onCancel: { onCancel() }
         )
-        .task { await oneClickKyc.initialize() }
+        .taskOnConnect { await oneClickKyc.initialize() }
         .onConsume(oneClickKyc, handleError) { event in
             switch event {
             case .success:

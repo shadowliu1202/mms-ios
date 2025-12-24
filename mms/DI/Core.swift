@@ -77,6 +77,10 @@ extension Container {
     var toastManager: Factory<ToastManager> {
         self { @MainActor in .shared }.singleton
     }
+
+    var calendar: Factory<Calendar> {
+        self { .current(with: self.contextConfiguration().timeZone, using: .current) }.singleton
+    }
 }
 
 private final class NetworkConfigImpl: NetworkConfig {

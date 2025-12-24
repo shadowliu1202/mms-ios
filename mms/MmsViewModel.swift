@@ -25,9 +25,8 @@ final class MmsViewModel: EventPublisher<MmsViewModel.Event> {
     }
 
     var isAgreementAccepted = true
-    var balance: AccountCurrency? = nil
+    var balance: CurrencyUnit? = nil
 
-    @ObservationIgnored @AppStorage("forceChinese") private(set) var isForceChinese: Bool = false
     private var cancellables = Set<AnyCancellable>()
 
     private let refresher = CurrentValueSubject<Void, Never>(())
@@ -60,6 +59,7 @@ final class MmsViewModel: EventPublisher<MmsViewModel.Event> {
     }
 
     func updateBalance() {
+        balance = nil
         asyncScheduler.create { [unowned self] in
             do {
                 balance = try await playerAdapter.getBalance().balance
@@ -78,9 +78,5 @@ final class MmsViewModel: EventPublisher<MmsViewModel.Event> {
                 print("\(error)")
             }
         }
-    }
-
-    func toggleForceChinese() {
-        isForceChinese = !isForceChinese
     }
 }

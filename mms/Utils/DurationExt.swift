@@ -2,9 +2,11 @@ import Foundation
 import shared
 
 extension Calendar {
-    static func current(with timeZone: TimeZone) -> Calendar {
-        var calendar = Calendar.current
+    static func current(with timeZone: TimeZone, using locale: Locale) -> Calendar {
+        var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
+        calendar.firstWeekday = 1
+        calendar.locale = locale
         return calendar
     }
 }
@@ -13,7 +15,7 @@ extension Duration {
     static func fromKotlinDuration(_ value: Int64) -> Duration {
         .nanoseconds(value / 2)
     }
-    
+
     func toMinuteSecondString() -> String {
         let seconds = components.seconds
         let minutes = seconds / 60
@@ -30,18 +32,17 @@ extension KInstant {
 }
 
 extension KLocalDate {
-    func atStartOf(timeZone: TimeZone) -> Date {
-        let calendar = Calendar.current(with: timeZone)
-        let components = DateComponents(
-            timeZone: timeZone,
-            year: Int(year),
-            month: Int(monthNumber),
-            day: Int(dayOfMonth),
-            hour: 0,
-            minute: 0,
-            second: 0
-        )
-        return calendar.date(from: components)!
+    func atStartOf(using calendar: Calendar) -> Date {
+        calendar.date(
+            from: .init(
+                year: Int(year),
+                month: Int(monthNumber),
+                day: Int(dayOfMonth),
+                hour: 0,
+                minute: 0,
+                second: 0
+            )
+        )!
     }
 }
 

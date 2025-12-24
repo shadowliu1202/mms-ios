@@ -21,10 +21,11 @@ struct CasinoMyBetScreen: View {
     let model: CasinoMyBetModel = .init()
     @Environment(\.navigator) var navigator
     @Environment(\.configuration) var config
+    @Environment(\.calendar) var calendar
     struct Destination: Hashable {}
     var body: some View {
         MyBetSummaryView(records: model.myBet, onUnSettledBetSelected: {}, onBetSelected: { bet in
-            navigator.navigateToCasinoSettledBetScreen(date: bet.createdDateTime.atStartOf(timeZone: config.timeZone))
+            navigator.navigateToCasinoSettledBetScreen(date: bet.createdDateTime.atStartOf(using: calendar))
         })
         .topBar(
             title: "product_my_bet",

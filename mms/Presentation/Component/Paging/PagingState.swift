@@ -29,25 +29,32 @@ class PagingSource<T> {
         var hasMore: Bool
     }
 
-    private let loadMore: (Int) async throws -> Result<PageResult, Error>
-    var state = PagingState<T>()
     private let initialKey: Int
+    private let loadMore: (Int) async throws -> Result<PageResult, Error>
+    private var currentTask: Task<Void, Never>?
+
+    var state = PagingState<T>()
+
     init(initialKey: Int, loadMore: @escaping (Int) async throws -> Result<PageResult, Error>) {
         self.initialKey = initialKey
         self.loadMore = loadMore
-        self.state = PagingState<T>(nextPage: initialKey)
+        state = PagingState<T>(nextPage: initialKey)
     }
 
     func reset() {
+        currentTask?.cancel()
         state = PagingState<T>(nextPage: initialKey)
     }
 
     func loadNextPage() {
-        Task {
+        currentTask = Task {
             do {
+                state.error = nil
                 if state.hasMore {
+                    if Task.isCancelled { return }
                     let result = try await loadMore(state.nextPage)
 
+                    if Task.isCancelled { return }
                     switch result {
                     case let .success(success):
                         state.hasMore = success.hasMore

@@ -36,7 +36,7 @@ struct ProfileView: View {
             navigateToVerifyOldEmail: { navigator.append(OldEmailConfirmationView.Destination(email: $0)) },
             navigateToChangePassword: { navigator.append(ResetPasswordRequestView.Destination()) }
         )
-        .task { await model.initialize() }
+        .taskOnConnect { await model.initialize() }
         .onConsume(model, handleError)
     }
 }

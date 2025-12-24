@@ -8,6 +8,8 @@ extension View {
         }
         .depositRequestDestination()
         .thirdPartyWebViewDestination()
+        .depositLogDetailDestination()
+        .depositHistoryDestination(isDrawerOpen: isDrawerOpen)
     }
 }
 
@@ -29,8 +31,8 @@ struct DepositView: View {
             averageTime: model.averageTime,
             depositLobby: model.depositLobby,
             onNavDepositMethod: { method in navigator.append(DepositRequestView.Destination(method: method)) },
-            onNavDepositHistory: {},
-            onNavDepositDetail: { _ in }
+            onNavDepositHistory: { navigator.append(DepositHistoryView.Destination()) },
+            onNavDepositDetail: { log in navigator.append(DepositLogDetailView.Destination(id: log.displayId)) }
         )
         .taskOnConnect { await model.initialize() }
     }
@@ -43,10 +45,10 @@ private struct DepositContent: View {
     @Binding var isDrawerOpen: Bool
     let member: PlayerIdentity.Member?
     let averageTime: Duration?
-    let depositLobby: DepositLobby?
+    let depositLobby: DepositDto.Lobby?
     let onNavDepositMethod: (DepositMethod) -> Void
     let onNavDepositHistory: () -> Void
-    let onNavDepositDetail: (DepositTransaction) -> Void
+    let onNavDepositDetail: (DepositDto.Log) -> Void
 
     var body: some View {
         ScrollView {
@@ -202,7 +204,7 @@ private struct DepositContent: View {
     }
 
     @ViewBuilder
-    func historyBlock(logs: [DepositTransaction]) -> some View {
+    func historyBlock(logs: [DepositDto.Log]) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
                 Image(.lobbyDeposit)
@@ -233,7 +235,7 @@ private struct DepositContent: View {
                     .foregroundStyle(.themeColor(for: .textPrimary))
             } else {
                 ForEach(logs, id: \.displayId) { item in
-                    DepositTransactionView(log: item) { log in
+                    DepositLogView(log: item) { log in
                         onNavDepositDetail(log)
                     }
                 }
@@ -276,7 +278,7 @@ private struct DepositContent: View {
                 )
             },
             logs: (0 ... 4).map { index in
-                let status: DepositTransaction.Status = switch index {
+                let status: PaymentStatus = switch index {
                 case 0: .processing
                 case 1: .documentRequired
                 case 2: .succeeded
@@ -285,12 +287,8 @@ private struct DepositContent: View {
                 return .init(
                     displayId: "\(index)",
                     status: status,
-                    isFee: true,
-                    actualAmount: .zero,
-                    actualAmountWithoutFee: .zero,
-                    requestAmount: .zero,
-                    createdDate: .companion.DISTANT_PAST,
-                    updatedDate: .companion.DISTANT_PAST
+                    amount: AccountCurrency.zero,
+                    createDate: .companion.DISTANT_PAST
                 )
             }
         ),
