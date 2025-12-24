@@ -20,18 +20,27 @@ class NetworkMonitor {
 }
 
 extension View {
+    func taskOnConnect(id value: String, _ action: @escaping @Sendable () async -> Void) -> some View {
+        modifier(TaskOnConnectModifier(id: value, action: action))
+    }
+
     func taskOnConnect(_ action: @escaping @Sendable () async -> Void) -> some View {
-        modifier(TaskOnConnectModifier(action: action))
+        modifier(TaskOnConnectModifier(id: nil, action: action))
     }
 }
 
-
-struct TaskOnConnectModifier : ViewModifier {
+struct TaskOnConnectModifier: ViewModifier {
     @Environment(NetworkMonitor.self) var networkMonitor: NetworkMonitor
+    let id: String?
     let action: () async -> Void
-    
+
     func body(content: Content) -> some View {
-        content.task(id: networkMonitor.isConnected) {
+        let taskId = if let id {
+            id + networkMonitor.isConnected.description
+        } else {
+            networkMonitor.isConnected.description
+        }
+        content.task(id: taskId) {
             if networkMonitor.isConnected {
                 await action()
             }

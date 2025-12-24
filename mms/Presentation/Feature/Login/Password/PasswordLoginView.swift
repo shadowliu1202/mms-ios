@@ -27,7 +27,7 @@ struct PasswordLoginView: View {
             onNavToForgetPassword: { onNavToForgetPassword() },
             onDismiss: { dismiss() }
         )
-        .task { model.initialize() }
+        .taskOnConnect { await model.initialize() }
         .onConsume(model, handleError) { event in
             switch event {
             case .invalidAccount:

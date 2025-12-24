@@ -47,7 +47,7 @@ struct GameItem: View {
                     )
                     .background(
                         AsyncImage(
-                            url: .init(string: item.thumbnail?.url() ?? ""),
+                            url: .init(string: item.thumbnail?.path() ?? ""),
                             content: { image in image.resizable()
                                 .scaledToFit()
                                 .frame(maxWidth: .infinity)
@@ -105,7 +105,7 @@ private class DefaultGame: Game {
     override var identity: String { defaultIdentity }
     override var name: String { defaultName }
     override var isFavorite: Bool { true }
-    override var thumbnail: GameImage? { nil }
+    override var thumbnail: HttpImage? { nil }
     override var gameStatus: GameStatus { .active }
     override var requireNoBonusLock: Bool { false }
 }

@@ -6,5 +6,5 @@ sources = [
     "mms/**/*.swift",
 ]
 exclude = [
-    "AsyncScheduler", "AsyncSchedulerFactory", "NavItem"
+    "AsyncScheduler", "AsyncSchedulerFactory", "NavItem", "FilterableItem"
 ]

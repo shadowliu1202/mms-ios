@@ -4,7 +4,9 @@ import SwiftUI
 struct MenuBalanceView: View {
     @Environment(\.isLoggedIn) var isLoggedIn
     @Environment(\.balance) var balance
+    @Environment(\.refreshBalance) var refreshBalance
     @AppStorage("displayBalance") var displayBalance = true
+    @State var showConfirmation: Bool = false
 
     var body: some View {
         if isLoggedIn {
@@ -29,6 +31,13 @@ struct MenuBalanceView: View {
                 RoundedRectangle(cornerRadius: 16)
                     .stroke(.black.opacity(0.25), lineWidth: 0.5)
             )
+            .confirmationDialog("", isPresented: $showConfirmation){
+                Button("Hide/Show") { displayBalance.toggle()  }
+                Button("Refresh") { refreshBalance() }
+            }
+            .onTapGesture {
+                showConfirmation = true
+            }
         }
     }
 
@@ -39,18 +48,21 @@ struct MenuBalanceView: View {
 
 #Preview {
     MenuBalanceView()
+        .environment(\.isLoggedIn, true)
         .environment(\.balance, nil)
         .environment(\.theme, .default)
 }
 
 #Preview {
     MenuBalanceView()
+        .environment(\.isLoggedIn, true)
         .environment(\.balance, FiatFactory.shared.create(supportLocale: Philippines(), amount: "0"))
         .environment(\.theme, .default)
 }
 
 #Preview {
     MenuBalanceView()
+        .environment(\.isLoggedIn, true)
         .environment(\.balance, FiatFactory.shared.create(supportLocale: Philippines(), amount: "9999"))
         .environment(\.theme, .default)
 }

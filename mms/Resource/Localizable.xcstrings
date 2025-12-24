@@ -7,6 +7,9 @@
     "\t" : {
 
     },
+    " %@" : {
+
+    },
     "( %@ ~%@ ) " : {
       "localizations" : {
         "zh-Hans" : {
@@ -44,6 +47,9 @@
       }
     },
     "%d条纪录" : {
+
+    },
+    "%lld" : {
 
     },
     "|" : {
@@ -1348,7 +1354,6 @@
       }
     },
     "common_applytime" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -1665,6 +1670,28 @@
         }
       }
     },
+    "common_canceled" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canceled"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "common_capture_image" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1901,6 +1928,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : ""
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "common_complete" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complete"
           }
         },
         "vi" : {
@@ -2718,7 +2768,6 @@
       }
     },
     "common_day" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -3064,7 +3113,7 @@
         "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Complete"
+            "value" : "Done"
           }
         },
         "vi" : {
@@ -3360,6 +3409,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ethereum"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "common_event_type" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Event Type"
           }
         },
         "vi" : {
@@ -4382,7 +4453,6 @@
       }
     },
     "common_last7day" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -5067,7 +5137,6 @@
       }
     },
     "common_month" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -6848,12 +6917,11 @@
       }
     },
     "common_remark" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Note"
+            "value" : "Remark"
           }
         },
         "vi" : {
@@ -7690,7 +7758,6 @@
       }
     },
     "common_status" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -8008,6 +8075,28 @@
         }
       }
     },
+    "common_time_range" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time Range"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "common_timeoutexception" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -8284,7 +8373,6 @@
       }
     },
     "common_transactionamount" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -9233,6 +9321,29 @@
     "customerservice_stop_call_title" : {
 
     },
+    "deposit_amount" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transaction Amount"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "deposit_amount_limit" : {
       "localizations" : {
         "en-US" : {
@@ -9299,12 +9410,100 @@
         }
       }
     },
+    "deposit_detail" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deposit Detail"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "deposit_first_min_limit %@" : {
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "There is a minimum top up of Php %@ for First time users as mandated by Pagcor"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "deposit_history" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deposit History"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "deposit_history_total" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total Deposit:"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "deposit_id" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deposit ID"
           }
         },
         "vi" : {
@@ -9587,6 +9786,9 @@
           }
         }
       }
+    },
+    "Hide/Show" : {
+
     },
     "kyc_action_required_content" : {
       "localizations" : {
@@ -10690,6 +10892,9 @@
     "NumberGameScreen" : {
 
     },
+    "Oops.. error occurred." : {
+
+    },
     "P2pScreen" : {
 
     },
@@ -10718,6 +10923,12 @@
 
     },
     "PromotionView" : {
+
+    },
+    "Refresh" : {
+
+    },
+    "Retry" : {
 
     },
     "root" : {

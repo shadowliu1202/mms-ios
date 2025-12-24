@@ -28,7 +28,7 @@ struct LobbyHomeScreen: View {
             onNavNotification: { onNavNotification() },
             onNavDepositMethod: { method in navigator.append(DepositRequestView.Destination(method: method)) }
         )
-        .task(id: vm.playerIdentity) {
+        .taskOnConnect(id: vm.playerIdentity.description) {
             if member != nil { await model.initialize() }
         }
     }

@@ -10,7 +10,7 @@ class DepositModel: EventPublisher<DepositModel.Event> {
     @ObservationIgnored @Injected(\.depositAdapter) private var depositAdapter
     @ObservationIgnored @Injected(\.portalAdapter) private var portalAdapter
 
-    var depositLobby: DepositLobby?
+    var depositLobby: DepositDto.Lobby?
     var averageTime: Duration?
 
     func initialize() {

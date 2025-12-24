@@ -19,6 +19,7 @@ struct ContentView: View {
         )
         .environment(\.isLoggedIn, mmsViewModel.isLoggedIn)
         .environment(\.balance, mmsViewModel.balance)
+        .onRefreshBalance { mmsViewModel.updateBalance() }
         .bindCustomerServiceManager()
         .bindOutOfServiceManager()
         .onChange(of: mmsViewModel.isLoggedIn) { oldValue, newValue in if oldValue, !newValue { mmsViewModel.logout() } }
