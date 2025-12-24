@@ -16,7 +16,7 @@ class NewEmailVerificationModel: EventPublisher<NewEmailVerificationModel.Event>
     }
 
     @ObservationIgnored @Injected(\.asyncScheduler) private var asyncScheduler
-    @ObservationIgnored @Injected(\.profileAdapter) private var profileAdapter
+    @ObservationIgnored @Injected(\.profileSetNewEmailAdapter) private var profileAdapter
 
     private let identity: String
 
