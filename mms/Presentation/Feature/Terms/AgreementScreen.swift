@@ -14,6 +14,7 @@ private struct AgreementModifier: ViewModifier {
     @State var termsModel = TermModel()
     @Environment(MmsViewModel.self) var vm
     @Environment(\.handleError) var handleError
+    @State var webViewUrl: SafariView.Argument? = nil
 
     func body(content: Content) -> some View {
         content
@@ -31,11 +32,14 @@ private struct AgreementModifier: ViewModifier {
                             },
                             onClose: { path.append(AgreementDeclinedScreen.Destination()) },
                             onNavToTermsOfUse: { path.append(TermsOfUseScreen.Destination()) },
-                            onNavToResponsibleGaming: { path.append(ResponsibleGamingScreen.Destination()) }
+                            onNavToResponsibleGaming: { path.append(ResponsibleGamingScreen.Destination()) },
+                            onNavToSelfExclusion: { webViewUrl = .init(url: "https://osea.pagcor.ph/") },
+                            onNavToPagcor: { webViewUrl = .init(url: "https://www.pagcor.ph/regulatory/responsible-gaming.php") }
                         )
                         .agreementDeclinedDestination()
                         .termsOfUseDestination()
                         .responsibleGamingDestination()
+                        .safariSheet($webViewUrl)
                     }
                 }
             )
@@ -64,6 +68,8 @@ private struct AgreementModifier: ViewModifier {
 private struct AgreementScreen: View {
     private static let termsOfUseURL = "app://terms"
     private static let responsibleGamingURL = "app://responsible"
+    private static let selfExclusionURL = "app://self-exclusion"
+    private static let pagcorURL = "app://pagcor"
 
     @State private var showLeaveConfirm: Bool = false
     @State private var isAdult: Bool = false
@@ -73,6 +79,8 @@ private struct AgreementScreen: View {
     var onClose: () -> Void = {}
     var onNavToTermsOfUse: () -> Void = {}
     var onNavToResponsibleGaming: () -> Void = {}
+    var onNavToSelfExclusion: () -> Void = {}
+    var onNavToPagcor: () -> Void = {}
 
     var body: some View {
         Scaffold {
@@ -104,20 +112,8 @@ private struct AgreementScreen: View {
                     HStack(alignment: .top) {
                         Image(isAgreedToTerms ? .checkBoxChecked : .checkBoxUnchecked)
 
-                        Text(clickableString())
+                        Text(agreementString())
                             .font(.callout)
-                            .environment(\.openURL, OpenURLAction { url in
-                                switch url.absoluteString {
-                                case AgreementScreen.termsOfUseURL:
-                                    onNavToTermsOfUse()
-                                    return .handled
-                                case AgreementScreen.responsibleGamingURL:
-                                    onNavToResponsibleGaming()
-                                    return .handled
-                                default:
-                                    return .systemAction
-                                }
-                            })
                     }
                     .onTapGesture { isAgreedToTerms = !isAgreedToTerms }
 
@@ -145,6 +141,15 @@ private struct AgreementScreen: View {
                     }
 
                     Spacer().height(32)
+
+                    Text(selfExclusionLinkString())
+                        .themeFont(.callout)
+
+                    Spacer().height(16)
+
+                    Text(pagcorLinkString())
+                        .themeFont(.callout)
+                    Spacer().height(32)
                     Button { onAgree() } label: {
                         Text("common_continue")
                             .themeFont(.title3)
@@ -158,6 +163,24 @@ private struct AgreementScreen: View {
                 .padding(.horizontal, 32)
             }
         }
+        .environment(\.openURL, OpenURLAction { url in
+            switch url.absoluteString {
+            case AgreementScreen.termsOfUseURL:
+                onNavToTermsOfUse()
+                return .handled
+            case AgreementScreen.responsibleGamingURL:
+                onNavToResponsibleGaming()
+                return .handled
+            case AgreementScreen.selfExclusionURL:
+                onNavToSelfExclusion()
+                return .handled
+            case AgreementScreen.pagcorURL:
+                onNavToPagcor()
+                return .handled
+            default:
+                return .systemAction
+            }
+        })
         .foregroundStyle(.themeColor(for: .textPrimary))
         .topBar(leadingView: { NavigationButton.close { showLeaveConfirm = true } })
         .confirmationDialog("common_confirm_leaving_title", isPresented: $showLeaveConfirm, titleVisibility: .visible, actions: {
@@ -168,19 +191,43 @@ private struct AgreementScreen: View {
         })
     }
 
-    private func clickableString() -> AttributedString {
+    private func agreementString() -> AttributedString {
         var attributed = AttributedString(localized: "term_agreement_4")
 
         if let range = attributed.range(of: String(localized: "term_agreement_4_terms")) {
             attributed[range].foregroundColor = .primaryDefault
-            attributed[range].font = .body.bold()
+            attributed[range].font = Font.system(size: 14, weight: .bold)
             attributed[range].link = URL(string: AgreementScreen.termsOfUseURL)!
         }
 
         if let range = attributed.range(of: String(localized: "term_agreement_4_responsible")) {
             attributed[range].foregroundColor = .primaryDefault
-            attributed[range].font = .body.bold()
+            attributed[range].font = Font.system(size: 14, weight: .bold)
             attributed[range].link = URL(string: AgreementScreen.responsibleGamingURL)!
+        }
+
+        return attributed
+    }
+
+    private func selfExclusionLinkString() -> AttributedString {
+        var attributed = AttributedString(localized: "term_agreement_link_1")
+
+        if let range = attributed.range(of: String(localized: "term_agreement_link_1_highlight")) {
+            attributed[range].foregroundColor = .primaryDefault
+            attributed[range].font = Font.system(size: 14, weight: .bold)
+            attributed[range].link = URL(string: AgreementScreen.selfExclusionURL)!
+        }
+
+        return attributed
+    }
+
+    private func pagcorLinkString() -> AttributedString {
+        var attributed = AttributedString(localized: "term_agreement_link_2")
+
+        if let range = attributed.range(of: String(localized: "term_agreement_link_2_highlight")) {
+            attributed[range].foregroundColor = .primaryDefault
+            attributed[range].font = Font.system(size: 14, weight: .bold)
+            attributed[range].link = URL(string: AgreementScreen.pagcorURL)!
         }
 
         return attributed
