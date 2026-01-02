@@ -259,6 +259,7 @@ private extension RootDestination {
                 contact: .init(email: "", mobile: ""),
                 isMerchantKycQualified: true,
                 isFirstDepositDone: true,
+                isPasswordExpired: false,
                 kycStatus: .pending
             ),
             portalStatus: Portal.MaintenanceProduct(maintenanceUntil: [

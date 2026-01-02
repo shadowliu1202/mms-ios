@@ -55,7 +55,7 @@ struct ContentView: View {
                     mmsViewModel.logout()
                 case .insufficientAccessPermissions:
                     isProfileTimeOutAlertShown = true
-                case .illegalKycState, .requiredTermsAgreement:
+                case .illegalKycState, .requiredTermsAgreement, .passwordNotExpired:
                     break
                 }
             default:

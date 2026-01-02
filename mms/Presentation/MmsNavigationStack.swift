@@ -65,6 +65,7 @@ struct MmsNavigationStack: View {
         }
         .animation(.default, value: vm.isLoggedIn)
         .agreementCover()
+        .passwordExpired()
         .attachSideDrawer(
             isDrawerOpen: $isDrawerOpen,
             selectedNavigationItem: $selectedNavigationItem,
