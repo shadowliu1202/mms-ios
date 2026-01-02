@@ -27,4 +27,8 @@ class LoginStateAdapter {
     func logout() async throws {
         try await asyncFunction(for: appService.logout())
     }
+    
+    func updatePassword(password: UserPassword) async throws {
+        try await asyncFunction(for: appService.updatePassword(password: password))
+    }
 }

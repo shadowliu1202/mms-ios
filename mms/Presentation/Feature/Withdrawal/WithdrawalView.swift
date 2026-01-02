@@ -83,6 +83,7 @@ private struct WithdrawalContentView: View {
                 contact: .init(email: nil, mobile: nil),
                 isMerchantKycQualified: true,
                 isFirstDepositDone: true,
+                isPasswordExpired: false,
                 kycStatus: .pending
             ),
             session: .init(isConfirmTerm: false)

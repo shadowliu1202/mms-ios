@@ -261,6 +261,7 @@ private struct DepositContent: View {
                 contact: .init(email: nil, mobile: nil),
                 isMerchantKycQualified: true,
                 isFirstDepositDone: true,
+                isPasswordExpired: false,
                 kycStatus: .verified
             ),
             session: .init(isConfirmTerm: true)
@@ -313,6 +314,7 @@ private struct DepositContent: View {
                 contact: .init(email: nil, mobile: nil),
                 isMerchantKycQualified: true,
                 isFirstDepositDone: true,
+                isPasswordExpired: false,
                 kycStatus: .verified
             ),
             session: .init(isConfirmTerm: true)
@@ -343,6 +345,7 @@ private struct DepositContent: View {
                 contact: .init(email: nil, mobile: nil),
                 isMerchantKycQualified: true,
                 isFirstDepositDone: true,
+                isPasswordExpired: false,
                 kycStatus: .pending
             ),
             session: .init(isConfirmTerm: true)
