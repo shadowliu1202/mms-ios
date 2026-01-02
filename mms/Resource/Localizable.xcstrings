@@ -11985,6 +11985,28 @@
         }
       }
     },
+    "term_agreement_logout_description" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorry, you are about to logged out. Please read and agree to our Terms of Use and acknowledge on how to game responsibly."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "term_pp_1" : {
       "localizations" : {
         "en-US" : {
