@@ -22,44 +22,15 @@ private extension View {
 
 private struct LobbyAgreementModifier: ViewModifier {
     @Environment(MmsViewModel.self) var vm
-    @Environment(\.handleError) var handleError
-
     @State private var isPresented: Bool = false
     @State private var showLeaveConfirm: Bool = false
-    @State private var path = NavigationPath()
-    @State private var termsModel = TermModel()
 
     func body(content: Content) -> some View {
         content
             .onAppear { setIsPresented(by: vm.playerIdentity) }
             .onChange(of: vm.playerIdentity) { setIsPresented(by: vm.playerIdentity) }
             .fullScreenCover(isPresented: $isPresented) {
-                AgreementNavigationStack(path: $path) {
-                    AgreementContent(
-                        onAgree: { termsModel.confirmTerms() },
-                        onNavToTermsOfUse: { path.append(TermsOfUseScreen.Destination()) },
-                        onNavToResponsibleGaming: { path.append(ResponsibleGamingScreen.Destination()) }
-                    )
-                    .topBar(leadingView: { NavigationButton.close { showLeaveConfirm = true } })
-                    .confirmationDialog(
-                        "common_tip_title_warm",
-                        isPresented: $showLeaveConfirm,
-                        titleVisibility: .visible,
-                        actions: {
-                            Button("common_cancel", role: .cancel) {}
-                            Button("common_leave", role: .destructive) { vm.logout() }
-                        },
-                        message: {
-                            Text("term_agreement_logout_description")
-                        }
-                    )
-                }
-            }
-            .onConsume(termsModel, handleError) { event in
-                switch event {
-                case .confirmed:
-                    vm.updateLoginState()
-                }
+                LobbyAgreementView()
             }
     }
 
@@ -76,35 +47,14 @@ private struct LobbyAgreementModifier: ViewModifier {
 private struct LandingAgreementModifier: ViewModifier {
     @AppStorage("isAgreementAccepted") private var isAgreementAccepted: Bool = false
 
-    @State private var path = NavigationPath()
     @State private var showLeaveConfirm: Bool = false
 
     private var isPresented: Binding<Bool> { Binding(get: { !isAgreementAccepted }, set: { value in isAgreementAccepted = !value }) }
 
     func body(content: Content) -> some View {
-        content
-            .fullScreenCover(isPresented: isPresented) {
-                AgreementNavigationStack(path: $path) {
-                    AgreementContent(
-                        onAgree: { isAgreementAccepted = true },
-                        onNavToTermsOfUse: { path.append(TermsOfUseScreen.Destination()) },
-                        onNavToResponsibleGaming: { path.append(ResponsibleGamingScreen.Destination()) }
-                    )
-                    .topBar(leadingView: { NavigationButton.close { showLeaveConfirm = true } })
-                    .confirmationDialog(
-                        "common_confirm_leaving_title",
-                        isPresented: $showLeaveConfirm,
-                        titleVisibility: .visible,
-                        actions: {
-                            Button("common_cancel", role: .cancel) {}
-                            Button("common_leave", role: .destructive) { path.append(AgreementDeclinedScreen.Destination()) }
-                        },
-                        message: {
-                            Text("term_agreement_confirm_leaving_description")
-                        }
-                    )
-                }
-            }
+        content.fullScreenCover(isPresented: isPresented) {
+            LandingAgreementView()
+        }
     }
 }
 
@@ -122,9 +72,73 @@ private struct AgreementNavigationStack<Content: View>: View {
     }
 }
 
+private struct LobbyAgreementView: View {
+    @Environment(MmsViewModel.self) var vm
+    @Environment(\.handleError) var handleError
+    @State private var termsModel = TermModel()
+    @State private var path = NavigationPath()
+
+    @State private var showLeaveConfirm: Bool = false
+    var body: some View {
+        AgreementNavigationStack(path: $path) {
+            AgreementContent(
+                onAgree: { termsModel.confirmTerms() },
+                onNavToTermsOfUse: { path.append(TermsOfUseScreen.Destination()) },
+                onNavToResponsibleGaming: { path.append(ResponsibleGamingScreen.Destination()) }
+            )
+            .topBar(leadingView: { NavigationButton.close { showLeaveConfirm = true } })
+            .confirmationDialog(
+                "common_tip_title_warm",
+                isPresented: $showLeaveConfirm,
+                titleVisibility: .visible,
+                actions: {
+                    Button("common_cancel", role: .cancel) {}
+                    Button("common_leave", role: .destructive) { vm.logout() }
+                },
+                message: {
+                    Text("term_agreement_logout_description")
+                }
+            )
+            .onConsume(termsModel, handleError) { event in
+                switch event {
+                case .confirmed:
+                    vm.updateLoginState()
+                }
+            }
+        }
+    }
+}
+
+private struct LandingAgreementView: View {
+    @AppStorage("isAgreementAccepted") private var isAgreementAccepted: Bool = false
+
+    @State private var path = NavigationPath()
+    @State private var showLeaveConfirm: Bool = false
+    var body: some View {
+        AgreementNavigationStack(path: $path) {
+            AgreementContent(
+                onAgree: { isAgreementAccepted = true },
+                onNavToTermsOfUse: { path.append(TermsOfUseScreen.Destination()) },
+                onNavToResponsibleGaming: { path.append(ResponsibleGamingScreen.Destination()) }
+            )
+            .topBar(leadingView: { NavigationButton.close { showLeaveConfirm = true } })
+            .confirmationDialog(
+                "common_confirm_leaving_title",
+                isPresented: $showLeaveConfirm,
+                titleVisibility: .visible,
+                actions: {
+                    Button("common_cancel", role: .cancel) {}
+                    Button("common_leave", role: .destructive) { path.append(AgreementDeclinedScreen.Destination()) }
+                },
+                message: {
+                    Text("term_agreement_confirm_leaving_description")
+                }
+            )
+        }
+    }
+}
+
 private struct AgreementContent: View {
-    private static let termsOfUseURL = "app://terms"
-    private static let responsibleGamingURL = "app://responsible"
     private static let selfExclusionURL = "app://self-exclusion"
     private static let pagcorURL = "app://pagcor"
 
@@ -141,7 +155,7 @@ private struct AgreementContent: View {
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("term_agreement_1")
-                        .themeFont(.title3)
+                        .themeFont(.title2)
                         .bold()
                     Spacer().height(8)
                     Text("term_agreement_2")
@@ -152,24 +166,55 @@ private struct AgreementContent: View {
 
                     Spacer().height(16)
 
-                    HStack(alignment: .top) {
+                    HStack(alignment: .top, spacing: 12) {
                         Image(isAdult ? .checkBoxChecked : .checkBoxUnchecked)
-                        Text("term_agreement_3").themeFont(.callout)
+                            .resizable()
+                            .frame(width: 24, height: 24)
+                        Text("term_agreement_3")
+                            .themeFont(.callout)
+                            .fontWeight(.medium)
                     }
                     .onTapGesture { isAdult = !isAdult }
 
                     Spacer().height(16)
-                    Divider()
 
+                    VStack(alignment: .leading) {
+                        HStack(alignment: .center, spacing: 12) {
+                            Image(isAgreedToTerms ? .checkBoxChecked : .checkBoxUnchecked)
+                                .resizable()
+                                .frame(width: 24, height: 24)
+
+                            Text("term_agreement_4")
+                                .themeFont(.callout)
+                                .fontWeight(.medium)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }
+                        .onTapGesture { isAgreedToTerms = !isAgreedToTerms }
+
+                        Spacer().height(16)
+
+                        Button { onNavToTermsOfUse() } label: {
+                            Text("term_terms_of_use_1")
+                                .themeFont(.callout)
+                                .fontWeight(.bold)
+                                .foregroundStyle(.themeColor(for: .primary))
+                        }
+                        .padding(.leading, 36)
+
+                        Spacer().height(16)
+
+                        Button { onNavToResponsibleGaming() } label: {
+                            Text("term_responsible_gaming_1")
+                                .themeFont(.callout)
+                                .fontWeight(.bold)
+                                .foregroundStyle(.themeColor(for: .primary))
+                        }
+                        .padding(.leading, 36)
+                    }
                     Spacer().height(16)
 
-                    HStack(alignment: .top) {
-                        Image(isAgreedToTerms ? .checkBoxChecked : .checkBoxUnchecked)
-
-                        Text(agreementString())
-                            .font(.callout)
-                    }
-                    .onTapGesture { isAgreedToTerms = !isAgreedToTerms }
+                    Divider()
 
                     Spacer().height(16)
                     Text("term_agreement_5")
@@ -184,9 +229,13 @@ private struct AgreementContent: View {
                 Spacer().height(16)
 
                 VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .top) {
+                    HStack(alignment: .center) {
                         Image(isAdult && isAgreedToTerms ? .checkBoxChecked : .checkBoxUnchecked)
-                        Text("term_agreement_6").themeFont(.callout)
+                            .resizable()
+                            .frame(width: 24, height: 24)
+                        Text("term_agreement_6")
+                            .themeFont(.callout)
+                            .fontWeight(.medium)
                     }
                     .onTapGesture {
                         let value = !(isAdult && isAgreedToTerms)
@@ -219,12 +268,6 @@ private struct AgreementContent: View {
         }
         .environment(\.openURL, OpenURLAction { url in
             switch url.absoluteString {
-            case AgreementContent.termsOfUseURL:
-                onNavToTermsOfUse()
-                return .handled
-            case AgreementContent.responsibleGamingURL:
-                onNavToResponsibleGaming()
-                return .handled
             case AgreementContent.selfExclusionURL:
                 webViewUrl = .init(url: "https://osea.pagcor.ph/")
                 return .handled
@@ -237,24 +280,6 @@ private struct AgreementContent: View {
         })
         .safariSheet($webViewUrl)
         .foregroundStyle(.themeColor(for: .textPrimary))
-    }
-
-    private func agreementString() -> AttributedString {
-        var attributed = AttributedString(localized: "term_agreement_4")
-
-        if let range = attributed.range(of: String(localized: "term_agreement_4_terms")) {
-            attributed[range].foregroundColor = .primaryDefault
-            attributed[range].font = Font.system(size: 14, weight: .bold)
-            attributed[range].link = URL(string: AgreementContent.termsOfUseURL)!
-        }
-
-        if let range = attributed.range(of: String(localized: "term_agreement_4_responsible")) {
-            attributed[range].foregroundColor = .primaryDefault
-            attributed[range].font = Font.system(size: 14, weight: .bold)
-            attributed[range].link = URL(string: AgreementContent.responsibleGamingURL)!
-        }
-
-        return attributed
     }
 
     private func selfExclusionLinkString() -> AttributedString {

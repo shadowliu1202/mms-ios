@@ -11726,51 +11726,7 @@
         "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I have read and understood the TERMS OF USE and RESPONSIBLE GAMING."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ""
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ""
-          }
-        }
-      }
-    },
-    "term_agreement_4_responsible" : {
-      "localizations" : {
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RESPONSIBLE GAMING"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ""
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ""
-          }
-        }
-      }
-    },
-    "term_agreement_4_terms" : {
-      "localizations" : {
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TERMS OF USE"
+            "value" : "I have read and understood"
           }
         },
         "vi" : {
