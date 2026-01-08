@@ -29,7 +29,7 @@ struct OtpLoginView: View {
             case let .success(identity):
                 showToast(
                     .init(
-                        image: .key,
+                        image: .Segment.key,
                         content: "common_otp_send_success",
                         type: .general,
                         position: .center
@@ -69,7 +69,7 @@ private struct OtpLoginContent: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             VStack(spacing: 0) {
-                Image(.login)
+                Image(.Module.login)
                 Spacer().height(16)
                 Text("common_login")
                     .themeFont(.title2)

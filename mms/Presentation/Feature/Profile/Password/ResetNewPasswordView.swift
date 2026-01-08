@@ -71,7 +71,7 @@ private struct ResetNewPasswordContent: View {
     var body: some View {
         Scaffold {
             VStack(spacing: 0) {
-                Image(.forgetPassword)
+                Image(.Module.forgetPassword)
                 Spacer().height(12)
                 Text("accinfo_setup_password")
                     .themeFont(.title2)

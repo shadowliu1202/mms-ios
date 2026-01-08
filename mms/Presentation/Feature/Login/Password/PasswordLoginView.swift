@@ -69,7 +69,7 @@ private struct PasswordLoginContent: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             VStack(spacing: 0) {
-                Image(.login)
+                Image(.Module.login)
                 Spacer().height(16)
                 Text("common_login")
                     .themeFont(.title2)

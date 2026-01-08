@@ -64,12 +64,12 @@ private struct DepositHistoryContent: View {
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 0) {
-                BreadcrumbBackButton(image: .lobbyDeposit, key: "common_deposit") {
+                BreadcrumbBackButton(image: .Module.deposit, key: "common_deposit") {
                     onBack()
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Spacer().height(16)
-                Image(.history)
+                Image(.Segment.history)
                     .frame(width: 64, height: 64)
                 Spacer().height(12)
                 Text("deposit_history")

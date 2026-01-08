@@ -37,7 +37,7 @@ private struct WithdrawalContentView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                Image(.withdrawal)
+                Image(.Module.withdrawal)
                     .renderingMode(.template)
                     .resizable()
                     .frame(width: 64, height: 64)

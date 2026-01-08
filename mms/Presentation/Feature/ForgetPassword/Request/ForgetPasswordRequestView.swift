@@ -37,7 +37,7 @@ struct ForgetPasswordRequestView: View {
             case let .success(identity):
                 showToast(
                     .init(
-                        image: .key,
+                        image: .Segment.key,
                         content: "common_otp_send_success",
                         type: .general,
                         position: .center
@@ -98,7 +98,7 @@ private struct ForgetPasswordRequestContent: View {
     var body: some View {
         Scaffold {
             VStack(spacing: 0) {
-                Image(.forgetPassword)
+                Image(.Module.forgetPassword)
                 Spacer().height(12)
                 Text("accinfo_forget_password")
                     .themeFont(.title2)

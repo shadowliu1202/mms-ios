@@ -60,7 +60,7 @@ struct OldEmailVerificationView: View {
             case .resent:
                 showToast(
                     .init(
-                        image: .key,
+                        image: .Segment.key,
                         content: "common_otp_send_success",
                         type: .general,
                         position: .center
@@ -75,7 +75,7 @@ struct OldEmailVerificationView: View {
             case .resendLimitExceeded:
                 showToast(
                     .init(
-                        image: .key,
+                        image: .Segment.key,
                         content: "common_otp_send_fail",
                         type: .error,
                         position: .center
@@ -105,7 +105,7 @@ private struct OldEmailVerificationContent: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             VStack {
-                Image(.key)
+                Image(.Segment.key)
                 Spacer().height(16)
                 Text("accinfo_verify_email")
                     .themeFont(.title2)

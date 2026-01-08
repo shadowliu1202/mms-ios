@@ -28,7 +28,7 @@ struct IdentityVerificationView: View {
             onFileSizeExceeded: {
                 showToast(
                     .init(
-                        image: .image,
+                        image: .Segment.image,
                         content: "kyc_msg_image_over_size",
                         type: .error,
                         position: .center
@@ -50,7 +50,7 @@ struct IdentityVerificationView: View {
             case .fileUploaded:
                 showToast(
                     .init(
-                        image: .image,
+                        image: .Segment.image,
                         content: "kyc_form_image_upload_successful",
                         type: .general,
                         position: .center
@@ -84,7 +84,7 @@ private struct IdentityVerificationContent: View {
     var body: some View {
         Scaffold {
             VStack(spacing: 0) {
-                Image(.kyc)
+                Image(.Segment.kyc)
 
                 Spacer().height(12)
 
@@ -161,7 +161,7 @@ private struct IdentityVerificationContent: View {
             ZStack(alignment: .top) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
-                        Image(.help)
+                        Image(.Segment.help)
 
                         Spacer().height(16)
 
@@ -268,7 +268,7 @@ private struct ImageBlock: View {
                             if isUploading {
                                 ProgressView()
                             } else {
-                                Image(.delete)
+                                Image(.Action.delete)
                                     .renderingMode(.template)
                                     .foregroundStyle(.themeColor(for: .onPrimary))
                             }

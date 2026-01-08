@@ -32,7 +32,7 @@ struct RegisterVerifyOtpView: View {
             case .resent:
                 showToast(
                     .init(
-                        image: .key,
+                        image: .Segment.key,
                         content: "common_otp_send_success",
                         type: .general,
                         position: .center
@@ -45,7 +45,7 @@ struct RegisterVerifyOtpView: View {
             case .resendLimitExceeded:
                 showToast(
                     .init(
-                        image: .key,
+                        image: .Segment.key,
                         content: "common_otp_send_fail",
                         type: .error,
                         position: .center
@@ -94,7 +94,7 @@ private struct RegisterVerifyOtpContent: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             VStack {
-                Image(.mobileVerify)
+                Image(.AccountType.mobile)
                 Spacer().height(16)
                 Text("signup_signup_027")
                     .themeFont(.title2)

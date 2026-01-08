@@ -101,7 +101,7 @@ private struct OneClickKycContent: View {
         ScrollView {
             VStack(spacing: 0) {
                 VStack(spacing: 0) {
-                    Image(.warning)
+                    Image(.Segment.warning)
                     Spacer().frame(height: 16)
                     Text("common_kindly_remind")
                         .themeFont(.title2)

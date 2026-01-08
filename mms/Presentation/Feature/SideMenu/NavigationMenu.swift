@@ -95,7 +95,7 @@ struct DrawerContent: View {
                             .padding(.leading, 16)
 
                         menuItem(
-                            icon: .lobbyDeposit,
+                            icon: .Module.deposit,
                             text: "common_deposit",
                             onTap: {
                                 onNavigate(DepositView.Destination())
@@ -104,7 +104,7 @@ struct DrawerContent: View {
                         )
 
                         menuItem(
-                            icon: .withdrawal,
+                            icon: .Module.withdrawal,
                             text: "common_withdrawal",
                             onTap: {
                                 onNavigate(WithdrawalView.Destination())
@@ -146,7 +146,7 @@ struct DrawerContent: View {
                         )
 
                         menuItem(
-                            icon: .accountInfo,
+                            icon: .Module.accountInfo,
                             text: "accinfo_account",
                             onTap: {
                                 onEnterProfile()

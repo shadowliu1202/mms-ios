@@ -61,7 +61,7 @@ struct OtpLoginVerificationView: View {
             case .resent:
                 showToast(
                     .init(
-                        image: .key,
+                        image: .Segment.key,
                         content: "common_otp_send_success",
                         type: .general,
                         position: .center
@@ -77,7 +77,7 @@ struct OtpLoginVerificationView: View {
             case .resendLimitExceeded:
                 showToast(
                     .init(
-                        image: .key,
+                        image: .Segment.key,
                         content: "common_otp_send_fail",
                         type: .error,
                         position: .center
@@ -108,7 +108,7 @@ private struct OtpLoginVerificationContent: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             VStack {
-                Image(.key)
+                Image(.Segment.key)
                 Spacer().height(16)
                 Text("accinfo_security_verification")
                     .themeFont(.title2)

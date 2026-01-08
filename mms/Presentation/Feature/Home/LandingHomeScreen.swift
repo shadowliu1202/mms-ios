@@ -76,7 +76,7 @@ private struct LandingHomeContent: View {
     private func createAccountBanner() -> some View {
         VStack(spacing: 0) {
             Spacer().height(32)
-            Image(.logoFull)
+            Image(.Logo.full)
             Spacer().height(16)
             Text("landing_007")
                 .multilineTextAlignment(.center)
@@ -128,7 +128,7 @@ private struct LandingHomeContent: View {
             Text("landing_002")
                 .themeFont(.body)
             Spacer().height(16)
-            Image(.landingProductSbk)
+            Image(.Landing.sportsbook)
                 .resizable()
                 .scaledToFit()
                 .onTapGesture { onRootDestinationChange(.sbk) }
@@ -150,13 +150,13 @@ private struct LandingHomeContent: View {
             Text("landing_004")
                 .themeFont(.body)
             Spacer().height(16)
-            Image(.landingProductSlot)
+            Image(.Landing.slot)
                 .resizable()
                 .scaledToFit()
                 .onTapGesture { onRootDestinationChange(.slot) }
 
             Spacer().height(16)
-            Image(.landingProductCasino)
+            Image(.Landing.casino)
                 .resizable()
                 .scaledToFit()
                 .onTapGesture { onRootDestinationChange(.casino) }

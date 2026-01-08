@@ -6,7 +6,7 @@ struct OtpLoginVerificationFailureView: View {
     var body: some View {
         VStack {
             Spacer().height(32)
-            Image(.sheetFailure)
+            Image(.Segment.sheetFailure)
             Spacer().height(16)
             Text("common_security_error")
                 .multilineTextAlignment(.center)
