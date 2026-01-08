@@ -1,5 +1,5 @@
 import Foundation
-import SwiftUICore
+import SwiftUI
 
 func ?? <T>(lhs: Binding<T?>, rhs: T) -> Binding<T> {
     Binding(

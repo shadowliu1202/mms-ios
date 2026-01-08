@@ -1,6 +1,6 @@
 import Factory
 import Foundation
-import SwiftUICore
+import SwiftUI
 
 @Observable
 class TermModel: EventPublisher<TermModel.Event> {

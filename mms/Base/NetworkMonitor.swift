@@ -1,7 +1,7 @@
 import Combine
 import Foundation
 import Network
-import SwiftUICore
+import SwiftUI
 
 @Observable
 class NetworkMonitor {

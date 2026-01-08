@@ -1,6 +1,6 @@
 import Combine
 import Foundation
-import SwiftUICore
+import SwiftUI
 import Theming
 import ViewInspector
 
