@@ -26,7 +26,7 @@ extension View {
             leadingView: {
                 Group {
                     if displayLogo {
-                        Image(.logoMini)
+                        Image(.Logo.mini)
                             .onTapGesture { onTapLogo?() }
                     }
                 }

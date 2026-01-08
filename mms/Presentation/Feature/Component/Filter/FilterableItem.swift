@@ -28,7 +28,7 @@ struct MultiSelectFilterGroup<T: FilterableItem>: View {
                         .bold()
                         .frame(maxWidth: .infinity, alignment: .leading)
 
-                    Image(selectedItems.contains(item) ? .Filter.checkboxChecked : .Filter.checkboxUnchecked)
+                    Image(selectedItems.contains(item) ? .CheckBox.borderedChecked : .CheckBox.borderedUnchecked)
                         .contentTransition(.symbolEffect(.replace))
                 }
                 .foregroundStyle(.themeColor(for: .onPrimary))

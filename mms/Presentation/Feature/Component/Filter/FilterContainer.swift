@@ -18,7 +18,7 @@ struct FilterContainer<Content: View>: View {
                     .bold()
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                Image(.plus)
+                Image(.Filter.plus)
                     .renderingMode(.template)
                     .rotationEffect(.degrees(isExpanded ? 45 : 0))
             }

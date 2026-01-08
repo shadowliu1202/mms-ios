@@ -93,7 +93,7 @@ struct RegisterFormView: View {
             case let .proceedOtpVerification(mobile):
                 showToast(
                     .init(
-                        image: .key,
+                        image: .Segment.key,
                         content: "common_otp_send_success",
                         type: .general,
                         position: .center
@@ -187,7 +187,7 @@ private struct RegisterFormContent: View {
     var body: some View {
         Scaffold {
             VStack(spacing: 0) {
-                Image(.signUp)
+                Image(.Module.signUp)
 
                 Spacer().height(12)
 
@@ -473,13 +473,13 @@ private struct RegisterFormContent: View {
     private func agreements() -> some View {
         VStack(spacing: 8) {
             HStack(alignment: .top) {
-                Image(isTermsOfUseAgreed ? .checkBoxChecked : .checkBoxUnchecked)
+                Image(isTermsOfUseAgreed ? .CheckBox.solidChecked : .CheckBox.solidUnchecked)
                 Text(termsOfUseClickableString()).themeFont(.callout)
             }
             .onTapGesture { isTermsOfUseAgreed = !isTermsOfUseAgreed }
 
             HStack(alignment: .top) {
-                Image(isPrivacyPolicyAgreed ? .checkBoxChecked : .checkBoxUnchecked)
+                Image(isPrivacyPolicyAgreed ? .CheckBox.solidChecked : .CheckBox.solidUnchecked)
                 Text(privacyPolicyClickableString()).themeFont(.callout)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

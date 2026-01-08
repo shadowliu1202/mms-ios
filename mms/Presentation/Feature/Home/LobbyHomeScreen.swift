@@ -60,12 +60,12 @@ private struct LobbyHomeContent: View {
                             }
                     }
 
-                    productView(.lobbySportsbook) { onNavSportsbook() }
-                    productView(.lobbySlot) { onNavSlot() }
-                    productView(.lobbyCasino) { onNavCasino() }
+                    productView(.Lobby.sportsbook) { onNavSportsbook() }
+                    productView(.Lobby.slot) { onNavSlot() }
+                    productView(.Lobby.casino) { onNavCasino() }
 
                     moduleBox(
-                        icon: .lobbyDeposit,
+                        icon: .Module.deposit,
                         title: "common_deposit",
                         action: { onNavDeposit() },
                         topTrailingView: { EmptyView() },
@@ -84,7 +84,7 @@ private struct LobbyHomeContent: View {
                         }
                     )
                     moduleBox(
-                        icon: .lobbyPromotion,
+                        icon: .Module.promotion,
                         title: "common_promotion",
                         action: { onNavPromotion() },
                         topTrailingView: {
@@ -102,7 +102,7 @@ private struct LobbyHomeContent: View {
                         content: { Text("TODO") }
                     )
                     moduleBox(
-                        icon: .lobbyNotification,
+                        icon: .Module.notification,
                         title: "common_notification",
                         action: { onNavNotification() },
                         topTrailingView: {

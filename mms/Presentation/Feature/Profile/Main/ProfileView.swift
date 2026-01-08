@@ -60,7 +60,7 @@ private struct ProfileContent: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                Image(.accountInfo)
+                Image(.Module.accountInfo)
                     .renderingMode(.template)
                     .resizable()
                     .frame(width: 64, height: 64)
@@ -95,7 +95,7 @@ private struct ProfileContent: View {
                             title: "accinfo_game_id",
                             content: Text(convertDisplayText(memberProfile.gameId)),
                             trailingView: {
-                                Image(.help)
+                                Image(.Segment.help)
                                     .resizable()
                                     .frame(width: 24, height: 24)
                                     .onTapGesture { isGameIdDescriptionShow = true }
@@ -217,7 +217,7 @@ private struct ProfileContent: View {
             ZStack(alignment: .top) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
-                        Image(.help)
+                        Image(.Segment.help)
 
                         Spacer().height(16)
 

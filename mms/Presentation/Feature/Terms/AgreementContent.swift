@@ -167,7 +167,7 @@ private struct AgreementContent: View {
                     Spacer().height(16)
 
                     HStack(alignment: .top, spacing: 12) {
-                        Image(isAdult ? .checkBoxChecked : .checkBoxUnchecked)
+                        Image(isAdult ? .CheckBox.solidChecked : .CheckBox.solidUnchecked)
                             .resizable()
                             .frame(width: 24, height: 24)
                         Text("term_agreement_3")
@@ -180,7 +180,7 @@ private struct AgreementContent: View {
 
                     VStack(alignment: .leading) {
                         HStack(alignment: .center, spacing: 12) {
-                            Image(isAgreedToTerms ? .checkBoxChecked : .checkBoxUnchecked)
+                            Image(isAgreedToTerms ? .CheckBox.solidChecked : .CheckBox.solidUnchecked)
                                 .resizable()
                                 .frame(width: 24, height: 24)
 
@@ -230,7 +230,7 @@ private struct AgreementContent: View {
 
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(alignment: .center) {
-                        Image(isAdult && isAgreedToTerms ? .checkBoxChecked : .checkBoxUnchecked)
+                        Image(isAdult && isAgreedToTerms ? .CheckBox.solidChecked : .CheckBox.solidUnchecked)
                             .resizable()
                             .frame(width: 24, height: 24)
                         Text("term_agreement_6")

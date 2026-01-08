@@ -16,7 +16,7 @@ struct AgreementDeclinedScreen: View {
     var body: some View {
         Scaffold(isScrollable: false) {
             VStack(alignment:.center) {
-                Image(.logoMini)
+                Image(.Logo.mini)
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 96)

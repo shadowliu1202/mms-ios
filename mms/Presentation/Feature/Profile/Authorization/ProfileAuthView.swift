@@ -55,7 +55,7 @@ private struct ProfileAuthContent: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             VStack {
-                Image(.key)
+                Image(.Segment.key)
                 Spacer().height(16)
                 Text("kyc_form_security_verification")
                     .themeFont(.title2)

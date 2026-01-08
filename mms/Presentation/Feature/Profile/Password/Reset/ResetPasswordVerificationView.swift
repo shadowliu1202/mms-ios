@@ -60,7 +60,7 @@ struct ResetPasswordVerificationView: View {
             case .resent:
                 showToast(
                     .init(
-                        image: .key,
+                        image: .Segment.key,
                         content: "common_otp_send_success",
                         type: .general,
                         position: .center
@@ -75,7 +75,7 @@ struct ResetPasswordVerificationView: View {
             case .resendLimitExceeded:
                 showToast(
                     .init(
-                        image: .key,
+                        image: .Segment.key,
                         content: "common_otp_send_fail",
                         type: .error,
                         position: .center
@@ -109,7 +109,7 @@ private struct ResetPasswordVerificationContent: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             VStack {
-                Image(.key)
+                Image(.Segment.key)
                 Spacer().height(16)
                 Text(isEmail ? "accinfo_verify_email" : "accinfo_verify_phone")
                     .themeFont(.title2)

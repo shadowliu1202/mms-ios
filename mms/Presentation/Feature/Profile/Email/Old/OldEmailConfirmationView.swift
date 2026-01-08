@@ -41,7 +41,7 @@ struct OldEmailConfirmationView: View {
             case .success:
                 showToast(
                     .init(
-                        image: .key,
+                        image: .Segment.key,
                         content: "common_otp_send_success",
                         type: .general,
                         position: .center
@@ -95,7 +95,7 @@ private struct OldEmailVerificationContent: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                Image(.email)
+                Image(.AccountType.email)
 
                 Spacer().frame(height: 12)
 

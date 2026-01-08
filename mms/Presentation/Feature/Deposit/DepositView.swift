@@ -53,7 +53,7 @@ private struct DepositContent: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                Image(.lobbyDeposit)
+                Image(.Module.deposit)
                     .renderingMode(.template)
                     .resizable()
                     .frame(width: 64, height: 64)
@@ -99,7 +99,7 @@ private struct DepositContent: View {
     func depositBlock(methods: [DepositMethod]) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
-                Image(.lobbyDeposit)
+                Image(.Module.deposit)
                     .renderingMode(.template)
                 Text("common_deposit")
                     .themeFont(.title3)
@@ -133,7 +133,7 @@ private struct DepositContent: View {
     func promotionBlock() -> some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
-                Image(.lobbyDeposit)
+                Image(.Module.deposit)
                     .renderingMode(.template)
                     .foregroundStyle(.themeColor(for: .primary))
                 Text("common_promotion")
@@ -170,7 +170,7 @@ private struct DepositContent: View {
     func activityBlock() -> some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
-                Image(.lobbyDeposit)
+                Image(.Module.deposit)
                     .renderingMode(.template)
                     .foregroundStyle(.themeColor(for: .primary))
                 Text("common_activity")
@@ -207,7 +207,7 @@ private struct DepositContent: View {
     func historyBlock(logs: [DepositDto.Log]) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
-                Image(.lobbyDeposit)
+                Image(.Module.deposit)
                     .renderingMode(.template)
                     .foregroundStyle(.themeColor(for: .primary))
                 Text("common_history")

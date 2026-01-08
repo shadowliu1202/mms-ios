@@ -6,7 +6,7 @@ struct KycStatusView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .center, spacing: 4) {
-                Image(.lobbyDeposit)
+                Image(.Module.deposit)
                     .renderingMode(.template)
                 Text("kyc_form_identity_verification")
                     .themeFont(.title3)

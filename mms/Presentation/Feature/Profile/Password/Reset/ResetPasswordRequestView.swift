@@ -42,7 +42,7 @@ struct ResetPasswordRequestView: View {
             case let .success(accountType):
                 showToast(
                     .init(
-                        image: .key,
+                        image: .Segment.key,
                         content: "common_otp_send_success",
                         type: .general,
                         position: .center
@@ -106,7 +106,7 @@ private struct ResetPasswordRequestContent: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                Image(.help)
+                Image(.Segment.help)
 
                 Spacer().frame(height: 12)
 
