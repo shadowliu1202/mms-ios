@@ -20,7 +20,7 @@ extension Duration {
         let seconds = components.seconds
         let minutes = seconds / 60
         let remainingSeconds = seconds % 60
-        return String(format: "%02d:%02d", minutes, remainingSeconds)
+        return String(format: "%02lld:%02d", minutes, remainingSeconds)
     }
 }
 
@@ -71,6 +71,11 @@ extension Date {
         formatter.timeZone = timeZone
 
         return formatter.string(for: self)
+    }
+
+    func getRemainSeconds() -> Duration {
+        let countDownSeconds = Int(ceil(timeIntervalSince1970 - Date().timeIntervalSince1970))
+        return if countDownSeconds <= 0 { .zero } else { .seconds(countDownSeconds) }
     }
 }
 

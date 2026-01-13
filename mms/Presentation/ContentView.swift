@@ -1,3 +1,4 @@
+import EnvironmentOverrides
 import Factory
 import KMPNativeCoroutinesAsync
 import shared
@@ -17,6 +18,7 @@ struct ContentView: View {
             selectedNavigationItem: $selectedNavigationItem,
             path: $path
         )
+        .uiDebugTool()
         .environment(\.isLoggedIn, mmsViewModel.isLoggedIn)
         .environment(\.balance, mmsViewModel.balance)
         .onRefreshBalance { mmsViewModel.updateBalance() }
@@ -77,6 +79,24 @@ struct ContentView: View {
                     position: .center
                 )
             )
+        }
+    }
+}
+
+private extension View {
+    func uiDebugTool() -> some View {
+        modifier(UiDebugToolModifier())
+    }
+}
+
+private struct UiDebugToolModifier: ViewModifier {
+    @Injected(\.baseConfiguration) var baseConfiguration
+    func body(content: Content) -> some View {
+        if baseConfiguration.isDebug || baseConfiguration.environment == .qat {
+            content
+                .attachEnvironmentOverrides()
+        } else {
+            content
         }
     }
 }

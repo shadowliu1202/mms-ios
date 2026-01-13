@@ -9,7 +9,7 @@ extension BrandConfiguration {
         let downloadHosts = ["https://appktovn.org/", "https://appkto.org/"]
         let apiHosts = switch baseConfiguration.environment {
         case .qat:
-            ["https://sp-gp02-entrix.pivotsite.com/"]
+            ["https://sp-qat-entrix.pivotsite.com/"]
         case .staging:
             ["https://mobile.staging.support/", "https://mobile2.staging.support/"]
         case .production:
