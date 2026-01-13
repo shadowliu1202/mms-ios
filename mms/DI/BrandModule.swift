@@ -76,4 +76,8 @@ extension Container {
     var depositAdapter: Factory<DepositAdapter> {
         self { DepositAdapter(brandModule: self.brandModule()) }
     }
+    
+    var withdrawalAdapter: Factory<WithdrawalAdapter> {
+        self { WithdrawalAdapter(brandModule: self.brandModule()) }.cached
+    }
 }

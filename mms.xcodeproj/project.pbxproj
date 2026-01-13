@@ -47,6 +47,8 @@
 		653A11F92EC58AA500415BD4 /* SSSwiftUISideMenu in Frameworks */ = {isa = PBXBuildFile; productRef = 653A11F82EC58AA500415BD4 /* SSSwiftUISideMenu */; };
 		653A11FD2EC58ABC00415BD4 /* SSSwiftUISideMenu in Frameworks */ = {isa = PBXBuildFile; productRef = 653A11FC2EC58ABC00415BD4 /* SSSwiftUISideMenu */; };
 		656FE48B2DDD721100621DDA /* SimpleToast in Frameworks */ = {isa = PBXBuildFile; productRef = 656FE48A2DDD721100621DDA /* SimpleToast */; };
+		65B58D5B2F14A24300339AA0 /* EnvironmentOverrides in Frameworks */ = {isa = PBXBuildFile; productRef = 65B58D5A2F14A24300339AA0 /* EnvironmentOverrides */; };
+		65B58D5E2F14A25500339AA0 /* EnvironmentOverrides in Frameworks */ = {isa = PBXBuildFile; productRef = 65B58D5D2F14A25500339AA0 /* EnvironmentOverrides */; };
 		65B7D4342EEC07FC00561DD1 /* Shared in Frameworks */ = {isa = PBXBuildFile; productRef = 65B7D4332EEC07FC00561DD1 /* Shared */; };
 		65F207782DE46A08007669A8 /* Cuckoo in Frameworks */ = {isa = PBXBuildFile; productRef = 65F207772DE46A08007669A8 /* Cuckoo */; };
 		65F207902DE46C9F007669A8 /* ViewInspector in Frameworks */ = {isa = PBXBuildFile; productRef = 65F2078F2DE46C9F007669A8 /* ViewInspector */; };
@@ -138,6 +140,7 @@
 				653A11FD2EC58ABC00415BD4 /* SSSwiftUISideMenu in Frameworks */,
 				288A6A402E2A351500753B13 /* CocoaLumberjack in Frameworks */,
 				2807A5362E14D298002A0B2B /* KMPNativeCoroutinesAsync in Frameworks */,
+				65B58D5E2F14A25500339AA0 /* EnvironmentOverrides in Frameworks */,
 				28D349082E1D166B00B6A0BC /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -158,6 +161,7 @@
 				653A11F92EC58AA500415BD4 /* SSSwiftUISideMenu in Frameworks */,
 				288A6A3B2E2A34FE00753B13 /* CocoaLumberjack in Frameworks */,
 				283BD5E42DCC7CF100E9D65A /* KMPNativeCoroutinesAsync in Frameworks */,
+				65B58D5B2F14A24300339AA0 /* EnvironmentOverrides in Frameworks */,
 				28D349052E1D166200B6A0BC /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -251,6 +255,7 @@
 				28301E072E544DC8008DC068 /* WrappingHStack */,
 				653A11FC2EC58ABC00415BD4 /* SSSwiftUISideMenu */,
 				65B7D4332EEC07FC00561DD1 /* Shared */,
+				65B58D5D2F14A25500339AA0 /* EnvironmentOverrides */,
 			);
 			productName = mms;
 			productReference = 2807A5402E14D298002A0B2B /* mms-spplus.app */;
@@ -286,6 +291,7 @@
 				28301E042E544DB7008DC068 /* WrappingHStack */,
 				2899EC752E619F8000061707 /* Shared */,
 				653A11F82EC58AA500415BD4 /* SSSwiftUISideMenu */,
+				65B58D5A2F14A24300339AA0 /* EnvironmentOverrides */,
 			);
 			productName = mms;
 			productReference = 28865B9B2CD9B1A50016445A /* mms.app */;
@@ -384,6 +390,7 @@
 				28301E032E544DB7008DC068 /* XCRemoteSwiftPackageReference "WrappingHStack" */,
 				2899EC742E619F8000061707 /* XCRemoteSwiftPackageReference "brand-foundation" */,
 				653A11F72EC58AA500415BD4 /* XCRemoteSwiftPackageReference "SSSwiftUISideMenu" */,
+				65B58D592F14A24300339AA0 /* XCRemoteSwiftPackageReference "EnvironmentOverrides" */,
 			);
 			productRefGroup = 28865B9C2CD9B1A50016445A /* Products */;
 			projectDirPath = "";
@@ -1764,7 +1771,7 @@
 			repositoryURL = "https://hs-gitlab.higgstar.com/app/multiple-brand/brand-foundation";
 			requirement = {
 				kind = exactVersion;
-				version = 0.0.75;
+				version = 0.0.77;
 			};
 		};
 		28CFD99C2DCC553700C2329A /* XCRemoteSwiftPackageReference "Factory" */ = {
@@ -1797,6 +1804,14 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 0.10.1;
+			};
+		};
+		65B58D592F14A24300339AA0 /* XCRemoteSwiftPackageReference "EnvironmentOverrides" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/nalexn/EnvironmentOverrides";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.0.4;
 			};
 		};
 		65F207762DE46A08007669A8 /* XCRemoteSwiftPackageReference "Cuckoo" */ = {
@@ -1945,6 +1960,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 656FE4892DDD721100621DDA /* XCRemoteSwiftPackageReference "SimpleToast" */;
 			productName = SimpleToast;
+		};
+		65B58D5A2F14A24300339AA0 /* EnvironmentOverrides */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 65B58D592F14A24300339AA0 /* XCRemoteSwiftPackageReference "EnvironmentOverrides" */;
+			productName = EnvironmentOverrides;
+		};
+		65B58D5D2F14A25500339AA0 /* EnvironmentOverrides */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 65B58D592F14A24300339AA0 /* XCRemoteSwiftPackageReference "EnvironmentOverrides" */;
+			productName = EnvironmentOverrides;
 		};
 		65B7D4332EEC07FC00561DD1 /* Shared */ = {
 			isa = XCSwiftPackageProductDependency;
